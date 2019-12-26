@@ -24,7 +24,8 @@ The figure below illustrates the difference in resolution for the two data sets.
 
 The full source code for the Java application described in this article
 is available as part of the "demo" module at  [The Gridfour Software Project](https://github.com/gwlucastrig/gridfour).
-in the class [ExtractData.java](https://github.com/gwlucastrig/gridfour/blob/master/demo/src/main/java/org/gridfour/demo/globalDEM/ExtractData.java )
+in the class [ExtractData.java](https://github.com/gwlucastrig/gridfour/blob/master/demo/src/main/java/org/gridfour/demo/globalDEM/ExtractData.java ).
+Some of the code snippets shown below have been modified for use in this article.
 
 Let's get started.  Opening a NetCDF file using the Java API is easy. The code block below shows how:
 
@@ -33,17 +34,122 @@ Let's get started.  Opening a NetCDF file using the Java API is easy. The code b
 	//    2.   GEBCO_2019.nc
     NetcdfFile ncfile = NetcdfFile.open(inputPath);
 	
+Most NetCDF files end in the file-extension ".nc". The ETOPO1 file is somewhat
+unusal in that it uses the extension ".grd".
+
 Just like any other file-access API in Java, the NetCDF file functions can throw
 I/O exceptions.  Fortunately, the NetCDF authors avoided the temptation to implement
 custom exceptions (with a few exceptions), so exception-handling code for NetCDF
 is largely the same as for any Java file-based API. For simplicity, the code snippets
 in this article omit the exception-handling elements.
 
+**Accessing Data**
+Having opened the file, it's time for the ExtractData application to extract content.
+The primary mechanism for accessing information in a NetCDF file is through the use
+of a Java class named _Variable_.  The example above obtains a list of all the 
+Variable instances stored in the NetCDF file and prints it using a Java PrintStream
+named "ps".  In this example, we initialize ps to System.out, but it could also be
+repurposed to write to a text file if we wanted a more permanent record of the extracted
+data.
 
+	PrintStream ps = System.out;
+	NetcdfFile ncfile = NetcdfFile.open(inputPath);
+	
+	ps.println("Variables found in file:");
+	List<Variable> variables = ncfile.getVariables();
+	for (Variable v : variables) {
+	   ps.println("\n" + v.toString());
+	}
 
-The NetcdfFile class implements access methods for reading and writing data in a NetCDF file.
-The main mechanism for accessing this data is a NetCDF-defined class named "Variable".
-Like conventional vari
-Part of the flexibility of a NetCDF file is its ability to store multiple data sets
+Like a conventional variable, NetCDF variables are identified by name.
+And each Variable may be associated with an underlying standard data type (integer, short, float, etc.).
+Variables may store either a single value, an array of values, a grid of values,
+and so forth. Part of the flexibility of a NetCDF file is its ability to store multiple data sets
 within a single file all with differnt names, data types, and raster definitions.
 Each data set is associated with one or more Variables.
+
+The Java NetCDF Variable class implements quite a good toString() method.  The text below shows
+the output from the ETOPO1 data file ETOPO1_Ice_c_gmt4.grd
+
+	Variables found in file:
+
+	double x(x=21600);
+	  :long_name = "Longitude";
+	  :actual_range = -180.0, 180.0; // double
+	  :units = "degrees_east";
+
+	double y(y=10800);
+	  :long_name = "Latitude";
+	  :actual_range = -89.99999999999997, 90.0; // double
+	  :units = "degrees_north";
+
+	int z(y=10800, x=21600);
+	  :long_name = "z";
+	  :_FillValue = -2147483648; // int
+	  :actual_range = -10803.0, 8333.0; // double
+	  
+	  
+The angular spacing for the coordinate grid used by ETOPO1 is 1 minute of arc.  There are
+60 minutes in one degree. The order of the Variable x is 21600 elements. So 21600 columns of data would 
+cover 21600/60 = 360 degrees of longitude.  The interpretation of the Variable y is a bit
+more complicated because it doesn't start and end at the poles (+/- 90 degrees latitude),
+but the arithmetic is similar.
+
+One thing worth noting here is that the authors of ETOPO1 chose to include Variables defining the
+geographic coordinates (latitude and longtitude) associated with each row  and column in the grid.
+They could have just as easily included variables giving the overall range of the coordinates
+or a uniform cell-spacing specification. However, a lot of products currently being
+produced in NetCDF format seem to prefer the convention used by ETOPO1. This approach
+increases the size of the specifications by a small proportion. But it has the advantage
+of flexibility in that it allows for non-uniform coordinate specifications (i.e. rows that
+are not equally spaced, columns that are not equally spaced, etc.).
+
+Before we look into how to extract numeric (or text) values from a NetCDF Variable,
+let's take a look at the output that would result if we used the same code
+as shown above on the GEBCO_2019.nc file.  
+
+	Variables found in file:
+
+	double lon(lon=86400);
+	  :standard_name = "longitude";
+	  :long_name = "longitude";
+	  :units = "degrees_east";
+	  :axis = "X";
+	  :sdn_parameter_urn = "SDN:P01::ALONZZ01";
+	  :sdn_parameter_name = "Longitude east";
+	  :sdn_uom_urn = "SDN:P06::DEGE";
+	  :sdn_uom_name = "Degrees east";
+	  
+	double lat(lat=43200);
+	  :standard_name = "latitude";
+	  :long_name = "latitude";
+	  :units = "degrees_north";
+	  :axis = "Y";
+	  :sdn_parameter_urn = "SDN:P01::ALATZZ01";
+	  :sdn_parameter_name = "Latitude north";
+	  :sdn_uom_urn = "SDN:P06::DEGN";
+	  :sdn_uom_name = "Degrees north";
+
+	float elevation(lat=43200, lon=86400);
+	  :long_name = "Elevation relative to sea level";
+	  :units = "m";
+	  :sdn_parameter_urn = "SDN:P01::ALATZZ01";
+	  :sdn_parameter_name = "Sea floor height (above mean sea level) {bathymetric height}";
+	  :sdn_uom_urn = "SDN:P06::ULAA";
+	  :sdn_uom_name = "Metres";
+	  :standard_name = "height_above_reference_ellipsoid";
+	  :_ChunkSizes = 1U, 86400U; // uint
+
+
+As you can see, the GEBCO product uses different variable names than
+ETOPO1. This choice is a matter of convention and taste. Note also that
+the order of the lon and lat Variables is four times that of the corresponding
+x and y Variables used in ETOPO1.  These parameters reflect the factor
+of four difference in resolution (15 seconds of arc for GEBCO versus the
+60 minutes of arc used for ETOPO1). The GEBCO product also includes
+a few more descriptive data items than the ETOPO1 product had (including
+units, sdn_parameter_name, etc.).  The NetCDF Java API uses the term "attribute"
+to describle these items. The role of NetCDF attributes used in relation to
+Variables is similar to the role of attributes in XML specifications.
+
+ 
