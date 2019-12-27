@@ -249,8 +249,45 @@ array of readShape[0]*readShape[1] elements, given in row-major order.
 	ncfile.close();   // always a good idea.
 	
 The example above omits the logic for transcribing the input data to the
-image, but you can find it in the source code for [ExtractData.java](https://github.com/gwlucastrig/gridfour/blob/master/demo/src/main/java/org/gridfour/demo/globalDEM/ExtractData.java
+image, but you can find it in the source code for 
+[ExtractData.java](https://github.com/gwlucastrig/gridfour/blob/master/demo/src/main/java/org/gridfour/demo/globalDEM/ExtractData.java)
 which is posted on the Gridfour Software Project page.  The results are shown below.
 
 ![Extracted ETOPO1 data](images/ExtractingDataFromNetCDF/ETOPO1.jpg)
 ![Extracted GEBCO_2019 data](images/ExtractingDataFromNetCDF/GEBCO_2019.jpg)
+
+**The Chunk Size**
+If you look at the output from the toString() method for the elevation Variable
+used for GEBCO 2019, you see that it includes an attribute called "chunk size".
+
+	float elevation(lat=43200, lon=86400);
+	:_ChunkSizes = 1U, 86400U; // uint
+
+The chunk size is an optional parameter that allows applications to organize the
+layout of data on disk.  The default layout for grid products is in a row-major
+form, and if the chunk size is ommitted (as it was in the ETOPO1 product), that
+is what will be used. The design for applications that perform intensive access
+to a NetCDF file should pay attention to the chunk size.  A pattern
+of access that follows the sequence in which data is layed out within a file
+will usually operate more efficiently than one that does not. 
+
+Fortunately, the data access in the Java API for NetCDF is quite efficient.
+For moderate data access requirements, the order of access doesn't matter.
+But for intense operations, it can make a difference.  For example,
+running ExtractData on ETOPO1 requires only a few seconds of run time.
+However, as an experiment I modified the ExtractData code to read the NetCDF
+file one column at a time rather than one row at a time. The operation took
+over 20 minutes.
+ 
+ 
+ **References**
+ General Bathymetric Chart of the Oceans [GEBCO], 2019. _GEBCO Gridded Bathymetry Data_.
+ Accessed December 2019 from (https://www.gebco.net/data_and_products/gridded_bathymetry_data/)[https://www.gebco.net/data_and_products/gridded_bathymetry_data/]
+ 
+ National Oceanographic and Atmospheric Administration [NOAA] National Centers for Environmental Information [NCEI], 2019.
+ _ETOPO1 Global Nelief Model_. Accessed December 2019 from (https://www.ngdc.noaa.gov/mgg/global/)[https://www.ngdc.noaa.gov/mgg/global/]
+ 
+ University Corporation for Atmospheric Research [UCAR], 2019. _NetCDF-Java Library_
+ Accessed December 2019 from (https://www.unidata.ucar.edu/software/netcdf-java/current/)[https://www.unidata.ucar.edu/software/netcdf-java/current/]
+ 
+ 
