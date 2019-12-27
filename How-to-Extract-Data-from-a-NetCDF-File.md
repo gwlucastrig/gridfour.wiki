@@ -4,7 +4,7 @@
 Many important and useful public sources of geophysical data are distributed in the
 _Network Common Data Format_ or NetCDF. NetCDF is a well supported and flexible
 standard that can be adapted to a wide range of data products including both
-vector and raster (grid) data types. Examples of the use of NetCDF for rasters
+vector and raster (grid) data types. Examples of the use of NetCDF for raster data
 include digital elevation models, satellite imagery, and even ocean currents.
 But NetCDF's flexibility brings a level of complexity that sometimes makes
 it hard to get started with the NetCDF software libaries.
@@ -37,7 +37,7 @@ Let's get started.  Opening a NetCDF file using the Java API is easy. The code b
     NetcdfFile ncfile = NetcdfFile.open(inputPath);
 	
 Most NetCDF files end in the file-extension ".nc". The ETOPO1 file is somewhat
-unusal in that it uses the extension ".grd".
+unusual in that it is specified with the extension ".grd".
 
 Just like any other file-access API in Java, the NetCDF file functions can throw
 I/O exceptions.  Fortunately, the NetCDF authors avoided the temptation to implement
@@ -67,7 +67,7 @@ Like conventional variables, NetCDF Variable objects are identified by name.
 And each Variable may be associated with an underlying standard data type (integer, short, float, etc.).
 Variables may store either a single value, an array of values, a grid of values,
 and so forth. Part of the flexibility of a NetCDF file is its ability to store multiple data sets
-within a single file all with differnt names, data types, and raster definitions.
+within a single file all with different names, data types, and raster definitions.
 Each data set is associated with one or more Variables.
 
 The Java NetCDF Variable class implements quite a good toString() method.  The text below shows
@@ -94,13 +94,13 @@ including several different kinds of content).
 	  
 	  
 The angular spacing for the coordinate grid used by ETOPO1 is 1 minute of arc.  There are
-60 minutes in one degree. The order of the Variable x is 21600 elements. So 21600 columns of data would 
-cover 21600/60 = 360 degrees of longitude.  The interpretation of the Variable y is a bit
-more complicated because it doesn't start and end at the poles (+/- 90 degrees latitude),
-but the arithmetic is similar.
+60 minutes in one degree. So a grid with a 360-degree range of coverage would include 
+360x60 = 21600 columns. And 21600 is, in fact, the order of the Variable x.
+The interpretation of the Variable y is a bit more complicated because it
+doesn't start and end at the poles (+/- 90 degrees latitude), but the arithmetic is similar.
 
 One thing worth noting here is that the authors of ETOPO1 chose to include Variables defining the
-geographic coordinates (latitude and longtitude) associated with each row  and column in the grid.
+geographic coordinates (latitude and longitude) associated with each row  and column in the grid.
 They could have just as easily included variables giving the overall range of the coordinates
 or a uniform cell-spacing specification. However, a lot of products currently being
 produced in NetCDF format seem to prefer the convention used by ETOPO1. This approach
@@ -111,8 +111,6 @@ are not equally spaced, columns that are not equally spaced, etc.).
 Before we look into how to extract numeric (or text) values from a NetCDF Variable,
 let's take a look at the output that would result if we used the same code
 as shown above on the GEBCO_2019.nc file.  
-
-	Variables found in file:
 
 	double lon(lon=86400);
 	  :standard_name = "longitude";
@@ -144,16 +142,15 @@ as shown above on the GEBCO_2019.nc file.
 	  :standard_name = "height_above_reference_ellipsoid";
 	  :_ChunkSizes = 1U, 86400U; // uint
 
-
 As you can see, the GEBCO product uses different variable names than
-ETOPO1. This choice is a matter of convention and taste. Also,
+ETOPO1. The choice of variable names is a matter of convention and taste. In the GEBCO product,
 the order of the lon and lat Variables is four times that of the corresponding
 x and y Variables used in ETOPO1.  These parameters reflect the factor
 of four difference in resolution (15 seconds of arc for GEBCO versus the
 60 minutes of arc used for ETOPO1). The GEBCO product also includes
 a few more descriptive data items than the ETOPO1 product had (including
 units-of-measure, sdn_parameter_name, etc.).  The NetCDF Java API uses the term "attribute"
-to describle these items. The role of NetCDF attributes used in relation to
+to describe these items. The role of NetCDF attributes used in relation to
 Variables is similar to the role of attributes in XML specifications.  Just as an
 XML attribute provides supplemental or descriptive data for the XML element that includes it,
 a NetCDF attribute provides supplemental or descriptive data for the Variable to which
@@ -269,10 +266,10 @@ used for GEBCO 2019, you see that it includes an attribute called "chunk size".
 
 The chunk size is an optional parameter that allows applications to organize the
 layout of data on disk.  The default layout for grid products is in a row-major
-form, and if the chunk size is ommitted (as it was in the ETOPO1 product), that
+form, and if the chunk size is omitted (as it was in the ETOPO1 product), that
 is what will be used. The design for applications that perform intensive access
 to a NetCDF file should pay attention to the chunk size.  A pattern
-of access that follows the sequence in which data is layed out within a file
+of access that follows the sequence in which data is laid out within a file
 will usually operate more efficiently than one that does not. 
 
 Fortunately, the data access in the Java API for NetCDF is quite efficient.
