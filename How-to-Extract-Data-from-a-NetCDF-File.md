@@ -52,7 +52,11 @@ of a Java class named _Variable_.  The example below obtains a list of all the
 Variable instances stored in the NetCDF file and prints it using a Java PrintStream
 named "ps".  In this example, we initialize ps to System.out, but it could also be
 repurposed to write to a text file if we wanted a more permanent record of the extracted
-data.
+data. When printing to standard output, I have one caveat... The 5.1 version of
+the NetCDF Java API had a bug in which it would close standard output when processing
+the GEBCO data (but not the ETOPO1). Therefore I recommend that you use
+more recent versions of the library. 
+
 
 	PrintStream ps = System.out;
 	NetcdfFile ncfile = NetcdfFile.open(inputPath);
@@ -278,19 +282,32 @@ But for intense operations, it can make a difference.  For example,
 running ExtractData on ETOPO1 requires only a few seconds of run time.
 However, as an experiment I modified the ExtractData code to read the NetCDF
 file one column at a time rather than one row at a time. The operation took
-over 20 minutes.
- 
- 
- # References
- General Bathymetric Chart of the Oceans [GEBCO], 2019. _GEBCO Gridded Bathymetry Data_.
- Accessed December 2019 from [https://www.gebco.net/data_and_products/gridded_bathymetry_data/](https://www.gebco.net/data_and_products/gridded_bathymetry_data/)
- 
- National Oceanographic and Atmospheric Administration [NOAA], 2019.
- _ETOPO1 Global Relief Model_. Accessed December 2019 from [https://www.ngdc.noaa.gov/mgg/global/](https://www.ngdc.noaa.gov/mgg/global/)
- 
- Sonalysts, Inc., 2019. _wXstation_. Accessed December 2019 from [http://www.sonalysts.com/products/wxstation/](http://www.sonalysts.com/products/wxstation/)
+over 20 minutes. Of course, that pattern of access was pretty much the worst possible
+way to access the ETOPO1 product and was equivalent to reading through the entire
+file several thousand times. So as long as your application pays attention to
+the design of the data product, it the NetCDF API should provide acceptable performance.
 
- University Corporation for Atmospheric Research [UCAR], 2019. _NetCDF-Java Library_
- Accessed December 2019 from [https://www.unidata.ucar.edu/software/netcdf-java/current/](https://www.unidata.ucar.edu/software/netcdf-java/current/)
+# Conclusion
+While this discussion covered the most important features of the NetCDF API,
+there are a number of additional features available for your use. Furthermore,
+NetCDF is not limited to raster (grid) based products such as those discussed
+in this wiki article. It can also support vector products (lines, point features,
+polygons, etc.).
+
+I hope this article provided a good introduction to using the Java NetCDF API.
+I wish you the best of luck on all of your endeavors.
+
  
+# References
+General Bathymetric Chart of the Oceans [GEBCO], 2019. _GEBCO Gridded Bathymetry Data_.
+Accessed December 2019 from [https://www.gebco.net/data_and_products/gridded_bathymetry_data/](https://www.gebco.net/data_and_products/gridded_bathymetry_data/)
+
+National Oceanographic and Atmospheric Administration [NOAA], 2019.
+_ETOPO1 Global Relief Model_. Accessed December 2019 from [https://www.ngdc.noaa.gov/mgg/global/](https://www.ngdc.noaa.gov/mgg/global/)
+
+Sonalysts, Inc., 2019. _wXstation_. Accessed December 2019 from [http://www.sonalysts.com/products/wxstation/](http://www.sonalysts.com/products/wxstation/)
+
+University Corporation for Atmospheric Research [UCAR], 2019. _NetCDF-Java Library_
+Accessed December 2019 from [https://www.unidata.ucar.edu/software/netcdf-java/current/](https://www.unidata.ucar.edu/software/netcdf-java/current/)
+
  
