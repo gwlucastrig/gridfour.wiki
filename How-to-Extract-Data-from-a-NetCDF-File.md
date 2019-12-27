@@ -48,7 +48,7 @@ in this article omit the exception-handling elements.
 ## Reading the Data
 Having opened the file, it's time for the ExtractData application to extract content.
 The primary mechanism for accessing information in a NetCDF file is through the use
-of a Java class named _Variable_.  The example above obtains a list of all the 
+of a Java class named _Variable_.  The example below obtains a list of all the 
 Variable instances stored in the NetCDF file and prints it using a Java PrintStream
 named "ps".  In this example, we initialize ps to System.out, but it could also be
 repurposed to write to a text file if we wanted a more permanent record of the extracted
