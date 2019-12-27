@@ -63,7 +63,7 @@ data.
 	   ps.println("\n" + v.toString());
 	}
 
-Like a conventional variable, NetCDF Variable objects are identified by name.
+Like conventional variables, NetCDF Variable objects are identified by name.
 And each Variable may be associated with an underlying standard data type (integer, short, float, etc.).
 Variables may store either a single value, an array of values, a grid of values,
 and so forth. Part of the flexibility of a NetCDF file is its ability to store multiple data sets
@@ -71,7 +71,9 @@ within a single file all with differnt names, data types, and raster definitions
 Each data set is associated with one or more Variables.
 
 The Java NetCDF Variable class implements quite a good toString() method.  The text below shows
-the output from the ETOPO1 data file ETOPO1_Ice_c_gmt4.grd
+the output from the ETOPO1 data file ETOPO1_Ice_c_gmt4.grd.  Both the ETOPO1 and GEBCO products contain
+only three Variables. It is, however, common for NetCDF files to contain dozens of variables (often
+including several different kinds of content).
 
 	Variables found in file:
 
