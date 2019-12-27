@@ -150,6 +150,107 @@ of four difference in resolution (15 seconds of arc for GEBCO versus the
 a few more descriptive data items than the ETOPO1 product had (including
 units, sdn_parameter_name, etc.).  The NetCDF Java API uses the term "attribute"
 to describle these items. The role of NetCDF attributes used in relation to
-Variables is similar to the role of attributes in XML specifications.
+Variables is similar to the role of attributes in XML specifications.  Just as an
+XML attribute provides supplemental data for the XML element that includes it,
+a NetCDF attribute provides supplemental data for the Variable to which
+it belongs.
 
- 
+**Extracting the Grid Data from the Raster Variable**
+For the ExtractData demonstration application, I wanted to produce a result
+that would indicate whether the data had been extracted correctly. And it seemed
+like an output image would be a good indicator of success. So the ExtractDemo
+application uses the elevation and bathymetry data from the NetCDF source files
+to create a 720 pixel wide by 360 pixel high image.  Each pixel in the image is
+the average of some number of depth/elevation values from the source files
+(30x30 = 900 values per pixel for ETOPO1, 120x120=14400 values per pixel for GEBCO).
+
+The rasters in both these products are given in row-major order. In other words,
+when we extract data, we can use two nested loops.  The outer loop loops on row,
+the inner on column. 
+
+How do we know that the data is in row-major order?  One clue is to look at
+the first line for the toString() output from the "z" and "elevation" variables:
+
+	int z(y=10800, x=21600)
+	float elevation(lat=43200, lon=86400)
+
+In both cases, the row-related variable (y or lat) is listed first
+followed by the column-related variable (x or lon). This fact suggests that
+the secondary argument (the column element) varies more quickly than the
+row. That, in turn, suggests the order in which we can access the data
+most efficiently.
+
+Of course, the read the content of those variables in code, we need to 
+invoke one of the access methods in the NetCDF API to obtain the variables
+of interest. Upon inspecting the output from the Variable toString() methods
+shown above, we know the names of the Variables associated with the raster (grid).
+Extracting them from the NetCDF file is just a matter of implementing a
+if/then statement based on which product we are processing:
+
+	Variable z; // the variable that ExtractData uses for elevation and bathymetry
+    if (product.startsWith("ETOP")) {
+      z = ncfile.findVariable("z");
+    } else {
+      // the product is GEBCO
+      z = ncfile.findVariable("elevation");
+    }
+
+Next, we need to obtain the dimensions of the grid stored in the
+raster Variable from the NetCDF file:
+
+    int rank = z.getRank();
+    int[] shape = z.getShape();  // will be an array int[rank].
+
+    int nRows = shape[0];
+    int nCols = shape[1];
+    ps.format("Rows:      %8d%n", nRows);
+    ps.format("Columns:   %8d%n", nCols);
+
+The "rank" of a NetCDF variable is essentially the dimensions of the variable.
+A grid has rows and columns, so the z/elevation variable has a rank of 2.
+The latitude and longitude related variables both had rank of 1.  The shape
+array allows NetCDF to pass back information about the size of each
+set of elements contained in the Variable.
+
+The NetCDF API allows an application to access a Variable's content in any order
+that it requires. However, just like any other file-based data format, the most
+efficient access follows the sequence on which the data is organized in the
+file. Because the data is in row-major order, we access it one row at a time.
+This is not always the most optimal pattern for access, and sometimes when
+reading a NetCDF file, an application needs to be aware of a feature called
+a "chunk size".  We'll discuss more about that later on. For now, we can access
+the data using logic in the form shown below.  
+
+In the logic that follows, the application code tells NetCDF the size of the
+block of data it wishes to retrieve by using two arrays dimensioned to the
+rank of the data set. The readOrigin array tells NetCDF where the application
+wishes to start reading data. The readShape tells NetCDF the dimensions of
+the block of data the application wishes to retrieve. The return from
+a Variable's "read" operation is a NetCDF Array.   The array is a one-dimensional
+array of readShape[0]*readShape[1] elements, given in row-major order.
+
+	// define two integer arrays
+	int[] readOrigin = new int[rank];
+	int[] readShape = new int[rank];
+	for (int iRow = 0; iRow < nRows; iRow++) {
+	   // set up to read the entire row, but just one row.
+	   readOrigin[0] = iRow;  // rows are numbered from zero
+	   readOrigin[1] = 0;     // columns are numbered from zero
+	   readShape[0]  = 1;     // read one row
+	   readShape[1]  = nCols; // read the entire set of columns for that row
+
+	   Array array = z.read(readOrigin, readShape);
+	   for (int iCol = 0; iCol < nCols; iCol++) {
+	      double sample = array.getDouble(iCol);
+	      // transfer sample to the collection of data for the picture.
+	   }
+	}
+
+	ncfile.close();   // always a good idea.
+	
+The example above omits the logic for transcribing the input data to the
+image, but you can find it in the source code for [ExtractData.java](https://github.com/gwlucastrig/gridfour/blob/master/demo/src/main/java/org/gridfour/demo/globalDEM/ExtractData.java
+which is posted on the Gridfour Software Project page.  The results are shown below.
+
+![Extracted ETOPO1 data](images/ExtractingDataFromNetCDF/ETOPO1.jpg)
+![Extracted GEBCO_2019 data](images/ExtractingDataFromNetCDF/GEBCO_2019.jpg)
