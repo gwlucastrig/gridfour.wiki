@@ -183,7 +183,7 @@ primary argument (row). That, in turn, suggests the order in which we can access
 most efficiently.
 
 Of course, to read the content of those variables in code, we need to 
-invoke one of the access methods in the NetCDF API to obtain the variables
+invoke one of the access methods in the NetCDF API to obtain the Variables
 of interest. Upon inspecting the output from the Variable toString() methods
 shown above, we know the names of the Variables associated with the raster (grid).
 Extracting them from the NetCDF file is just a matter of implementing a
@@ -208,9 +208,9 @@ raster Variable from the NetCDF file:
     ps.format("Rows:      %8d%n", nRows);
     ps.format("Columns:   %8d%n", nCols);
 
-The "rank" of a NetCDF variable is essentially the dimensions of the variable.
-A grid has rows and columns, so the z/elevation variable has a rank of 2.
-The latitude and longitude related variables both had rank of 1.  The shape
+The _rank_ of a NetCDF variable is essentially the dimensions of the Variable.
+A grid has rows and columns, so the z/elevation Variables have a rank of 2.
+The latitude and longitude related variables both have rank of 1.  The _shape_
 array allows NetCDF to pass back information about the size of each
 set of elements contained in the Variable.
 
@@ -224,7 +224,7 @@ a "chunk size".  We'll discuss more about that later on. For now, we can access
 the data using logic in the form shown below.  
 
 In the logic that follows, the application code tells NetCDF the size of the
-block of data it wishes to retrieve by using two arrays dimensioned to the
+block of data it wishes to retrieve by using two arrays sized to the
 rank of the data set. The readOrigin array tells NetCDF where the application
 wishes to start reading data. The readShape tells NetCDF the dimensions of
 the block of data the application wishes to retrieve. The return from
