@@ -1,5 +1,6 @@
-**Under construction -- Content Coming Soon**
+**Under construction -- Corrections and more content coming soon**
 
+# Introduction
 Many important and useful public sources of geophysical data are distributed in the
 _Network Common Data Format_ or NetCDF. NetCDF is a well supported and flexible
 standard that can be adapted to a wide range of data products including both
@@ -27,6 +28,7 @@ is available as part of the "demo" module at  [The Gridfour Software Project](ht
 in the class [ExtractData.java](https://github.com/gwlucastrig/gridfour/blob/master/demo/src/main/java/org/gridfour/demo/globalDEM/ExtractData.java ).
 Some of the code snippets shown below have been modified for use in this article.
 
+# Accessing a NetCDF file
 Let's get started.  Opening a NetCDF file using the Java API is easy. The code block below shows how:
 
     // inputPath is a Java string giving the path to a file such as
@@ -43,7 +45,7 @@ custom exceptions (with a few exceptions), so exception-handling code for NetCDF
 is largely the same as for any Java file-based API. For simplicity, the code snippets
 in this article omit the exception-handling elements.
 
-**Accessing Data**
+## Reading the Data
 Having opened the file, it's time for the ExtractData application to extract content.
 The primary mechanism for accessing information in a NetCDF file is through the use
 of a Java class named _Variable_.  The example above obtains a list of all the 
@@ -155,7 +157,7 @@ XML attribute provides supplemental data for the XML element that includes it,
 a NetCDF attribute provides supplemental data for the Variable to which
 it belongs.
 
-**Extracting the Grid Data from the Raster Variable**
+## Extracting the Grid Data from the Raster Variable
 For the ExtractData demonstration application, I wanted to produce a result
 that would indicate whether the data had been extracted correctly. And it seemed
 like an output image would be a good indicator of success. So the ExtractDemo
@@ -256,7 +258,7 @@ which is posted on the Gridfour Software Project page.  The results are shown be
 ![Extracted ETOPO1 data](images/ExtractingDataFromNetCDF/ETOPO1.jpg)
 ![Extracted GEBCO_2019 data](images/ExtractingDataFromNetCDF/GEBCO_2019.jpg)
 
-**The Chunk Size**
+## The Chunk Size
 If you look at the output from the toString() method for the elevation Variable
 used for GEBCO 2019, you see that it includes an attribute called "chunk size".
 
@@ -280,14 +282,14 @@ file one column at a time rather than one row at a time. The operation took
 over 20 minutes.
  
  
- **References**
+ # References
  General Bathymetric Chart of the Oceans [GEBCO], 2019. _GEBCO Gridded Bathymetry Data_.
- Accessed December 2019 from (https://www.gebco.net/data_and_products/gridded_bathymetry_data/)[https://www.gebco.net/data_and_products/gridded_bathymetry_data/]
+ Accessed December 2019 from [https://www.gebco.net/data_and_products/gridded_bathymetry_data/](https://www.gebco.net/data_and_products/gridded_bathymetry_data/)
  
  National Oceanographic and Atmospheric Administration [NOAA] National Centers for Environmental Information [NCEI], 2019.
- _ETOPO1 Global Nelief Model_. Accessed December 2019 from (https://www.ngdc.noaa.gov/mgg/global/)[https://www.ngdc.noaa.gov/mgg/global/]
+ _ETOPO1 Global Nelief Model_. Accessed December 2019 from [https://www.ngdc.noaa.gov/mgg/global/](https://www.ngdc.noaa.gov/mgg/global/)
  
  University Corporation for Atmospheric Research [UCAR], 2019. _NetCDF-Java Library_
- Accessed December 2019 from (https://www.unidata.ucar.edu/software/netcdf-java/current/)[https://www.unidata.ucar.edu/software/netcdf-java/current/]
+ Accessed December 2019 from [https://www.unidata.ucar.edu/software/netcdf-java/current/](https://www.unidata.ucar.edu/software/netcdf-java/current/)
  
  
