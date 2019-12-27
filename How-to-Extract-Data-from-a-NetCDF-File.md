@@ -63,7 +63,7 @@ data.
 	   ps.println("\n" + v.toString());
 	}
 
-Like a conventional variable, NetCDF variables are identified by name.
+Like a conventional variable, NetCDF Variable objects are identified by name.
 And each Variable may be associated with an underlying standard data type (integer, short, float, etc.).
 Variables may store either a single value, an array of values, a grid of values,
 and so forth. Part of the flexibility of a NetCDF file is its ability to store multiple data sets
@@ -103,7 +103,7 @@ They could have just as easily included variables giving the overall range of th
 or a uniform cell-spacing specification. However, a lot of products currently being
 produced in NetCDF format seem to prefer the convention used by ETOPO1. This approach
 increases the size of the specifications by a small proportion. But it has the advantage
-of flexibility in that it allows for non-uniform coordinate specifications (i.e. rows that
+of flexibility, because it allows for non-uniform coordinate specifications (i.e. rows that
 are not equally spaced, columns that are not equally spaced, etc.).
 
 Before we look into how to extract numeric (or text) values from a NetCDF Variable,
@@ -150,11 +150,11 @@ x and y Variables used in ETOPO1.  These parameters reflect the factor
 of four difference in resolution (15 seconds of arc for GEBCO versus the
 60 minutes of arc used for ETOPO1). The GEBCO product also includes
 a few more descriptive data items than the ETOPO1 product had (including
-units, sdn_parameter_name, etc.).  The NetCDF Java API uses the term "attribute"
+units-of-measure, sdn_parameter_name, etc.).  The NetCDF Java API uses the term "attribute"
 to describle these items. The role of NetCDF attributes used in relation to
 Variables is similar to the role of attributes in XML specifications.  Just as an
-XML attribute provides supplemental data for the XML element that includes it,
-a NetCDF attribute provides supplemental data for the Variable to which
+XML attribute provides supplemental or descriptive data for the XML element that includes it,
+a NetCDF attribute provides supplemental or descriptive data for the Variable to which
 it belongs.
 
 ## Extracting the Grid Data from the Raster Variable
@@ -179,17 +179,17 @@ the first line for the toString() output from the "z" and "elevation" variables:
 In both cases, the row-related variable (y or lat) is listed first
 followed by the column-related variable (x or lon). This fact suggests that
 the secondary argument (the column element) varies more quickly than the
-row. That, in turn, suggests the order in which we can access the data
+primary argument (row). That, in turn, suggests the order in which we can access the data
 most efficiently.
 
-Of course, the read the content of those variables in code, we need to 
+Of course, to read the content of those variables in code, we need to 
 invoke one of the access methods in the NetCDF API to obtain the variables
 of interest. Upon inspecting the output from the Variable toString() methods
 shown above, we know the names of the Variables associated with the raster (grid).
 Extracting them from the NetCDF file is just a matter of implementing a
 if/then statement based on which product we are processing:
 
-	Variable z; // the variable that ExtractData uses for elevation and bathymetry
+    Variable z; // the variable that ExtractData uses for elevation and bathymetry
     if (product.startsWith("ETOP")) {
       z = ncfile.findVariable("z");
     } else {
