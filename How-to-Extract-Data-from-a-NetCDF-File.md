@@ -286,8 +286,8 @@ over 20 minutes.
  General Bathymetric Chart of the Oceans [GEBCO], 2019. _GEBCO Gridded Bathymetry Data_.
  Accessed December 2019 from [https://www.gebco.net/data_and_products/gridded_bathymetry_data/](https://www.gebco.net/data_and_products/gridded_bathymetry_data/)
  
- National Oceanographic and Atmospheric Administration [NOAA] National Centers for Environmental Information [NCEI], 2019.
- _ETOPO1 Global Nelief Model_. Accessed December 2019 from [https://www.ngdc.noaa.gov/mgg/global/](https://www.ngdc.noaa.gov/mgg/global/)
+ National Oceanographic and Atmospheric Administration [NOAA], 2019.
+ _ETOPO1 Global Relief Model_. Accessed December 2019 from [https://www.ngdc.noaa.gov/mgg/global/](https://www.ngdc.noaa.gov/mgg/global/)
  
  University Corporation for Atmospheric Research [UCAR], 2019. _NetCDF-Java Library_
  Accessed December 2019 from [https://www.unidata.ucar.edu/software/netcdf-java/current/](https://www.unidata.ucar.edu/software/netcdf-java/current/)
