@@ -27,7 +27,7 @@ in a regular geographic coordinate grid.
 In the ETOPO1 product, grid points
 are given in a regular spacing of 1 minute of arc (e.g. 60 rows or columns for
 each degree of latitude or longitude). Thus ETOPO1 includes
-(360&#42;60)&#42;(180&#42;60) data values, or about 233 million samples. Storing that
+(360x60)x(180x60) data values, or about 233 million samples. Storing that
 many numeric values in memory requires a lot of capacity, but is not
 out-of-reach for a modern computer. The GEBCO product, however, uses a finer
 resolution based on a grid spacing of 15 seconds of arc (e.g. 240 rows or
@@ -181,7 +181,7 @@ tells G93 to adjust the size of the
 cache so that it is large enough to store an entire row (or entire column)
 of tiles.  Tiles use 4 bytes per each value stored in memory. Because this
 example code specifies a tile size of 90-by-120 grid values, an entire row
-of 180 tiles would require 180&#42;90&#42;120&#42;4 = 7776000 bytes (about 7.4 megabytes).
+of 180 tiles would require 180x90x120x4 = 7776000 bytes (about 7.4 megabytes).
 This setting is not onerous, and will dramatically improve the speed
 of writing a file. 
 
