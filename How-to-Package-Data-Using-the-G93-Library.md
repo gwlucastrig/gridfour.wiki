@@ -27,7 +27,7 @@ in a regular geographic coordinate grid.
 In the ETOPO1 product, grid points
 are given in a regular spacing of 1 minute of arc (e.g. 60 rows or columns for
 each degree of latitude or longitude). Thus ETOPO1 includes
-(360*60)*(180*60) data values, or about 233 million samples. Storing that
+(360&#42;60)&#42;(180&#42;60) data values, or about 233 million samples. Storing that
 many numeric values in memory requires a lot of capacity, but is not
 out-of-reach for a modern computer. The GEBCO product, however, uses a finer
 resolution based on a grid spacing of 15 seconds of arc (e.g. 240 rows or
