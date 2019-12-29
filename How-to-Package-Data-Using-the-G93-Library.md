@@ -51,6 +51,7 @@ tiles ten-degrees across. An application requiring access to
 information in Europe would load the relevant tiles without needing
 to access information from South America.
 
+![Tiling Scheme](images/PackingData/TileScheme.png)
 In G93, the size of tiles are arbitrary (though all tiles must be of
 a uniform size).  Applications are free to specify tile sizes according
 to their needs. In the case of the ETOPO1 data set, the PackageData
@@ -109,14 +110,14 @@ that might use the G93 file.
 	NetcdfFile ncfile = NetcdfFile.open(filePathToSourceETOPO1);
 	Variable z = ncfile.findVariable("z");  // the NetCDF variable for reading values
 
-	int nRows = 10800;  // 90 south to 90 north
-	int nCols = 21600;  // 180 west to 180 east
+	int nRowsInGrid = 10800;  // 90 south to 90 north
+	int nColsInGrid = 21600;  // 180 west to 180 east
 	int nRowsInTile = 90;
 	int nColsInTile = 120;
 
 	// Create a specification for the overall grid and tiling.
 	G93FileSpecification spec
-            = new G93FileSpecification(nRows, nCols, nRowsInTile, nColsInTile);
+            = new G93FileSpecification(nRowsInGrid, nColsInGrid, nRowsInTile, nColsInTile);
 	
 
 	// Create a G93-formatted file for output
@@ -138,7 +139,7 @@ row at a time.  This is the most efficient pattern for accessing the ETOPO1 file
 	int[] readOrigin = new int[2];
 	int[] readShape = new int[2];
 
-	for (int iRow = 0; iRow < nRows; iRow++) {
+	for (int iRow = 0; iRow < nRowsInGrid; iRow++) {
 		readOrigin[0] = iRow;
 		readOrigin[1] = 0;
 		readShape[0] = 1;
@@ -149,7 +150,7 @@ row at a time.  This is the most efficient pattern for accessing the ETOPO1 file
 		// and store it in G93.   ETOPO1 stores data as integers.
 		// GEBCO_2019 stores it as doubles.
 		Array array = z.read(readOrigin, readShape);.
-		for (int iCol = 0; iCol < nCols; iCol++) {
+		for (int iCol = 0; iCol < nColsInGrid; iCol++) {
 			int sample = array.getInt(iCol);
 			g93.storeValue(iRow, iCol, sample);
 		}
