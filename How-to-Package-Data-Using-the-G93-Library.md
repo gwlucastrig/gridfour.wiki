@@ -180,7 +180,7 @@ tells G93 to adjust the size of the
 cache so that it is large enough to store an entire row (or entire column)
 of tiles.  Tiles use 4 bytes per each value stored in memory. Because this
 example code specifies a tile size of 90-by-120 grid values, an entire row
-of 180 tiles would require 180*90*120*4 = 7776000 bytes (about 7.4 megabytes).
+of 180 tiles would require 180&#42;90&#42;120&#42;4 = 7776000 bytes (about 7.4 megabytes).
 This setting is not onerous, and will dramatically improve the speed
 of writing a file. 
 
