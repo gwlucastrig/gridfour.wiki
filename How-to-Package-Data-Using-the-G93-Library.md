@@ -143,7 +143,7 @@ row at a time.  This is the most efficient pattern for accessing the ETOPO1 file
 		readOrigin[0] = iRow;
 		readOrigin[1] = 0;
 		readShape[0] = 1;
-		readShape[1] = nCols;
+		readShape[1] = nColsInGrid;
 		// Read one row of data from the NetCDF file.
 		// The data will be stored in a NetCDF "Array" object.
 		// Then loop on each column, obtain the elevation/bathymetry data
