@@ -328,11 +328,11 @@ on the storage for ETOPO1 and GEBCO_2019 data.  In uncompressed form,
 ETOPO1 data is stored as a 4-byte integer. GEBCO_2019 is stored as
 a 4-byte float. 
 
-|  Product   |  Size (bits/sample) |  Time to Process (sec)|
-| ---------- | ------------------- | --------------------- |
-|  ETOPO1    |      4.460          |      68.3             |
-|  GEBCO     |      2.909          |    1215.5             |
-|  GEBCO x 2 |      3.59           |    1320.3
+|  Product   | Size (bits/sample) | Number of Samples  | Time to Process (sec)|
+| ---------- | ------------------ | ------------------ | -------------------- |
+|  ETOPO1    |      4.460         |    233,280,000     |      68.3            |
+|  GEBCO     |      2.909         |  3,732,480,000     |    1215.5            |
+|  GEBCO x 2 |      3.59          |  3,732,480,000     |    1320.3            |
 
 The bits per sample value for GEBCO is lower than that for ETOPO1 because
 the sample points are closer together (15 seconds of arc versus 1 minute)
