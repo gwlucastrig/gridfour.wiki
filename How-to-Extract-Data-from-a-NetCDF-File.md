@@ -308,11 +308,20 @@ this approach provides a good high-order estimate.  The results are shown below:
 
 | Computation           | ETOPO1                    | GEBCO_2019             |
 | --------------------- | ------------------------- | ---------------------- |
-| Ocean Volume          | 1334139199.5 km^3 km<sup>3</sup>    | 1336850835.8 km<sup>3</sup> |
-| Surface Area          |  361782018.6 km<sup>2</sup>    |   361747563.6 km<sup>2</sup> |
-| Avg. Depth            |       3435.8 m              |      3435.8 m              |  
+| Ocean Volume          | 1334139199 km<sup>3</sup>    | 1336850835 km<sup>3</sup> |
+| Surface Area          |  361782018 km<sup>2</sup>    |   361747563 km<sup>2</sup> |
+| Avg. Depth            |       3435 m              |      3448 m              |  
   
- 
+The numbers printed by the Gridfour application show more digits of precision that is actually
+supported by the data.  The extra digits are intended for testing purposes and should be viewed with
+an appropriate skepticism. The difference in results for the data two products is a consequence
+of their different grid cell size and data sources.
+
+Incidentally, NOAA has posted its own results based on the ETOPO1 data set at 
+[NOAA's Volumes of the World's Oceans](https://www.ngdc.noaa.gov/mgg/global/etopo1_ocean_volumes.html)
+They cite an estimate for the volume of 1,335,000,000 km<sup>3</sup> which is close to the
+Gridfour result.  They also offer an error estimate of 1% which provides a useful insight into
+the quality of the data.
 
 # Conclusion
 While this discussion covered the most important features of the NetCDF API,
