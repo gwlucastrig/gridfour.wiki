@@ -46,7 +46,7 @@ partition large grids into smaller, regularly sized sub-grids
 known as tiles (Adobe, 1992, pg. 68).
 
 The figure below illustrates how a tiling scheme works.  A collection of surface
- elevation and bathymetry data could be divided into regular
+elevation and bathymetry data could be divided into regular
 tiles ten-degrees across. An application requiring access to
 information in Europe would load the relevant tiles without needing
 to access information from South America.
@@ -206,7 +206,7 @@ are not part of the file definition and are not stored between sessions.
 We already introduced the tile-cache size and described how it can affect run-time
 performance. The other setting of interest is
 
-	setIndexCreationEnabled(boolean enabled);
+	g93.setIndexCreationEnabled(boolean enabled);
 
 When writing data to a G93 file, we have the option of telling G93 to write
 an index file when the file is closed. The index file is a companion data file
