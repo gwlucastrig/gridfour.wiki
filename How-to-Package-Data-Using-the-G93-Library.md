@@ -97,7 +97,7 @@ The code fragment below is taken from the PackageData example
 application (with some simplifications applied for the sake of
 this discussion).   PackageData extracts elevation and bathymetry
 values from the ETOPO1 and GEBCO products, and stores the information
-in a G93 file with optional data compreesion.  Both ETOPO1 and GEBCO
+in a G93 file with optional data compression.  Both ETOPO1 and GEBCO
 are distributed in a file format called NetCDF.  A wiki-page describing
 how to read data from NetCDF files is provided at this site under the title
 [How to Extract Data from a NetCDF File](https://github.com/gwlucastrig/gridfour/wiki/How-to-Extract-Data-from-a-NetCDF-File)
