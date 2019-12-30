@@ -15,7 +15,7 @@ example code showing how to use it in your own applications.  As usual,
 code for the applications decribed in this article is available from the
 [The Gridfour Software Project](https://github.com/gwlucastrig/gridfour).
 You may find the code in the Gridfour demo code tree in the class
-[PackageData.java](https://github.com/gwlucastrig/gridfour/blob/master/demo/src/main/java/org/gridfour/demo/globalDEM/PackageData.java ).
+[PackageData.java](https://github.com/gwlucastrig/gridfour/blob/master/demo/src/main/java/org/gridfour/demo/globalDEM/PackageData.java).
 
 ## Sample Data
 A wiki article that describes how to use an API to manipulate and store data
@@ -196,11 +196,168 @@ Had the packaging process populated a single tile at a time
 cache size would not have been required. This consideration applies
 both when writing data and when reading data for a G93 file.
 
+# Other Settings
 
+## Run-time Settings
+By run-time settings, we are referring to those parameters that can be set using
+accessor methods for the G93File class after a G93File is opened. These parameters
+are not part of the file definition and are not stored between sessions.
 
+We already introduced the tile-cache size and described how it can affect run-time
+performance. The other setting of interest is
+
+	setIndexCreationEnabled(boolean enabled);
+
+When writing data to a G93 file, we have the option of telling G93 to write
+an index file when the file is closed. The index file is a companion data file
+written with the sample root name as the G93 file and the file extension ".g9x".
+The index carries information about the location of tiles within the
+G93 file.  Without the index, the G93File class has to perform a scan of
+the full file at start-up. Since G93 files can be quite large, such
+scans can take a few seconds (more on slow file systems).  The availablity of
+an index expedites that process considerably.
+
+## Specification Settings
+In addition to the overall grid size and tiling scheme specifications,
+there are a number of other settings that can be stored in a G93 file header
+when it is created.  These settings are supplied through calls to the
+G93FileSpecification class' accessor methods.
+
+### Coordinate System
+The main G93File API allows an application to read and write raster data
+values by supplying the row and column indices for the values of interest.
+Many real-world applications depend on a horizontal coordinate system
+that relate these values not to grid coordinates, but real-valued
+position information.
+
+Gridfour allows an application to specify two broad categories of coordinate
+systems for file access: _Cartesian Coordinates_ and _Geographic Coordinates_.
+ 
+Although Gridfour is not limited to geographic coordinate systems,
+the two example products we used for this wiki-article are geographic in nature.
+So we will begin with the specification for a geographic coordinate
+system.
+
+As mentioned above, the row and column spacing for ETOPO1 is a uniform 1 minute of
+arc (1/60th of a degree). There are a couple of ETOPO1 variations. The
+one chosen for this discussion runs from south to north and west to east.
+The latitudes start just above the South Pole and run to just below the North.
+The longitudes start just to the east of the International Date Line (180 degrees
+longitude) and extend to just to its west. The following code snippet shows an
+example of how a specification for ETOPO1 geographic coordinates could be constructed:
+
+    G93FileSpecification spec
+            = new G93FileSpecification(nRows, nCols, nRowsInTile, nColsInTile);
+	double h = 1.0/60.0;  // one minute spacing, 1/60th of a degree
+    spec.setGeographicCoordinates(
+             -90+h/2,   // south, first row in grid 
+            -180+h/2,   // west, first column in grid 
+              90-h/2,   // north, last row in grid
+             180-h/2);  // east, last column in grid
+
+Note that the geographic coordinates are given in degrees and specified
+in the order latitude, longitude.
+
+As an example of Cartesian coordinates, consider an example in which the
+(x, y) coordinates are normalized between 0 and 1.  In that case, we might specify
+coordinates using the following
   
+    G93FileSpecification spec
+            = new G93FileSpecification(nRows, nCols, nRowsInTile, nColsInTile);
+    spec.setCartesianCoordinates(
+            0,   // x coordinate of first column in grid 
+            0,   // y coordinate of first row in grid
+            1,   // x coordinate of last column in grid
+            1);  // y coordinate of last row in grid
  
+ Note that the order of the Cartesian coordinates follows the standard practice
+ of being given as (x, y).  In the example above, we assumed that the coordinates
+ were increasing as the row and column index increased.  Consider the case where
+ the x coordinate increased which the y coordinate decreased. Such a specification
+ would look like:
  
+     spec.setCartesianCoordinates(
+            0,   // x coordinate of first column in grid 
+            1,   // y coordinate of first row in grid
+            1,   // x coordinate of last column in grid
+            0);  // y coordinate of last row in grid
+
+The G93File class implements methods for mapping Cartesian or Geographic coordinates 
+to grid coordinates and vice versus.  These are shown below:
+
+	public double []mapGridToCartesian(double row, double column)   // returns x,y
+	public double []mapCartesianToGrid(double   x, double      y)
+	
+	public double []mapGridToGeographic(double row, double column)  // returns lat, lon
+	public double []mapGeographicToGrid(double latitude, longitude) 
+	
+Note that the mapping functions may return and/or accept fractional values for the row
+and column values the process. This feature is intended to support data value interpolation.
+
+## Data definition: rank and data type.
+G93Files can process either scalar values or vector values. For example, surface elevation
+is a scalar value. But ocean currents or surface winds have both direction and magnitude
+and are usually treated as vectors.  For G93, scalar values are said to be of rank 1.
+A vector such as Earth surface wind data would be of rank 2.  Higher rank data is
+supported.
+
+G93Files also allow the specification of integer data or floating point values.
+
+The data type and rank are specified using the following calls:
+
+	spec.setDataModelInt(  int rank);
+	spec.setDataModelFloat(int rank,  double scale,  double offset);
+
+The scale and offset values specified as part of the float model are used for data compression.
+Currently, the data-compression operations implemented for G93 can only handle 
+integer values. So if floating-point data is to be stored in a compressed form, it needs to
+be converted to an integral form.  The scale and offset parameters are used only when
+compressing data. They are applied as:
+
+	intValue = (floatValue-offset) &ast; scale
+	floatValue = (intValue/scale) + offset
+
+## Data Compression
+Data compression is enabled as part of the file specification:
+
+    spec.setDataCompressionEnabled(compressionEnabled);
+
+Data compression is an interesting topic and will be discussed in more
+detail in a future wiki article. For now, we will simply note it's impact
+on the storage for ETOPO1 and GEBCO_2019 data.  In uncompressed form,
+ETOPO1 data is stored as a 4-byte integer. GEBCO_2019 is stored as
+a 4-byte float. 
+
+|  Product   |  Size (bits/sample) |  Time to Process (sec)|
+| ---------- | ------------------- | --------------------- |
+|  ETOPO1    |      4.460          |      68.3             |
+|  GEBCO     |      2.909          |    1215.5             |
+|  GEBCO x 2 |      3.59           |    1320.3
+
+The bits per sample value for GEBCO is lower than that for ETOPO1 because
+the sample points are closer together (15 seconds of arc versus 1 minute)
+and there tends to be less variation in its values from sample to sample.
+Unfortunately, in order to store floating point values using data compression,
+they need to be converted to integer values as described above. Since the
+GEBCO_2019 elevation and depth values are non-integral, truncating the
+decimal part of their values loses some information.  For the second
+GEBCO value in the table above(GEBCO x 2), a scaling factor of two
+was specified for the data model:
+
+	spec.setDataModelFloat(1, 2.0, 0.0);
+
+# Conclusion
+The information given in this wiki article should be enough to get you
+started using G93.  The use of many of the functions described above
+is demonstrated in the [PackageData.java](https://github.com/gwlucastrig/gridfour/blob/master/demo/src/main/java/org/gridfour/demo/globalDEM/PackageData.java)
+application included in the Gridfour software distribution.
+
+The G93 API is still under development. While it has undergone quite a bit of testing, it has seen
+very little actual use. If you encounter issues using G93, please let us know.
+Also, if you identify new features or enhancements you would like added to the API,
+we welcome your suggestions.
+
+
 # References
 Adobe Systems Inc.,  1992. _TIFF Revision 6.0, Final-June 3, 1992_.  Accessed December 2019
 from https://www.itu.int/itudoc/itu-t/com16/tiff-fx/docs/tiff6.pdf
