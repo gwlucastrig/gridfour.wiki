@@ -287,6 +287,33 @@ way to access the ETOPO1 product and was equivalent to reading through the entir
 file several thousand times. So as long as your application pays attention to
 the design of the data product, it the NetCDF API should provide acceptable performance.
 
+# An Extra
+Given that we have two excellent global bathymetry products at our disposal,
+I thought it would be interesting to do something with that data.
+Did you every wonder how much water is in the world's oceans? Having data
+collections of, literally, millions of bottom-depth values should
+allow us to make some estimates.
+
+Each grid cell in the ETOPO1 and GEBCO_2019 data sets covers a distinct
+portion of the Earth's surface. The overall area of these cells varies as
+a function of latitude.  Knowing the row spacing for the various products
+and applying a bit of elementary calculus allows us to compute these areas.
+The code for the calculation can be found in the demonstration class
+[ExtractionCoordinates.java](https://github.com/gwlucastrig/gridfour/blob/master/demo/src/main/java/org/gridfour/demo/globalDEM/ExtractionCoordinates.java)
+which implements a method called getAreaOfEachCellInRow().  As it reads data from
+the NetCDF files, the ExtractData application looks for sample points that
+give negative values (indicating elevations below mean sea level).  Although
+it's not a perfect technique (i.e. Death Valley is below sea level),
+this approach provides a good high-order estimate.  The results are shown below:
+
+| Computation           | ETOPO1                    | GEBCO_2019             |
+| --------------------- | ------------------------- | ---------------------- |
+| Ocean Volume          | 1334139199.5 km^3 km<sup>3</sup>    | 1336850835.8 km<sup>3</sup> |
+| Surface Area          |  361782018.6 km<sup>2</sup>    |   361747563.6 km<sup>2</sup> |
+| Avg. Depth            |       3435.8 m              |      3435.8 m              |  
+  
+ 
+
 # Conclusion
 While this discussion covered the most important features of the NetCDF API,
 there are a number of additional features available for your use. Furthermore,
