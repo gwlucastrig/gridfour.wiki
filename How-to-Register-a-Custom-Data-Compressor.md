@@ -46,7 +46,7 @@ be added to a G93File object.
 
 That's it. When the G93File instance goes to store the data for the file, it will construct an instance
 of the CodecBZip2 class using the default constructor, and then use that instance to perform data compression.
-Naturally, this approach leads to an set of important requirement for a supplemental compressor:
+Naturally, this approach leads to three important requirements for a supplemental compressor:
 1. G93 must be able to construct an instance using the default constructor and that instance must be fully
 initialized and ready for operations when initialized.
 2. The Java Virtual Machine (JVM) must be able to find the class supplied as a supplemental compressor in its classpath.
@@ -112,6 +112,12 @@ to the existing Deflate compressor class included in the Gridfour code
 distribution.  So implementing CodecBZip2 was just a matter of copying
 the existing CodecDeflate compressor and replacing the calls to the
 Java Deflate API with calls to the Apache Compress BZip2 API.
+
+However, it is important to note that the fact that we chose to simply refactor
+an existing module doesn't mean that all alternate compression techniques
+need to do the same thing. One of the ideas of G93 is to provide as much room
+for experimentation and variation as possible. So if you do wish to write your own
+compressor variation, feel free to do things differently. 
 
 # Conclusion
 The experiment with the BZip2 compression only explored a small fraction
