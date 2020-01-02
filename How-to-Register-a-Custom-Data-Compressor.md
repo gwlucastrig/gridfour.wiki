@@ -51,3 +51,76 @@ Naturally, this approach leads to an set of important requirement for a suppleme
 initialized and ready for operations when initialized.
 2. The Java Virtual Machine (JVM) must be able to find the class supplied as a supplemental compressor in its classpath.
 3. The supplemental compressor must implement the interface IG93CompressorCodec.
+
+## Does BZip2 Make Things Better?
+For this article, I implemented the CodeBZip2 class and ran it on the ETOPO1 data set that has been
+the subject of other "How-to" articles in this series.  There results are as follows:
+
+|   Version    |   Time to Process   |  Bits/Symbol  |  File Size  |
+| ------------ | ------------------- | ------------- | ----------- |
+| Standard     |    72 Seconds       |   4.46        |  127.1 MB   |
+| BZip2 Added  |   212 Seconds       |   4.20        |  119.7 MB   |
+   
+As you can see, the saving was modest, though the additional processing for
+adding BZip2 to the processing made a substantial increase in the processing time.
+Like many data compression techniques, BZip2 requires substantially more processing
+to compress data, than to decompress it. So this extra processing time would be
+a one-time expense.
+
+Details of how the Gridfour compressors work will be the subject of a future
+wiki article. For now, it is sufficient to note that G93 compresses the tiles
+in a data file individually. Each time a tile is written to the file,
+G93 tries each registered compression method and picks the one that works beste.
+Each of the existing compression methods uses "Predictor-Corrector" methods
+to improve the compressability of the data. There are 3 predictor-correctors
+currently supported: Constant, Linear, and Triangle. The statistics below show which 
+compression methods (Huffman, Deflate, and BZip2) were used for compression
+and which predictor.  In the stock setup, Deflate usually produces better results,
+except for about 20 percent of the tiles for which Huffman works better.
+It turns out that BZip2 works well for the same kind of data as Deflate (both
+look for patterns in the data).  So in most cases where Deflate would have
+been used, BZip2 was preferred.  
+
+The following statistics were issued through a call to
+	g93.summarize(System.out, true)
+which was invoked after the storage of the G93 output file was complete.
+The times-used column indicates the number of tiles (and the percent of all tiles)
+for which a particular method was selected. 
+
+	Codec G93_Huffman
+	   Predictor                Times Used        bits/sym   entropy     avg bits in tree/tile
+	   Constant                  393 ( 1.8 %)      1.9         2.3          205.4/20487.5
+	   Linear                   1572 ( 7.3 %)      2.9         2.9          744.3/30985.3
+	   Triangle                 3956 (18.3 %)      3.7         4.0          773.9/39829.3
+	   ConstantWithNulls           0 ( 0.0 %)      0.0         0.0            0.0/0.0
+	Codec G93_Deflate
+	   Predictor               Times Used         bits/sym   entropy     avg bits per tile
+	   Constant                  205 ( 0.9 %)      1.6         2.0         17037.2
+	   Linear                    179 ( 0.8 %)      5.3         5.6         56868.0
+	   Triangle                 1856 ( 8.6 %)      7.1         6.8         77096.0
+	   ConstantWithNulls           0 ( 0.0 %)      0.0         0.0            0.0
+	Codec BZip2
+	   Predictor               Times Used         bits/sym   entropy     avg bits per tile
+	   Constant                 1269 ( 5.9 %)      1.2         1.4         13022.2
+	   Linear                    954 ( 4.4 %)      2.2         2.6         24079.9
+	   Triangle                11216 (51.9 %)      4.7         5.4         50511.5
+	   ConstantWithNulls           0 ( 0.0 %)      0.0         0.0            0.0
+
+## How the BZip2 Compressor was Created
+For this article, the structure of the BZip2 compressor was very similar
+to the existing Deflate compressor class included in the Gridfour code
+distribution.  So implementing CodecBZip2 was just a matter of copying
+the existing CodecDeflate compressor and replacing the calls to the
+Java Deflate API with calls to the Apache Compress BZip2 API.
+
+# Conclusion
+The experiment with the BZip2 compression only explored a small fraction
+of the possible techniques that could have been tried in my efforts to reduce
+the size of the output file.  But it does illustrate the potential of custom
+compressors to extend the capabilities of the Gridfour Core library.
+
+If you choose to conduct your own investigations, we look forward to hearing
+about your results.  Who knows?  Perhaps you may discover techniques that
+substantially reduce the storage required for G93-based data products.
+
+ 
