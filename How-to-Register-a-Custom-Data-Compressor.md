@@ -13,10 +13,10 @@ a new compression module based on BZip2. For general data compression applicatio
 BZip2 can produce somewhat better results than Deflate, though it does require more
 processing time and memory resources to do so.
 
-One reason that BZip2 is not included in the stock Gridfour distribution is that the
+One reason that BZip2 is not included in our stock software distribution is that the
 Gridfour Project has adopted a _strict_ rule that the Core Gridfour module does not introduce
-and secondary dependencies to a Java application. The Core module is pure Java code and
-depends only on the standard Java API.  Core has no external dependencies. But, because BZip2
+any secondary dependencies to a Java application. The Core module is pure Java code and
+depends only on the standard Java API.  The Core module has no external dependencies. But, because BZip2
 is not part of the standard Java API, adding it to the Core would have required allowing
 an external dependency. To work around that restriction the G93 file specification allows an application
 to register compression classes that belong to libraries external to Core.
