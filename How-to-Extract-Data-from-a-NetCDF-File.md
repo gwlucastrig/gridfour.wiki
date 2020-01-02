@@ -26,7 +26,8 @@ The figure below illustrates the difference in resolution for the two data sets.
 The full source code for the Java application described in this article
 is available as part of the "demo" module at  [The Gridfour Software Project](https://github.com/gwlucastrig/gridfour).
 in the class [ExtractData.java](https://github.com/gwlucastrig/gridfour/blob/master/demo/src/main/java/org/gridfour/demo/globalDEM/ExtractData.java ).
-Some of the code snippets shown below have been modified for use in this article.
+Some of the code snippets shown below have been modified for use in this article. The examples will help to clarify
+how to read NetCDF files in Java.
 
 # Accessing a NetCDF file
 Let's get started.  Opening a NetCDF file using the Java API is easy. The code block below shows how:
