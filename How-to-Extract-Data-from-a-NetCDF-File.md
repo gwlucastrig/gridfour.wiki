@@ -322,7 +322,8 @@ Incidentally, NOAA has posted its own results based on the ETOPO1 data set at
 [NOAA's Volumes of the World's Oceans](https://www.ngdc.noaa.gov/mgg/global/etopo1_ocean_volumes.html)
 They cite an estimate for the volume of 1,335,000,000 km<sup>3</sup> which is close to the
 Gridfour result.  They also offer an error estimate of 1% which provides a useful insight into
-the quality of the data.
+how NOAA views the quality of the data. Given the many unknowns in surveying the world's oceans,
+one percent isn't bad...
 
 # Conclusion
 While this discussion covered the most important features of the NetCDF API,
