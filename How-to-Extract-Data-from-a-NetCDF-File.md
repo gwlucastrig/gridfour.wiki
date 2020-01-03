@@ -331,7 +331,11 @@ NetCDF is not limited to raster (grid) based products such as those discussed
 in this wiki article. It can also support vector products (lines, point features,
 polygons, etc.).
 
-I hope this article provided a good introduction to using the Java NetCDF API.
+Readers who would like to learn more about the NetCDF internals and API may do
+so by visiting the official [NetCDF Java Tutorial](https://www.unidata.ucar.edu/software/netcdf-java/current/tutorial/index.html). You can also find additional examples and
+"insider" information about the  [Unidata NetCDF Java](https://www.unidata.ucar.edu/software/netcdf-java/) page.
+
+I hope this article will help simplify some of the issues in getting started with the Java NetCDF API.
 I wish you the best of luck on all of your endeavors.
 
  
