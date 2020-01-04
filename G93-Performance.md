@@ -67,6 +67,7 @@ files and the compressed forms.
 | Row Blocks    |   2.76   |  5.52        |  65.32     |  103.47    |
 | Row-Major     |   2.91   |  5.76        |  66.83     |  107.67    |
 | Column-Major  |   3.29   |  6.28        |  96.83     |  148.27    |
+| Tile Block    |   1.90   |  4.74        |  29.40     |   77.66    |
 | Tile Load     |   0.53   |  3.33        |  20.81     |   69.32    |
 
 
@@ -125,14 +126,14 @@ that the g93.readBlock() method may present opportunities for improvement.
 ## The Cost of Reading Data from the File
 The Tile Load test retrieves just one point for tile. Thus the run time for
 the test is essentially just the time required to load read the individual tiles from
-the data file.  The times listed for Tile Load are quite a bit smaller
-than for the other tests. This fact indicates that a lot of the
-run time required for the tests is not due to direct file access,
-but to the overhead required to identify and copy the correct data
-elements in API's internal memory.  At present, this overhead is
-rather higher than one might expect. Again, the result suggests
-that there may be opportunities for internal streamlining in accessing
-the data.
+the data file.  The Tile Block test follows the same pattern as Tile Load,
+but loads the entire content of the tile using the readBlock() method.
+So the difference in time for the tests is just the overhead of indexing
+and copying the data from the tile to the result array.
+
+At present, the Tile Block read times are significantly lower than those
+of the Row Block test. Again, this result suggests that there may be
+opportunities to optimize the access code for the read routines.
 
 ## Why G93 Does not use Memory Mapped File Access
 The G93 API does not use Java's memory-map file access. Instead, it
