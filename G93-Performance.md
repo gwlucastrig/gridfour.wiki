@@ -194,7 +194,7 @@ scaling factors as shown in the results below.
 |  Product   | Size (bits/sample) | Number of Samples  | Time to Compress (sec) |
 | ---------- | ------------------ | ------------------ | ---------------------- |
 |  ETOPO1    |      4.46          |    233,280,000     |      68.3              |
-|  GEBCO     |      2.91          |  3,732,480,000     |    1215.5              |
+|  GEBCO     |      2.89          |  3,732,480,000     |    1252.1              |
 |  GEBCO x 2 |      3.56          |  3,732,480,000     |    1210.7              |
 |  GEBCO x 4 |      4.35          |  3,732,480,000     |    1193.7              |
 
