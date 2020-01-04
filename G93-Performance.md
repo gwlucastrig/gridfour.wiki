@@ -1,1 +1,231 @@
-**Under Construction**
+**Under Construction -- Updates and Additional Detail Coming Soon**
+
+# Introduction
+The primary design goal for Gridfour's G93 API was to create an API that would
+provide a simple and reliable interface for working with grid-based data sources.
+And, in designing the G93 file format, we sought to develop a file-format specification
+that would be stable across future versions, portable across different operating environments
+and implementation languages, and suitable for long-term archiving of data.
+
+None of that would matter if the G93 software did not provide acceptable performance.
+
+This document describes the results of performance tests for the G93 software that were
+aimed at assessing the usefulness of the implementation. The tests involved
+performing various patterns of data access on two medium-to-large raster
+data products.  The tests were performed on a medium-quality laptop with 16 GB of installed memory
+and standard Solid State Drive (SSD).
+
+In evaluating the Java implementation for G93, we were interested in two
+kinds of performance: speed of access and data compression ratios. The tests
+were performed using two publicly available data sets: ETOPO1 and GEBCO_2019.
+These products, which provide world-wide elevation and ocean bottom depth information,
+are described elsewhere in this wiki in the article (INSERT LINK).
+
+The following table gives physical details for the test data files. Grid dimensions
+are given in number of rows by number of columns.
+
+| Product    |  File Size   | Grid Dimensions  |  # Values     | Bits/Value  |
+| ---------- | ------------ | ---------------- | ------------- | ----------- |
+| ETOPO1     |    890 MB    |  10800x21600     | > 233 Million |  32.01      |
+| GEBCO 2019 |  11180 MB    |  43200x86400     | > 3.7 Billion |  25.18      |
+
+The ETOPO1 data is stored as 4-byte integers giving depth/elevation in meters.
+Its values range from -10803 meters depth to 8333 meters height. The GEBCO_2019
+data is stored as floating point values in a moderately compact form.
+Its values range from -10880.588 meters to 8613.156 meters.
+
+
+# Performance Tests
+The source data products are distributed in the well-known NetCDF data format.
+The data in the products is stored in row-major order, so the most efficient
+pattern of access for reading them is one-row-at-a-time.
+
+The G93 data is intended to support efficient data access regardless of
+what pattern is used to read or write them. Like the source data, the G93 test files
+used for this evaluation were written in a row-major order.  So accessing
+the G93 data on grid-point-at-a-time in row-major order would traverse the
+file in the order that it was laid out.  Not surprisingly,
+sequential access of the G93 files tends to be the fastest pattern of
+access.
+
+In practice, real-world applications tend to process data from
+large grids in blocks of neighboring data points, focusing on a small
+subset of the overall collection. The test patterns used for this evaluation
+were based on that assumption. Except for the "Tile Load" case, 
+the involved 100 percent data retreival.  The "block" tests
+used the G93 block API to read multiple values at once. Other
+tests read values one-at-a-time.
+
+The following table lists timing results for various patterns
+of access. Times are given in seconds.   Results are given
+for both the standard (non-compressed) variations of the G93
+files and the compressed forms.
+
+
+|  Pattern      |  ETOPO1  |  ETOP01 Comp | GEBCO_2019 | GEBCO Comp |
+| ------------- | -------- | ------------ | ---------- | ---------- |
+| Row Blocks    |   2.76   |  5.52        |  65.32     |  103.47    |
+| Row-Major     |   2.91   |  5.76        |  66.83     |  107.67    |
+| Column-Major  |   3.29   |  6.28        |  96.83     |  148.27    |
+| Tile Load     |   0.53   |  3.33        |  20.81     |   69.32    |
+
+
+## Row Blocks versus Row-Major
+The Row Blocks test reads each row of data in the source grid in
+a single "read". There are 10800 rows of data in the ETOPO1 product
+and 21600 columns. Thus each block-read operation returns 21600 values.
+This pattern of access is illustrated by the following code snippet
+
+    for (int iRow = 0; iRow < nRowsInRaster; iRow++) {
+      float []block = g93.readBlock(iRow, 0, 1, nColsInRaster);
+	}
+	
+In contrast the Row-Major operation reads the grid points for
+each row one value at a time.   This pattern of access is illustrated
+by the following code snippet:
+
+    for (int iRow = 0; iRow < nRowsInRaster; iRow++) {
+      for (int iCol = 0; iCol < nColumnsInRaster; iCol++) {
+         int sample = g93.readIntValue(iRow, iCol);
+	  }
+	}
+
+The Column-Major pattern is similar, but uses columns as the outer loop.
+
+    for (int iCol = 0; iCol < nColumnsInRaster; iCol++) {
+      for (int iRow = 0; iRow < nRowsInRaster; iRow++) {
+         int sample = g93.readIntValue(iRow, iCol);
+	  }
+	}	
+
+As these code snippets show, the Row-Major and Column-Major patterns
+perform a separate read operation for each data point. Because each of these
+read operations is independent, they involve a overhead
+both for the Java method call and for the internal arithmetic to compute
+an index into the grid and retrieve the associated tile from G93's
+internal tile-cache. This small overhead was multiplied across the
+numerous data read operations that were performed by these tests.
+
+The difference in data-fetching time between the Row-Major and Column-Major
+access pattern is due to the fact that the tiles stored in the
+particular G93 files used for this test were themselves written
+to the file in row-major order (rows of tiles). So two tiles that
+were adjacent in a single row were also adjacent in their file
+locations. However, two tiles that were adjacent in a single
+column were not adjacent in the file. This the Column-Major
+pattern required more file seek-and-fetch operations that the
+Row-Major alternative.
+
+In theory, the block retrievals should be faster
+than the single-point read operations because fewer calls result
+in less overhead. As the table above shows, the difference in the
+operations was detectable, but not especially impressive. This result suggests
+that the g93.readBlock() method may present opportunities for improvement.
+
+## The Cost of Reading Data from the File
+The Tile Load test retrieves just one point for tile. Thus the run time for
+the test is essentially just the time required to load read the individual tiles from
+the data file.  The times listed for Tile Load are quite a bit smaller
+than for the other tests. This fact indicates that a lot of the
+run time required for the tests is not due to direct file access,
+but to the overhead required to identify and copy the correct data
+elements in API's internal memory.  At present, this overhead is
+rather higher than one might expect. Again, the result suggests
+that there may be opportunities for internal streamlining in accessing
+the data.
+
+## Why G93 Does not use Memory Mapped File Access
+The G93 API does not use Java's memory-map file access. Instead, it
+uses old-school file read-and-write operations. The reason for this
+is based on known problems in Java. First, Java does not support
+memory-mapped file access for files larger than 2.1 gigabytes,
+and raster files of that size or larger are common in scientific
+applications. Additionally, there are reports that Java does not
+always close memory mapped files and clean up resources when
+running under Windows. Thus, in the implementation phase,
+we decided to avoid memory mapped files.
+
+
+# Data Compression
+Although there are many good general-purpose data compression utilities
+available to the software community, raster-based data files tend to
+compress only moderately well. For example, consider the compression results for
+ETOPO1 using two well-known compression formats, Zip and 7Z.
+
+| Product           |  Size (bytes)  | Reduction  | Bits/Value |
+| ----------------- | -------------- | ---------- | ---------- |
+| ETOPO1 (standard) | 933,379,908    |   100.0 %  | 32.01      |
+| ETOPO1 Zip        | 302,408,467    |    32.4 %  | 10.37      |
+| ETOPO1 7Z         | 203,536,766    |    21.8 %  |  6.98      |
+
+General-purpose compression has the disadvantage that in order to access
+any of the data in the file, it is necessary to decompress the whole
+thing. 
+
+The G93 API uses standard compression technques (Huffman coding, Deflate),
+but transforms the data so that it is more readily compressed and yields
+better compression ratios. Each tile is compressed individually, so
+an application that wants only part of the data in the file can
+obtain it without decompressing everything else. 
+
+The current implementation of G93 does have a limitation when it
+comes to data that consists of floating-point values. Its existing
+data compression algorithms work only on integer values. This limitation
+is not a problem for ETOPO1, because all of its elevation and depth
+values are given in integral meters.  But the GEBCO_2019 data is given
+as floating point values. 
+
+So in order to store GEBCO in compressed form
+using the current implementation, we need to truncate its values.
+In order to avoid losing all the information in the decimal part
+of the values, G93 multiplies it by an arbitrary scaling value
+before truncation. The larger the scaling value, the more precision
+it preserves.
+
+One can reasonably ask just how much precision the GEBCO data really
+requires.  For ocean data with 1/2 kilometer sample spacing,
+even an accuracy of 1 meter is more than is warranted. Even on land, it is unlikely
+than many of the points in the data set are accurate to within 1 meter of the
+actual surface elevation. However, for purposes of this test, we were
+interested in how well the algorithm would work, so we applied various
+scaling factors as shown in the results below.
+
+|  Product   | Size (bits/sample) | Number of Samples  | Time to Compress (sec) |
+| ---------- | ------------------ | ------------------ | ---------------------- |
+|  ETOPO1    |      4.46          |    233,280,000     |      68.3              |
+|  GEBCO     |      2.91          |  3,732,480,000     |    1215.5              |
+|  GEBCO x 2 |      3.56          |  3,732,480,000     |    1210.7              |
+|  GEBCO x 4 |      4.35          |  3,732,480,000     |    1193.7              |
+
+
+ETOPO1 data is stored in the form of integers with a small amount of overhead
+for metadata and file-management elements. As table above shows, G93 data compression reduces
+the raw data for ETOPO1 from 32.01 bits per sample to 4.46 bits per sample.  It's tempting to
+classify that result as a reduction to about 13.9 % of the original data size.
+But this result is not really as good as it seems.  Recall that the data values in ETOPO1
+range from -10803 to 8333.  So the ETOPO1 data could comfortably be stored in
+two-byte (short) integers.  A more accurate assessment might be to say that the
+size decrease is calculated as 4.46/16.01. That represents a reduction
+in size to about 27.9 % of the original. 
+
+# Future Work
+One item that was not fully explored in this article is the effect of disk speed in read
+operations. The testing was, after all, conducted using a system equiped with
+a fast solid-state drive. A future investigation will use an USB external disk drive to
+see how much extra access time a slower disk requires.
+
+Some of the test results above suggest that there may still be opportunities
+to improve the access speeds, especially for the block-based file access routines.
+Future work will involve a careful review of the code used for the readBlock()
+method.
+
+# Conclusion
+The figures cited in this article provide a rough guide to estimating
+the kind of performance an application designer can expect using the
+G93 API. It also gives an indication of the resources that would be needed
+to process and store data in G93 format.
+
+As with any API, the design of G93 makes assumptions about the way it will
+be accessed. Our hope is that those assumptions are broad enough that
+G93 will provide acceptable performance for most applications.
+
