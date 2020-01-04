@@ -19,7 +19,7 @@ In evaluating the Java implementation for G93, we were interested in two
 kinds of performance: speed of access and data compression ratios. The tests
 were performed using two publicly available data sets: ETOPO1 and GEBCO_2019.
 These products, which provide world-wide elevation and ocean bottom depth information,
-are described elsewhere in this wiki in the article (INSERT LINK).
+are described elsewhere in this wiki in the article [How to Extract Data from a NetCDF File](https://github.com/gwlucastrig/gridfour/wiki/How-to-Extract-Data-from-a-NetCDF-File).
 
 The following table gives physical details for the test data files. Grid dimensions
 are given in number of rows by number of columns.
