@@ -345,6 +345,74 @@ GEBCO value in the table above(GEBCO x 2), a scaling factor of two
 was specified for the data model:
 
 	spec.setDataModelFloat(1, 2.0, 0.0);
+	
+## Adding Supplemental Content with Variable Length Records
+In order to maintain a simple design, the G93 API presents a deliberately
+simple feature set. Even so, we recognize that many users have application-specific
+requirements for the product. In some cases, users may wish to attach supplemental
+data to a G93 file. This requirement can be met through the use of the
+Variable Length Record feature.
+
+Variable Length Records (VLRs) are blocks of text or binary data that can be
+stored as part of a G93 file. The G93 API treats these elements as _opaque_ and
+does not perform any operation related to their content. These elements may be
+stored or retrieved using identification tags provided by the application.
+
+The ETOPO1 and GEBCO products provide an example of how this feature may be used.
+Both data sets are based on geophysical information and, naturally, there are
+industry standards for specifying metadata related to their content. 
+Because G93 is intended to be a general-purpose utility,
+adding direct support for such standards is outside its scope. However, the PackageData
+demonstration application implements code for storing relevant metadata in a
+G93 file.
+
+The metadata bundled with the demonstration code is based on the _Well-Known Text (WKT)_ standard
+which is supported by many Geographic Information Systems. Well-Known Text files provide
+information about coordinate systems (map projections), units of measure, and 
+specifications for Earth's size and shape ("datums"), and other information
+needed to accurately represent the data on a map. While neither ETOPO1 nor GEBCO
+supply WKT files in their distributions, both include relevant specifications on
+their product web sites. For the demo, we used the information to create a
+file called GlobalMSL.prj that contains metadata in WKT format.
+
+Variable Length Records are stored using a call to the G93File class' storeVariableLengthRecord()
+method as shown in the following code snippet:
+
+	byte []b; // an array of bytes containing the WKT data
+	
+    g93.storeVariableLengthRecord(
+            "G93_Projection",
+            2111,
+            "WKT Projection Metadata",
+            b, 0, b.length, true);
+
+The first two arguments in the call provide application-defined identification
+keys for the variable length text.  The last argument indicates that the payload (content)
+for the VLR is a text product. An application wishing to fetch the information
+from the G93 file would do so by calling
+
+    VariableLengthRecord vlr = g93.getVariableLengthRecord("G93_Projection", 2111);
+	String payloadText = vlr.readPayloadText();
+
+The method that fetches the VLR is named "get" because the record identifications
+are loaded from a G93 file when it is initially opened. So the method simply gets
+the identification from memory. However, the method that fetches the text
+is named "read" because a file-read operation is needed to retrieve it.
+
+As mentioned above, the assignment of the identification string and numeric
+value (in this case, "G93_Projection" and 2111) are arbitrary and are defined
+by the application. The parameters used for this example are based on the LAS file
+standard that are used for terrestrial Lidar (see [What is Lidar?](https://oceanservice.noaa.gov/facts/lidar.html)
+at the National Oceanic and Atmospheric Administration web site).
+The LAS standard defines a data structure called "Variable Length Record"
+which was the model for the G93 implementation.  LAS uses the identifications
+LASF_Projection, 2111 for Well-Known Text.
+ 
+At present, there is no registry or official standard for specifying
+identification strings in G93. The development of such a resource would
+depend on much wider adoption of G93 than is currently the case. 
+	
+ 
 
 # Conclusion
 The information given in this wiki article should be enough to get you
