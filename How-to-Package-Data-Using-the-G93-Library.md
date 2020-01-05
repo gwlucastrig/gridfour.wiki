@@ -348,7 +348,7 @@ was specified for the data model:
 	
 ## Adding Supplemental Content with Variable Length Records
 In order to maintain a simple design, the G93 API presents a deliberately
-simple feature set. Even so, we recognize that many users have application-specific
+minimal feature set. Even so, we recognize that many users have application-specific
 requirements for the product. In some cases, users may wish to attach supplemental
 data to a G93 file. This requirement can be met through the use of the
 Variable Length Record feature.
@@ -378,7 +378,7 @@ file called GlobalMSL.prj that contains metadata in WKT format.
 Variable Length Records are stored using a call to the G93File class' storeVariableLengthRecord()
 method as shown in the following code snippet:
 
-	byte []b; // an array of bytes containing the WKT data
+    byte []b; // an array of bytes containing the WKT data
 	
     g93.storeVariableLengthRecord(
             "G93_Projection",
@@ -392,7 +392,7 @@ for the VLR is a text product. An application wishing to fetch the information
 from the G93 file would do so by calling
 
     VariableLengthRecord vlr = g93.getVariableLengthRecord("G93_Projection", 2111);
-	String payloadText = vlr.readPayloadText();
+    String payloadText = vlr.readPayloadText();
 
 The method that fetches the VLR is named "get" because the record identifications
 are loaded from a G93 file when it is initially opened. So the method simply gets
