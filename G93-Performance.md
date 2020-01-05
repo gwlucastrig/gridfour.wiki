@@ -143,7 +143,7 @@ memory-mapped file access for files larger than 2.1 gigabytes,
 and raster files of that size or larger are common in scientific
 applications. Additionally, there are reports that Java does not
 always close memory mapped files and clean up resources when
-running under Windows. Thus, in the implementation phase,
+running under Windows. Thus, for the initial implementation,
 we decided to avoid memory mapped files.
 
 
