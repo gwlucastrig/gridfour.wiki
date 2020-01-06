@@ -70,7 +70,9 @@ a one-time expense.
 Details of how the Gridfour compressors work will be the subject of a future
 wiki article. For now, it is sufficient to note that G93 compresses the tiles
 in a data file individually. Each time a tile is written to the file,
-G93 tries each registered compression method and picks the one that works beste.
+G93 tries each registered compression method and picks the one that yields
+the largest reduction in data storage size.
+
 Each of the existing compression methods uses "Predictor-Corrector" methods
 to improve the compressability of the data. There are 3 predictor-correctors
 currently supported: Constant, Linear, and Triangle. The statistics below show which 
