@@ -242,9 +242,8 @@ As mentioned above, the row and column spacing for ETOPO1 is a uniform 1 minute 
 arc (1/60th of a degree). There are a couple of ETOPO1 variations. The
 one chosen for this discussion runs from south to north and west to east.
 The latitudes start just above the South Pole and run to just below the North.
-The longitudes start just to the east of the International Date Line (180 degrees
-longitude) and extend to just to its west. The following code snippet shows an
-example of how a specification for ETOPO1 geographic coordinates could be constructed:
+The longitudes start just to the east of the International Date Line (-179.99166
+longitude) and extend to just to its west (+179.99166 longitude). The following code snippet shows an example of how a specification for ETOPO1 geographic coordinates could be constructed:
 
     G93FileSpecification spec
             = new G93FileSpecification(nRows, nCols, nRowsInTile, nColsInTile);
@@ -256,7 +255,8 @@ example of how a specification for ETOPO1 geographic coordinates could be constr
              180-h/2);  // east, last column in grid
 
 Note that the geographic coordinates are given in degrees and specified
-in the order latitude, longitude.
+in the order latitude, longitude.  West longitudes are given as negative
+values. East longitudes are given as positive values.
 
 As an example of Cartesian coordinates, consider an example in which the
 (x, y) coordinates are normalized between 0 and 1.  In that case, we might specify
