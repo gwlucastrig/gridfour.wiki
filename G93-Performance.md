@@ -114,7 +114,7 @@ to the file in row-major order (rows of tiles). So two tiles that
 were adjacent in a single row were also adjacent in their file
 locations. However, two tiles that were adjacent in a single
 column were not adjacent in the file. This the Column-Major
-pattern required more file seek-and-fetch operations that the
+pattern required more file seek-and-fetch operations than the
 Row-Major alternative.
 
 In theory, the block retrievals should be faster
@@ -153,17 +153,23 @@ available to the software community, raster-based data files tend to
 compress only moderately well. For example, consider the compression results for
 ETOPO1 using two well-known compression formats, Zip and 7Z.
 
-| Product           |  Size (bytes)  | Reduction  | Bits/Value |
-| ----------------- | -------------- | ---------- | ---------- |
-| ETOPO1 (standard) | 933,379,908    |   100.0 %  | 32.01      |
-| ETOPO1 Zip        | 302,408,467    |    32.4 %  | 10.37      |
-| ETOPO1 7Z         | 203,536,766    |    21.8 %  |  6.98      |
+| Product           |  Size (bytes)  | Relative Size  | Bits/Value |
+| ----------------- | -------------- | -------------- | ---------- |
+| ETOPO1 (standard) | 933,379,908    |   100.0 %      | 32.01      |
+| ETOPO1 Zip        | 302,408,467    |    32.4 %      | 10.37      |
+| ETOPO1 7Z         | 203,536,766    |    21.8 %      |  6.98      |
 
-General-purpose compression has the disadvantage that in order to access
-any of the data in the file, it is necessary to decompress the whole
-thing. 
+These metrics in the table above actually overstate the effectiveness of the
+general-purpose compression.  The ETOPO1 data is packaged using 4-byte integer values,
+but the actual data would fit into 2-byte short integers. Thus the high-order bytes in
+the file are largely redundant. 
 
-The G93 API uses standard compression technques (Huffman coding, Deflate),
+It is also worth nothing that general-purpose compression has the disadvantage
+that in order to access any of the data in the file, it is necessary to decompress the whole
+thing. For many grid-based applications, only a small portion of a raster file is needed
+at any particular time.
+
+The G93 API uses standard compression techniques (Huffman coding, Deflate),
 but transforms the data so that it is more readily compressed and yields
 better compression ratios. Each tile is compressed individually, so
 an application that wants only part of the data in the file can
