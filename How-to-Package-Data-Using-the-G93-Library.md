@@ -4,15 +4,15 @@
 Gridfour's G93File classes help Java applications manage raster (grid) data in situations
 where the size of the data exceeds what could reasonably be kept in memory.  To do so,
 it provides an API that allows an application to seamlessly swap blocks of the grid
-in and out of memory. The G93 library and file format also provide a way of
+between memory and data files. The G93 library and file format also provide a way of
 storing raster data in files that can be shared between applications or used
 across multiple application runs. And, in cases where storage space or
 transmission bandwidth is limited, G93 provides built-in data compression
-that can reduce storage requirements by a factor of four.
+that can reduce storage requirements by at least a factor of four.
 
 This article gives an introduction to the Java API for G93 and offers
 example code showing how to use it in your own applications.  As usual,
-code for the applications decribed in this article is available from the
+code for the applications described in this article is available from the
 [The Gridfour Software Project](https://github.com/gwlucastrig/gridfour).
 You may find the code in the Gridfour demo code tree in the class
 [PackageData.java](https://github.com/gwlucastrig/gridfour/blob/master/demo/src/main/java/org/gridfour/demo/globalDEM/PackageData.java).
@@ -90,7 +90,7 @@ Writing a G93 file is a 3 step process:
    an empty collection of tiles and will typically be smaller than 1 kilobyte
    in size.
 3. Values are added to the file one grid-point at a time. The internal
-   book-keeping and management of tiles is mostly transparent to the
+   bookkeeping and management of tiles is mostly transparent to the
    calling application.
    
 The code fragment below is taken from the PackageData example
@@ -110,8 +110,8 @@ that might use the G93 file.
 	NetcdfFile ncfile = NetcdfFile.open(filePathToSourceETOPO1);
 	Variable z = ncfile.findVariable("z");  // the NetCDF variable for reading values
 
-	int nRowsInGrid = 10800;  // 90 south to 90 north
-	int nColsInGrid = 21600;  // 180 west to 180 east
+	int nRowsInGrid = 10800;  // spans 90 south to 90 north
+	int nColsInGrid = 21600;  // spans 180 west to 180 east
 	int nRowsInTile = 90;
 	int nColsInTile = 120;
 
@@ -182,10 +182,10 @@ cache so that it is large enough to store an entire row (or entire column)
 of tiles.  Tiles use 4 bytes per each value stored in memory. Because this
 example code specifies a tile size of 90-by-120 grid values, an entire row
 of 180 tiles would require 180x90x120x4 = 7776000 bytes (about 7.4 megabytes).
-This setting is not onerous, and will dramatically improve the speed
+This setting is not onerous, and it will dramatically improve the speed
 of writing a file. 
 
-How much difference does the setting make?  With the default "Medium" 
+How much difference does the larger cache make?  With the default "Medium" 
 cache size, the storage process required 237.2 seconds.  With the
 "Large" size setting, it required 9.2 seconds.
 
@@ -200,7 +200,7 @@ both when writing data and when reading data for a G93 file.
 
 ## Run-time Settings
 By run-time settings, we are referring to those parameters that can be set using
-accessor methods for the G93File class after a G93File is opened. These parameters
+access methods for the G93File class after a G93File is opened. These parameters
 are not part of the file definition and are not stored between sessions.
 
 We already introduced the tile-cache size and described how it can affect run-time
@@ -215,13 +215,15 @@ The index carries information about the location of tiles within the
 G93 file.  Without the index, the G93File class has to perform a scan of
 the full file at start-up. Since G93 files can be quite large, such
 scans can take a few seconds (more on slow file systems).  The availablity of
-an index expedites that process considerably.
+an index expedites that process considerably. Again, the index file is optional.
+If it was accidentally deleted, the G93 API would be able to open
+the main file just fine.
 
 ## Specification Settings
 In addition to the overall grid size and tiling scheme specifications,
 there are a number of other settings that can be stored in a G93 file header
 when it is created.  These settings are supplied through calls to the
-G93FileSpecification class' accessor methods.
+G93FileSpecification class' access methods.
 
 ### Coordinate System
 The main G93File API allows an application to read and write raster data
@@ -345,15 +347,19 @@ GEBCO value in the table above(GEBCO x 2), a scaling factor of two
 was specified for the data model:
 
 	spec.setDataModelFloat(1, 2.0, 0.0);
+
+Again, we emphasize that the value truncation is required only for compressed data. When data
+is stored in its non-compressed form, the full precision of the 4-byte floating-point variables
+is maintained.
 	
-## Adding Supplemental Content with Variable Length Records
+## Adding Supplemental Content with Variable-Length Records
 In order to maintain a simple design, the G93 API presents a deliberately
 minimal feature set. Even so, we recognize that many users have application-specific
 requirements for the product. In some cases, users may wish to attach supplemental
 data to a G93 file. This requirement can be met through the use of the
-Variable Length Record feature.
+Variable-Length Record feature.
 
-Variable Length Records (VLRs) are blocks of text or binary data that can be
+Variable-Length Records (VLRs) are blocks of text or binary data that can be
 stored as part of a G93 file. The G93 API treats these elements as _opaque_ and
 does not perform any operation related to their content. These elements may be
 stored or retrieved using identification tags provided by the application.
@@ -375,7 +381,7 @@ supply WKT files in their distributions, both include relevant specifications on
 their product web sites. For the demo, we used the information to create a
 file called GlobalMSL.prj that contains metadata in WKT format.
 
-Variable Length Records are stored using a call to the G93File class' storeVariableLengthRecord()
+Variable-Length Records are stored using a call to the G93File class' storeVariableLengthRecord()
 method as shown in the following code snippet:
 
     byte []b; // an array of bytes containing the WKT data
@@ -387,7 +393,7 @@ method as shown in the following code snippet:
             b, 0, b.length, true);
 
 The first two arguments in the call provide application-defined identification
-keys for the variable length text.  The last argument indicates that the payload (content)
+keys for the variable-length text.  The last argument indicates that the payload (content)
 for the VLR is a text product. An application wishing to fetch the information
 from the G93 file would do so by calling
 
@@ -411,8 +417,6 @@ LASF_Projection, 2111 for Well-Known Text.
 At present, there is no registry or official standard for specifying
 identification strings in G93. The development of such a resource would
 depend on much wider adoption of G93 than is currently the case. 
-	
- 
 
 # Conclusion
 The information given in this wiki article should be enough to get you
