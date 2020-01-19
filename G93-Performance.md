@@ -135,8 +135,54 @@ At present, the Tile Block read times are significantly lower than those
 of the Row Block test. Again, this result suggests that there may be
 opportunities to optimize the access code for the read routines.
 
+## Access Times for G93 versus NetCDF
+As mentioned above, the source data used for the performance tests
+described in these notes is distributed in a format called NetCDF.
+G93 is not intended to compete with NetCDF. The two data formats
+are intended for different purposes and to operate in
+different environments. But the Java API for NetCDF is a well-written
+module and, as such, provides a good standard for speed of access.
+Any raster-based file implementation should be able to operate with at least 
+with similar performance as NetCDF. 
+
+The table below gives accessing times for reading the _entire_ data set for
+ETOPO1 and GEBCO_2019, using the Java API for NetCDF and G93 file formats.
+both files can be accessed in random order. But the most efficient way of retrieving
+their content is by following a pattern of access established by their underlying
+data definition. The NetCDF distributions of the ETOPO1 and GEBCO products
+can be accessed most efficiently in row-major order (one complete row at a time).
+The G93 format can be accessed most efficiently one complete tile at a time.
+So performance statistics for those two patterns are included in the table
+below.  Because the NetCDF version of GEBCO_2019 is stored in a semi-compressed
+format, the timing values for the compressed version of G93 are
+more relevant than the uncompressed version. Finally, to clarify the
+differences in behavior between the two API's, the table repeats the
+G93 timing data for row-major access.
+ 
+
+|  Format     |  ETOPO1  | GEBCO_2019 Compressed | GEBCO_2019 |
+| ----------- | -------- | --------------------- | ---------- |
+| NetCDF      |   2.1    |     132.2             |  N/A       | 
+| G93 (tiles) |   1.9    |      77.7             |  29.40     |
+| G93 (rows)  |   2.9    |     107.7             |  66.8      |
+
+The differences in timing reflect the differences in the intention of the
+two packages. NetCDF is a widely used standard for distributing data
+(it also has support for a number of languages besides Java, including C/C++, C#, and Python).
+G93 is intended more for back-end processing for large raster data sets
+in cases where the pattern-of-access is arbitrary or unpredictable. When using NetCDF
+(at least the Java version), it is often helpful if the pattern of data access
+sticks to the underlying organization of the file. For example, when accessing
+the NetCDF file in column-major order, the ETOPO1 read operation took
+1184.3 seconds to complete while G93 took 3.3 seconds.  Of course, we
+need to be a little candid here.  It is possible to devise access patterns that
+defeat both file formts. Had we accessed the G93 and NetCDF files in a completely random 
+pattern for a very large number of data points, we could have achieved equally
+bad performance for both.
+
+
 ## Why G93 Does not use Memory Mapped File Access
-The G93 API does not use Java's memory-map file access. Instead, it
+The G93 API does not use Java's memory-mapped file access. Instead, it
 uses old-school file read-and-write operations. The reason for this
 is based on known problems in Java. First, Java does not support
 memory-mapped file access for files larger than 2.1 gigabytes,
