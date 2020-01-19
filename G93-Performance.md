@@ -147,7 +147,7 @@ with similar performance as NetCDF.
 
 The table below gives accessing times for reading the _entire_ data set for
 ETOPO1 and GEBCO_2019, using the Java API for NetCDF and G93 file formats.
-both files can be accessed in random order. But the most efficient way of retrieving
+Both files can be accessed in random order, but the most efficient way of retrieving
 their content is by following a pattern of access established by their underlying
 data definition. The NetCDF distributions of the ETOPO1 and GEBCO products
 can be accessed most efficiently in row-major order (one complete row at a time).
