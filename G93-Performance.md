@@ -142,8 +142,8 @@ G93 is not intended to compete with NetCDF. The two data formats
 are intended for different purposes and to operate in
 different environments. But the Java API for NetCDF is a well-written
 module and, as such, provides a good standard for speed of access.
-Any raster-based file implementation should be able to operate with at least 
-with similar performance as NetCDF. 
+Any raster-based file implementation should be able to operate with performance that
+is at least as good as NetCDF. 
 
 The table below gives accessing times for reading the _entire_ data set for
 ETOPO1 and GEBCO_2019, using the Java API for NetCDF and G93 file formats.
