@@ -67,7 +67,7 @@ files and the compressed forms.
 | Row Blocks    |   2.76   |  5.52        |  65.32     |  103.47    |
 | Row-Major     |   2.91   |  5.76        |  66.83     |  107.67    |
 | Column-Major  |   3.29   |  6.28        |  96.83     |  148.27    |
-| Tile Block    |   1.90   |  4.74        |  29.40     |   77.66    |
+| Tile Block    |   1.80   |  4.74        |  29.40     |   77.66    |
 | Tile Load     |   0.53   |  3.33        |  20.81     |   69.32    |
 
 
@@ -163,7 +163,7 @@ G93 timing data for row-major access.
 |  Format     |  ETOPO1  | GEBCO_2019 Compressed | GEBCO_2019 |
 | ----------- | -------- | --------------------- | ---------- |
 | NetCDF      |   2.1    |     132.2             |  N/A       | 
-| G93 (tiles) |   1.9    |      77.7             |  29.40     |
+| G93 (tiles) |   1.8    |      77.7             |  29.40     |
 | G93 (rows)  |   2.9    |     107.7             |  66.8      |
 
 The differences in timing reflect the differences in the intention of the
