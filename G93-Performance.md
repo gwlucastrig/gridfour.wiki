@@ -197,18 +197,17 @@ we decided to avoid memory mapped files.
 Although there are many good general-purpose data compression utilities
 available to the software community, raster-based data files tend to
 compress only moderately well. For example, consider the compression results for
-ETOPO1 using two well-known compression formats, Zip and 7Z.
+ETOPO1 using two well-known compression formats, Zip and 7z.  Since the elevation
+values in ETOPO1 range from -10803 to 8333, they can be stored comfortably in
+a two-byte short integer. There are just over 233 million sample points in ETOPO1.
+Storing them as short integers requires leads to a strorage size of 466,560,000 bytes.
+Using Zip and 7z compressors on that data yields the following results.
 
 | Product           |  Size (bytes)  | Relative Size  | Bits/Value |
 | ----------------- | -------------- | -------------- | ---------- |
-| ETOPO1 (standard) | 933,379,908    |   100.0 %      | 32.01      |
-| ETOPO1 Zip        | 302,408,467    |    32.4 %      | 10.37      |
-| ETOPO1 7Z         | 203,536,766    |    21.8 %      |  6.98      |
-
-These metrics in the table above actually overstate the effectiveness of the
-general-purpose compression.  The ETOPO1 data is packaged using 4-byte integer values,
-but the actual data would fit into 2-byte short integers. Thus the high-order bytes in
-the file are largely redundant. 
+| ETOPO1 (standard) | 466,560,000    |   100.0 %      | 16.00      |
+| ETOPO1 Zip        | 309,100,039    |    66.3 %      | 10.60      |
+| ETOPO1 7z         | 201,653,141    |    43.2 %      |  6.92      |
 
 It is also worth nothing that general-purpose compression has the disadvantage
 that in order to access any of the data in the file, it is necessary to decompress the whole
@@ -253,13 +252,8 @@ scaling factors as shown in the results below.
 
 ETOPO1 data is stored in the form of integers with a small amount of overhead
 for metadata and file-management elements. As table above shows, G93 data compression reduces
-the raw data for ETOPO1 from 32.01 bits per sample to 4.46 bits per sample.  It's tempting to
-classify that result as a reduction to about 13.9 % of the original data size.
-But this result is not really as good as it seems.  Recall that the data values in ETOPO1
-range from -10803 to 8333.  So the ETOPO1 data could comfortably be stored in
-two-byte (short) integers.  A more accurate assessment might be to say that the
-size decrease is calculated as 4.46/16.01. That represents a reduction
-in size to about 27.9 % of the original. 
+the raw data for ETOPO1 from 16 bits per sample to 4.46 bits per sample.  So the storage
+required for the data is reduced to about 27.9 % of the original size. 
 
 # Future Work
 One item that was not fully explored in this article is the effect of disk speed in read
