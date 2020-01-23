@@ -200,7 +200,7 @@ compress only moderately well. For example, consider the compression results for
 ETOPO1 using two well-known compression formats, Zip and 7z.  Since the elevation
 values in ETOPO1 range from -10803 to 8333, they can be stored comfortably in
 a two-byte short integer. There are just over 233 million sample points in ETOPO1.
-Storing them as short integers requires leads to a strorage size of 466,560,000 bytes.
+Storing them as short integers leads to a storage size of 466,560,000 bytes.
 Using Zip and 7z compressors on that data yields the following results.
 
 | Product           |  Size (bytes)  | Relative Size  | Bits/Value |
