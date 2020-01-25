@@ -49,7 +49,7 @@ sequential access of the G93 files tends to be the fastest pattern of
 access.
 
 In practice, real-world applications tend to process data from
-large grids in blocks of neighboring data points, focusing on a small
+large grids in blocks of neighboring data points. They usually focus on a small
 subset of the overall collection. The test patterns used for this evaluation
 were based on that assumption. Except for the "Tile Load" case, 
 the involved 100 percent data retreival.  The "block" tests
