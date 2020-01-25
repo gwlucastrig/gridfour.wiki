@@ -52,7 +52,7 @@ In practice, real-world applications tend to process data from
 large grids in blocks of neighboring data points. They usually focus on a small
 subset of the overall collection. The test patterns used for this evaluation
 were based on that assumption. Except for the "Tile Load" case, 
-the involved 100 percent data retreival.  The "block" tests
+they involved 100 percent data retrieval.  The "block" tests
 used the G93 block API to read multiple values at once. Other
 tests read values one-at-a-time.
 
