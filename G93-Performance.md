@@ -49,12 +49,12 @@ sequential access of the G93 files tends to be the fastest pattern of
 access.
 
 In practice, real-world applications tend to process data from
-large grids in blocks of neighboring data points. They usually focus on a small
+large grids in blocks of neighboring data points. So they usually focus on a small
 subset of the overall collection. The test patterns used for this evaluation
 were based on that assumption. Except for the "Tile Load" case, 
 they involved 100 percent data retrieval.  The "block" tests
-used the G93 block API to read multiple values at once. Other
-tests read values one-at-a-time.
+used the G93 block API to read multiple values at once (either an entire
+row or an entire tile). Other tests read values one-at-a-time.
 
 The following table lists timing results for various patterns
 of access. Times are given in seconds.   Results are given
