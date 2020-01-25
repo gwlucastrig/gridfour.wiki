@@ -82,8 +82,11 @@ This pattern of access is illustrated by the following code snippet
 	}
 	
 In contrast the Row-Major operation reads the grid points for
-each row one value at a time.   This pattern of access is illustrated
-by the following code snippet:
+each row one value at a time.   Internally, the G93File class
+reads the data one tile at a time and stores them in a cache as necessary.
+The "read-value" API determines which tile is needed and fetches
+it from the cache each time the application requests a value. This pattern 
+of access is illustrated by the following code snippet:
 
     for (int iRow = 0; iRow < nRowsInRaster; iRow++) {
       for (int iCol = 0; iCol < nColumnsInRaster; iCol++) {
