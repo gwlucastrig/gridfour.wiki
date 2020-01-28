@@ -241,7 +241,8 @@ One can reasonably ask just how much precision the GEBCO data really
 requires.  For ocean data with 1/2 kilometer sample spacing,
 even an accuracy of 1 meter is more than is warranted. Even on land, it is unlikely
 than many of the points in the data set are accurate to within 1 meter of the
-actual surface elevation. However, for purposes of this test, we were
+actual surface elevation. However, the extra precision may help reduce data artifacts
+due to quantization noise. Also, for purposes of this test, we were
 interested in how well the algorithm would work, so we applied various
 scaling factors as shown in the results below.
 
