@@ -73,8 +73,8 @@ in a data file individually. Each time a tile is written to the file,
 G93 tries each registered compression method and picks the one that yields
 the largest reduction in data storage size.
 
-Each of the existing compression methods uses "Predictor-Corrector" methods
-to improve the compressability of the data. There are 3 predictor-correctors
+Each of the existing compression methods uses _Predictive-Transform_ methods
+to improve the compressability of the data. There are 3 predictive-transform models
 currently supported: Constant, Linear, and Triangle. The statistics below show which 
 compression methods (Huffman, Deflate, and BZip2) were used for compression
 and which predictor.  In the stock setup, Deflate usually produces better results,
