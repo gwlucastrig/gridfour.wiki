@@ -276,7 +276,6 @@ the classic algorithm. Once established, the tree is stored according
 to the following recursive algorithm which starts from the
 root node of the tree.
 
-
     1. Introduce with sequence with an unsigned byte indicating the number
        of unique symbols, N, in the tree. Since there will never be zero symbols
        in the tree, G93 stores the value N-1 in this byte. Thus one byte is sufficient
@@ -308,7 +307,7 @@ Thus a safe implementation required the use of a stack.
 
 ## Arithmetic Coding
 Kidner and Smith (2003) demonstrated improvement in compression ratios by using
-arithmetic coding rather than Huffman codes. Because Arithmetic coding reflects
+arithmetic coding rather than Huffman codes. Because arithmetic coding reflects
 the frequency distribution of symbols in the compressed data more accurately than
 Huffman, it can achieve better compression ratios than Huffman.
 Unfortunately, implementing arithmetic coding is more complicated than
