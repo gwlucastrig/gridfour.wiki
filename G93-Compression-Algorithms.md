@@ -100,8 +100,7 @@ The figure below illustrates the pattern.  The seed value is shown as a solid do
 the delta values are all shown as circles. The arrows indicate which samples are
 paired together to compute delta values.
 
-
-# INSERT FIGURE HERE
+![Pattern for Constant-Model Predictive Resolution Transform](images/G93Compression/CompressionPatternDifferencing.png)
 
 It is worth noting that the Constant Model is not unique to this project.
 It is used in a number of specifications including the GRIB2 raster data format
@@ -114,23 +113,18 @@ the Linear Predictor and the Triangle Predictor.
 The Linear Predictor model predicts that the data varies as a linear function. The value
 for the next sample in a sequence is predicted using a straight-line computed from the two
 that preceded it.  The predictor is applied on a row-by-row basis. The vertical coordinate
-of the points that precede the target point are assigned the values ZA, ZB respectively.
+of the points that precede the target point are assigned the values Z<sub>A</sub>, Z<sub>B<sub> respectively.
 If we assume that the grid points are spaced at equal intervals,
-then the predicted value is to Z = 2xZB-ZA.
+then the predicted value is to Z = 2xZ<sub>B</sub>-Z<sub>A</sub>.
+
 The Triangle Predictor was described by Kidner & Smith (1992).  It uses three neighboring
 points A, B, and C, to predict the value of a target sample as shown in the figure below.
-The vertical coordinate of the points are assigned the values ZA, ZB, and ZC respectively.
-By treating the grid as having a unit spacing, so that the distance between each row and column
-is 1, the prediction computation is simplified to ZP = ZB+Zc-ZA.
+The vertical coordinate of the points are assigned the values Z<sub>A</sub>, Z<sub>B</sub>, and Z<sub>C</sub> respectively. By treating the grid as having a unit spacing, so that the distance between each row and column
+is 1, the prediction computation is simplified to Z<sub>P</sub> = Z<sub>B</sub>+Z<sub>C</sub>-Z<sub>A</sub>.
 
-The Triangle Predictor was described by Kidner & Smith (1992).  It uses three neighboring
-points A, B, and C, to predict the value of a target sample as shown in the figure
-below. The vertical coordinate of the points are assigned the values ZA, ZB, and ZC
-respectively. By treating the grid as having a unit spacing, so that the
-distance between each row and column is 1, the prediction computation is
-simplified to ZP = ZB+Zc-ZA..
+![Pattern for Triangle-Model Predictive-Residual Transform](images/G93Compression/CompressionPatternTriangle.png)
 
-# INSERT PICTURE HERE
+ 
 
 Both of Linear and Triangle Predictor require special handling to initialize
 the grid before applying the prediction computations. In the case of the Linear
