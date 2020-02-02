@@ -107,13 +107,14 @@ It is used in a number of specifications including the GRIB2 raster data format
 (NCEP 2005, table 5.6) and the TIFF image format
 (Adobe, 1992, p. 64, “Section 14: Differencing Predictor”).
 
-## Other Predictor Models The current version of G93 implements two additional predictor models:
+## Other Predictor Models
+The current version of G93 implements two additional predictor models:
 the Linear Predictor and the Triangle Predictor.
 
 The Linear Predictor model predicts that the data varies as a linear function. The value
 for the next sample in a sequence is predicted using a straight-line computed from the two
 that preceded it.  The predictor is applied on a row-by-row basis. The vertical coordinate
-of the points that precede the target point are assigned the values Z<sub>A</sub>, Z<sub>B<sub> respectively.
+of the points that precede the target point are assigned the values Z<sub>A</sub>, Z<sub>B</sub> respectively.
 If we assume that the grid points are spaced at equal intervals,
 then the predicted value is to Z = 2xZ<sub>B</sub>-Z<sub>A</sub>.
 
@@ -261,18 +262,18 @@ to the following recursive algorithm which starts from the
 root node of the tree.
 
 
-1.	Introduce with sequence with an unsigned byte indicating the number of unique symbols, N, in the tree. Since there will never be zero symbols in the tree, G93 stores the value N-1 in this byte. Thus one byte is sufficient to represent all possible symbol counts for a M93 representation.
-2.	Traverse the Huffman tree starting from the root node using RecusiveStore(rootNode)
-3.	RecursiveStore(node)
-a.	If the node is a branch
-i.	 Output a bit with value 0.
-ii.	Call RecursiveStore on the left child node.
-iii.	Call RecursiveStore on the right child node.
-iv.	Return.
-b.	If the node is a leaf (a terminal)
-i.	Output a bit with a value 1.
-ii.	Output the symbol.
-iii.	Return
+1. Introduce with sequence with an unsigned byte indicating the number of unique symbols, N, in the tree. Since there will never be zero symbols in the tree, G93 stores the value N-1 in this byte. Thus one byte is sufficient to represent all possible symbol counts for a M93 representation.
+2. Traverse the Huffman tree starting from the root node using RecusiveStore(rootNode)
+3. RecursiveStore(node)
+    a. If the node is a branch
+        i. Output a bit with value 0.
+        ii. Call RecursiveStore on the left child node.
+        iii. Call RecursiveStore on the right child node.
+        iv. Return.
+    b. If the node is a leaf (a terminal)
+        i. Output a bit with a value 1.
+        ii. Output the symbol.
+        iii. Return
 
 In testing with the ETOPO1 data set, there were typically about 100 unique
 symbols in a M32-serialized tile. Storing the Huffman tree algorithm averaged
