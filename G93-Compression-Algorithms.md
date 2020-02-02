@@ -91,8 +91,8 @@ be close together in terms of spatial positions.
 In practice, this requirement is easily met. In the uncompressed form,
 G93 stores grid points in row-major order (one row at a time). So in most cases,
 the predecessor of a grid point is just the sample that preceded it in the row.
-There is, however, one complication. In row-major order, the grid point that
-follows the last point in a row is the first point in the next row.
+There is, however, one edge case that requires special handling. In row-major order,
+the grid point that follows the last point in a row is the first point in the next row.
 So, a predictor-residual based on the constant model needs to implement
 special handling for that transition. In G93, the following rules are applied:
 
@@ -141,7 +141,7 @@ using the following:
 
 Solving for Z<sub>P</sub> yields the computation used by the triangle-model predictive transform.
 
-Both of Linear and Triangle Predictor require special handling to initialize
+Both the Linear and the Triangle Predictor require special handling to initialize
 the grid before applying the prediction computations. In the case of the Linear
 Predictor, G93 uses the seed value and the pattern established for the Constant
 Predictor to pre-populate the first two columns of the grid. In the case of the
@@ -153,12 +153,13 @@ can be used for the remaining grid cells.
 Once the residuals are computed using a predictor-residual model,
 they are passed to compression processes based on conventional data
 compression algorithms such as the Huffman and Deflate techniques
-described above.  Both the Huffman implementation provided with G93
+described above.  Both the custom Huffman implementation included with the G93 code base
 and the Deflate API provided as part of the standard Java library
-are designed to process bytes. So in order to use them to process
-and store the outputs from the predictor-residual models, the residuals
-must somehow be serialized into a byte form. Most of the residuals tend
-to be close to zero, but a non-negligible number of them will be in
+are designed to process bytes. But the predictive-residual models produce output
+in the form of integers. So in order to use them to process
+and store the outputs from the models, the residuals must somehow be serialized
+into a byte form. Most of the residuals tend to be close to zero, so the serialization
+for them is trivial. But a non-negligible number of them will be in
 excess of the value that can be stored in a single byte.
 
 While it would be feasible to simply split out the integer residual
@@ -171,7 +172,7 @@ So using 4 bytes to store these small values would be wasteful.
 To serialize the residuals, G93 uses a scheme that it calls the M32 code.
 M32 is an integer-to-byte coding scheme that adjusts the number of bytes
 in the output to reflect the magnitude of each term in the input.
-Like the UTF-8 character encoding, the first byte in the sequence
+As in the case of the standard UTF-8 character encoding, the first byte in the sequence
 can represent either a literal value or a format-indicator that
 specifies the number of bytes to follow. M32 also resembles the
 variable-length integer code used by SQLite4 (SQLite4, 2019), except that
@@ -334,24 +335,24 @@ for reducing the processing time. Arithmetic coding may be the subject
 of future investigation for the G93 project.    
 
 # References
-Adobe Systems, Inc. (1992). “TIFF Revision 6.0 Final – June 3, 1992”. Retrieved January 2020 from https://www.adobe.io/open/standards/TIFF.html
+Adobe Systems, Inc. (1992). _TIFF Revision 6.0 Final – June 3, 1992_. Retrieved January 2020 from https://www.adobe.io/open/standards/TIFF.html
 
-Cutler, C. Chapin. (1950). U.S. Patent No. 2605361, C. Chapin Cutler, "Differential Quantization of Communication Signals", filed June 29, 1950, issued July 29, 1952
+Cutler, C. Chapin. (1950). U.S. Patent No. 2605361, "Differential Quantization of Communication Signals". Filed June 29, 1950, issued July 29, 1952
 
-Deutsch, L. Peter  (1996). “DEFLATE Compressed Data Format Specification version 1.3”. IETF. p. 1. sec. Abstract. doi:10.17487/RFC1951. RFC 1951. Retrieved 2014-04-23.
+Deutsch, L. Peter  (1996). "DEFLATE Compressed Data Format Specification version 1.3". IETF. p. 1. sec. Abstract. doi:10.17487/RFC1951. RFC 1951. Retrieved 2014-04-23.
 
 Huffman, D. (1952). "A Method for the Construction of Minimum-Redundancy Codes" (PDF). Proceedings of the IRE. 40 (9): 1098–1101. doi:10.1109/JRPROC.1952.273898.
 
-Kidner, D.B. and Smith, D.H. (1992). Compression of digital elevation models by Huffman coding, Computers and Geosciences, 18(8), 1013-1034.
+Kidner, D.B. and Smith, D.H. (1992). "Compression of digital elevation models by Huffman coding". Computers and Geosciences, 18(8), 1013-1034.
 
-Kidner, David B. & Smith, Derek, H. (2003). “Advances in data compression of digital elevation models”. Computers & Geosciences 29 (8), 985-1002.
+Kidner, David B. & Smith, Derek, H. (2003). "Advances in data compression of digital elevation models". Computers & Geosciences 29 (8), 985-1002.
 
-National Weather Service -- National Centers for Environmental Prediction [NCEP], 2005. “NCEP WMO GRIB2 Documentation”. Accessed January 2020 from https://www.nco.ncep.noaa.gov/pmb/docs/grib2/grib2_doc/
+National Weather Service -- National Centers for Environmental Prediction [NCEP], 2005. "NCEP WMO GRIB2 Documentation". Accessed January 2020 from https://www.nco.ncep.noaa.gov/pmb/docs/grib2/grib2_doc/
 
-Nayuki (2020). , “Reference Arithmetic Coding”. Retied January 2020 from https://www.nayuki.io/page/reference-arithmetic-coding
+Nayuki (2020). "Reference Arithmetic Coding". Retrieved January 2020 from https://www.nayuki.io/page/reference-arithmetic-coding
 
-Nelson, M. (1991). The Data Compression Book. M&T Publishing Company, Redwood City, CA.
+Nelson, M. (1991). _The Data Compression Book_. M&T Publishing Company, Redwood City, CA.
 
-SQLite4 (2019). “Variable-Length Integers”. Retrieved October 2019 from https://sqlite.org/src4/doc/trunk/www/varint.wiki.
+SQLite4 (2019). "Variable-Length Integers". Retrieved October 2019 from https://sqlite.org/src4/doc/trunk/www/varint.wiki.
 
-Wikipedia (2020). “Differential pulse-code modulation”. Retrieved January 2020 from https://en.wikipedia.org/wiki/Differential_pulse-code_modulation
+Wikipedia (2020). "Differential pulse-code modulation". Retrieved January 2020 from https://en.wikipedia.org/wiki/Differential_pulse-code_modulation
