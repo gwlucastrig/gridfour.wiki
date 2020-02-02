@@ -51,7 +51,7 @@ Many raster compression techniques address the problem of non-compliant raster
 data by using so called “predictive techniques”. These techniques implement
 models that predict the value at each grid point in the raster. The residuals
 from these predictions (actual value minus predicted value), tend to be small
-in magnitude and more readily compressed than the source data.  This, in its
+in magnitude and more readily compressed than the source data.  Thus, in its
 compressed form, the data is represented using the prediction parameters
 and the compressed residuals. During decompression, these residuals are
 used as “correction factors” that adjust the predicted values to match the original inputs.
@@ -78,7 +78,7 @@ In other words, it assumes that the _values_ of elements that are closely locate
 in the data grid will also be close. And, thanks to this
 similarity (e.g. this tendency for neighboring samples to correlate),
 it is possible to use the values of one or more grid points to predict
-the value of a neighbor. This assumption is true in real-world examples
+the value of a neighbor. This assumption is generally true in real-world examples
 such as elevation data.  We expect that two points a few hundred meters
 apart have a higher probably of being similar than two points placed
 far apart in much different kinds of terrain.  This idea is sometimes referred
