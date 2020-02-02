@@ -132,7 +132,9 @@ point as vectors:
 
 From linear algebra, we can compute the normal to a plane and locate a point on that plane
 using the following:
+
 ![Variables for triangle predictor](images/G93Compression/TriangleAlgebra2.png) 
+
 Solving for Z<sub>P</sub> yields the expression given above.
 
 Both of Linear and Triangle Predictor require special handling to initialize
