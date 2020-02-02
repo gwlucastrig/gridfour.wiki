@@ -262,18 +262,21 @@ to the following recursive algorithm which starts from the
 root node of the tree.
 
 
-1. Introduce with sequence with an unsigned byte indicating the number of unique symbols, N, in the tree. Since there will never be zero symbols in the tree, G93 stores the value N-1 in this byte. Thus one byte is sufficient to represent all possible symbol counts for a M93 representation.
-2. Traverse the Huffman tree starting from the root node using RecusiveStore(rootNode)
-3. RecursiveStore(node)
-    a. If the node is a branch
-        i. Output a bit with value 0.
-        ii. Call RecursiveStore on the left child node.
-        iii. Call RecursiveStore on the right child node.
-        iv. Return.
-    b. If the node is a leaf (a terminal)
-        i. Output a bit with a value 1.
-        ii. Output the symbol.
-        iii. Return
+    1. Introduce with sequence with an unsigned byte indicating the number
+       of unique symbols, N, in the tree. Since there will never be zero symbols
+       in the tree, G93 stores the value N-1 in this byte. Thus one byte is sufficient
+       to represent all possible symbol counts for a M93 representation.
+    2. Traverse the Huffman tree starting from the root node using RecusiveStore(rootNode)
+    3. RecursiveStore(node)
+        a. If the node is a branch
+            i. Output a bit with value 0.
+            ii. Call RecursiveStore on the left child node.
+            iii. Call RecursiveStore on the right child node.
+            iv. Return.
+        b. If the node is a leaf (a terminal)
+            i. Output a bit with a value 1.
+            ii. Output the symbol.
+            iii. Return.
 
 In testing with the ETOPO1 data set, there were typically about 100 unique
 symbols in a M32-serialized tile. Storing the Huffman tree algorithm averaged
