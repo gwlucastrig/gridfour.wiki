@@ -125,7 +125,15 @@ is 1, the prediction computation is simplified to Z<sub>P</sub> = Z<sub>B</sub>+
 
 ![Pattern for Triangle-Model Predictive-Residual Transform](images/G93Compression/CompressionPatternTriangle.png)
 
- 
+To see how this relationship is derived, start by taking each sample and the predicted
+point as vectors:
+
+![Variables for triangle predictor](images/G93Compression/TriangleAlgebra1.png) 
+
+From linear algebra, we can compute the normal to a plane and locate a point on that plane
+using the following:
+![Variables for triangle predictor](images/G93Compression/TriangleAlgebra2.png) 
+Solving for Z<sub>P</sub> yields the expression given above.
 
 Both of Linear and Triangle Predictor require special handling to initialize
 the grid before applying the prediction computations. In the case of the Linear
