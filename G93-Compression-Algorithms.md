@@ -1,4 +1,4 @@
-** Under Construction -- Corrections and Additional Text Coming Soon **
+**Under Construction -- Corrections and Additional Text Coming Soon**
 
 # Introduction
 This document provides details on the design, methods, and algorithms used by the G93 grid-based data compression implementation.
@@ -336,11 +336,11 @@ Cutler, C. Chapin. (1950). U.S. Patent No. 2605361, C. Chapin Cutler, "Different
 
 Deutsch, L. Peter  (1996). “DEFLATE Compressed Data Format Specification version 1.3”. IETF. p. 1. sec. Abstract. doi:10.17487/RFC1951. RFC 1951. Retrieved 2014-04-23.
 
+Huffman, D. (1952). "A Method for the Construction of Minimum-Redundancy Codes" (PDF). Proceedings of the IRE. 40 (9): 1098–1101. doi:10.1109/JRPROC.1952.273898.
+
 Kidner, D.B. and Smith, D.H. (1992). Compression of digital elevation models by Huffman coding, Computers and Geosciences, 18(8), 1013-1034.
 
 Kidner, David B. & Smith, Derek, H. (2003). “Advances in data compression of digital elevation models”. Computers & Geosciences 29 (8), 985-1002.
-
-Huffman, D. (1952). "A Method for the Construction of Minimum-Redundancy Codes" (PDF). Proceedings of the IRE. 40 (9): 1098–1101. doi:10.1109/JRPROC.1952.273898.
 
 National Weather Service -- National Centers for Environmental Prediction [NCEP], 2005. “NCEP WMO GRIB2 Documentation”. Accessed January 2020 from https://www.nco.ncep.noaa.gov/pmb/docs/grib2/grib2_doc/
 
