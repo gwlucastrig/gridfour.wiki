@@ -135,7 +135,7 @@ using the following:
 
 ![Variables for triangle predictor](images/G93Compression/TriangleAlgebra2.png) 
 
-Solving for Z<sub>P</sub> yields the expression given above.
+Solving for Z<sub>P</sub> yields the computation used by the triangle-model predictive transform.
 
 Both of Linear and Triangle Predictor require special handling to initialize
 the grid before applying the prediction computations. In the case of the Linear
@@ -317,11 +317,17 @@ The relative number of tiles for which arithmetic coding was selected remained r
 the same as for the Huffman case described above. But the arithmetic encoder
 reduced the size of the compressed data by about 2 percent. On the other hand,
 arithmetic coding required more processing time than Huffman.
+
+|  Method              |  Bits/Symbol   | Time to Read Tiles |
+| -------------------- | -------------- | ------------------ |
+| Huffman & Deflate    |  4.6           | 1.9                |
+| Arithmetic & Deflate |  4.5           | 7.2                |
+
 It is worth noting that the Reference Implementation focuses on correctness
 of implementation and clarity of code, so lacks some optimizations that
 would tend to complicate or obscure the logic. So, there may be opportunities
 for reducing the processing time. Arithmetic coding may be the subject
-of future investigation for the G93 project.
+of future investigation for the G93 project.    
 
 # References
 Adobe Systems, Inc. (1992). “TIFF Revision 6.0 Final – June 3, 1992”. Retrieved January 2020 from https://www.adobe.io/open/standards/TIFF.html
