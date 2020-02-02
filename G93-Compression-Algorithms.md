@@ -106,7 +106,7 @@ paired together to compute delta values.
 
 ![Pattern for Constant-Model Predictive Resolution Transform](images/G93Compression/CompressionPatternDifferencing.png)
 
-It is worth noting that the Constant Model is not unique to this project.
+It is worth noting that the use of the Constant Model for raster data is not unique to this project.
 It is used in a number of specifications including the GRIB2 raster data format
 (NCEP 2005, table 5.6) and the TIFF image format
 (Adobe, 1992, p. 64, “Section 14: Differencing Predictor”).
