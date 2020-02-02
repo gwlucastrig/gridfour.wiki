@@ -64,8 +64,9 @@ point minus that of its predecessor.  The compressed form of the raster
 data consisted of an initial “seed” value followed by a sequence of delta
 values that could be used to recover the original representation.
 In G93, this technique is referred to as a Constant Predictor Model.
+Other data compression implementations sometimes refer to it as a _differencing technique_.
 In the original Gem93 project, the Constant Predictor approach was inspired by
-a description of audio delta pulse code modulation in “
+a description of audio delta pulse code modulation in
 _The Data Compression Book_ (Nelson, 1991, p. 346). Delta pulse coding is a well-known
 technique that was used in the audio industry as early as the 1950’s (Chaplin, 1952).
 While the Constant Predictor Model predictor is not especially powerful,
