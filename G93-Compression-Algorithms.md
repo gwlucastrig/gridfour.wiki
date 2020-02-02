@@ -6,8 +6,10 @@ This document provides details on the design, methods, and algorithms used by th
 One of the goals for the G93 software is to provide a testbed for developers who are investigating
 data-compression techniques for grid-based data. To illustrate how a compression codec
 (coder-decoder) could be implemented, G93 provides codecs based on the well-known
-Huffman coding (Huffman, 1952) and Deflate algorithms (Deutsch, 1996).  The G93 implementations provide
-moderate data compression with good access speed, but there is certainly room for improvement.
+Huffman coding (Huffman, 1952) and Deflate algorithms (Deutsch, 1996).  
+
+The G93 implementations provide moderate data compression with good
+access speed, but there is certainly room for improvement.
 The algorithms used in the current G93 file management software are based on work that
 was conducted in 1993 for a project called Gem93 under funding from the U.S. Navy.
 Clearly, the state of the art has advanced since that time. Many interesting techniques
