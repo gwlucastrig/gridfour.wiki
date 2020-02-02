@@ -24,8 +24,9 @@ related to raster data compression. ETOPO1 is a global-scale elevation and ocean
 (bathymetry) data set provided on a grid defined by latitude and longitude coordinates.
 Data is given at a uniform angular spacing of 1 minute of arc. The grid is organized
 into 10800 rows and 21600 columns and provides over 233 million data points.
-Elevations are given in the range -10803 meters depth to 8333 meters elevation.
-ETOPO1 was selected as an example for a number of reasons. First, it contains
+Elevations are given in the range -10803 meters (below mean sea level)
+to 8333 meters (above mean sea level). ETOPO1 was selected
+as an example for a number of reasons. First, it contains
 a substantial number of sample points and requires enough storage space to be
 interesting to compress. Second, the surface it describes is highly variable
 and provides a broad spectrum of test cases ranging from flat plains,
