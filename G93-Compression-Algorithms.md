@@ -294,7 +294,7 @@ root node of the tree.
 
 In testing with the ETOPO1 data set, there were typically about 100 unique
 symbols in a M32-serialized tile. Storing the Huffman tree algorithm averaged
-about 776 bits per tile.
+about 782 bits per tile.
 
 For simplicity, the tree-encoding algorithm was described above using a
 recursive approach. In the actual code, it is implemented using a stack.
