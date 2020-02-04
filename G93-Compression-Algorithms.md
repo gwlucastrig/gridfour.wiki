@@ -48,20 +48,20 @@ particularly geophysical information, tends to have a large number of unique
 values and, at least superficially, tends to exhibit relatively little redundancy.
 
 Many raster compression techniques address the problem of non-compliant raster
-data by using so called “predictive techniques”. These techniques implement
+data by using so called _predictive techniques_. These techniques implement
 models that predict the value at each grid point in the raster. The residuals
 from these predictions (actual value minus predicted value), tend to be small
 in magnitude and more readily compressed than the source data.  Thus, in its
 compressed form, the data is represented using the prediction parameters
 and the compressed residuals. During decompression, these residuals are
-used as “correction factors” that adjust the predicted values to match the original inputs.
+used as correction factors that adjust the predicted values to match the original inputs.
 
 ## The Simplest Predictive Technique
 The original 1993 implementation used a simple predictor which assumed that the
 value of the raster data remained constant from grid point to grid point.
 For that predictor, the residual was just the value of the current grid
 point minus that of its predecessor.  The compressed form of the raster
-data consisted of an initial “seed” value followed by a sequence of delta
+data consisted of an initial _seed_ value followed by a sequence of delta
 values that could be used to recover the original representation.
 In G93, this technique is referred to as a Constant Predictor Model.
 Other data compression implementations sometimes refer to it as a _differencing technique_.
@@ -82,7 +82,7 @@ the value of a neighbor. This assumption is generally true in real-world example
 such as elevation data.  We expect that two points a few hundred meters
 apart have a higher probably of being similar than two points placed
 far apart in much different kinds of terrain.  This idea is sometimes referred
-to as “spatial autocorrelation” and has been extensively studied in
+to as "spatial autocorrelation" and has been extensively studied in
 Geographic Information Analysis and other fields. For raster-based data
 compression, it leads a requirement that the ordering of values given
 in a raster be constructed so that two points given in sequence also
@@ -96,7 +96,7 @@ the grid point that follows the last point in a row is the first point in the ne
 So, a predictor-residual based on the constant model needs to implement
 special handling for that transition. In G93, the following rules are applied:
 
-1.	The first grid point in the first row of a tile is treated as a “seed” value.
+1.	The first grid point in the first row of a tile is treated as a "seed" value.
 2.	The difference value for each point in a row, except the first, is computed using the grid point that preceded it.
 3.	The difference values for the first grid point in all rows (except the first row), are computed using the first value in the row that preceded it.
 
@@ -109,7 +109,7 @@ paired together to compute delta values.
 It is worth noting that the use of the Constant Model for raster data is not unique to this project.
 It is used in a number of specifications including the GRIB2 raster data format
 (NCEP 2005, table 5.6) and the TIFF image format
-(Adobe, 1992, p. 64, “Section 14: Differencing Predictor”).
+(Adobe, 1992, p. 64, "Section 14: Differencing Predictor").
 
 ## Other Predictor Models
 The current version of G93 implements two additional predictor models:
@@ -124,8 +124,9 @@ then the predicted value is to Z = 2xZ<sub>B</sub>-Z<sub>A</sub>.
 
 The Triangle Predictor was described by Kidner & Smith (1992).  It uses three neighboring
 points A, B, and C, to predict the value of a target sample as shown in the figure below.
-The vertical coordinate of the points are assigned the values Z<sub>A</sub>, Z<sub>B</sub>, and Z<sub>C</sub> respectively. By treating the grid as having a unit spacing, so that the distance between each row and column
-is 1, the prediction computation is simplified to Z<sub>P</sub> = Z<sub>B</sub>+Z<sub>C</sub>-Z<sub>A</sub>.
+The vertical coordinate of the points are assigned the values Z<sub>A</sub>, Z<sub>B</sub>, and Z<sub>C</sub> respectively. 
+By treating the grid as having a fixed spacing between columns, _s_, and a fixed spacing between rows, _t_,
+the prediction computation is simplified to Z<sub>P</sub> = Z<sub>B</sub>+Z<sub>C</sub>-Z<sub>A</sub>.
 
 ![Pattern for Triangle-Model Predictive-Residual Transform](images/G93Compression/CompressionPatternTriangle.png)
 
@@ -219,7 +220,7 @@ about 65 percent of the tiles with Huffman being selected for the remaining 35.
 Huffman coding was originally developed for the compression of text-based data
 and the terminology associated with it reflects that origin. For these notes,
 we will stick to the usual conventions and refer to the sequence of data values
-to be compressed (the M32 serialized bytes) as the “text”. Individual elements
+to be compressed (the M32 serialized bytes) as the "text". Individual elements
 with the sequence (each M32-serialized byte) will be described as the _symbols_.
 
 Huffman coding is based on an analysis of the frequency with which certain
