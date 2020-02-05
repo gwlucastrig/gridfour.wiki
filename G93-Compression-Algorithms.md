@@ -180,7 +180,7 @@ variable-length integer code used by SQLite4 (SQLite4, 2019), except that
 it supports negative values as well as positive. The first byte
 in the output is essentially a hybrid value. For small-magnitude values (
 in the range -126 to +125), it is just a signed-byte representation
-of the input value. The remaining values &emdash; 126, 127, and -127 and &emdash;
+of the input value. The remaining values &mdash; 126, 127, and -127 and &mdash;
 are used to indicate sequences of length 2, 3, and 4 bytes, respectively.
 The value -128 is used to indicate the null-data code (-2147483648).
 For the multi-byte sequences, the bytes that follow the introducer are
@@ -197,8 +197,8 @@ about 1.013 bytes per grid value.
 # Compressors
 By applying the predictive-residual transformations and M32 serialization,
 the G93 codecs transform the data to a state where it can be processed by
-convention compressor methods. While the transformation can reduce
-the size of the data (as it did for the ETOPO1 example),
+convention compressor methods. While the transformation-serialization process generally
+reduces the size of the data (as it did for the ETOPO1 example),
 its main benefit is that it results in a form with more
 redundancy than the original. And as the redundancy is increased,
 the data becomes more suitable for processing by conventional data compression techniques.
@@ -212,7 +212,7 @@ G93 uses a custom implementation.
 
 During the compression phase, the current implementation of G93 attempts
 to compress data using both codecs and all three predictive-residual transformations.
-It then selects the result that produces the smallest output size.
+It then selects the serialized form that produces the smallest output size.
 In testing with ETOPO1, the Deflate algorithm was selected in
 about 65 percent of the tiles with Huffman being selected for the remaining 35.
 
