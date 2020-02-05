@@ -75,8 +75,8 @@ it is easy to implement and offers excellent run-time performance.
 The Constant Predictor makes a critical assumption about the data. It assumes that
 the values of two points closely located in space will tend to be similar.
 In other words, it assumes that the _values_ of elements that are closely located
-in the data grid will also be close. And, thanks to this
-similarity (e.g. this tendency for neighboring samples to correlate),
+spatially (i.e. in terms of grid coordinates) will also be close together numerically.
+And, thanks to this similarity (e.g. this tendency for neighboring samples to correlate),
 it is possible to use the values of one or more grid points to predict
 the value of a neighbor. This assumption is generally true in real-world examples
 such as elevation data.  We expect that two points a few hundred meters
