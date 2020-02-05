@@ -120,7 +120,7 @@ for the next sample in a sequence is predicted using a straight-line computed fr
 that preceded it.  The predictor is applied on a row-by-row basis. The vertical coordinate
 of the points that precede the target point are assigned the values Z<sub>A</sub>, Z<sub>B</sub> respectively.
 If we assume that the grid points are spaced at equal intervals,
-then the predicted value is to Z = 2xZ<sub>B</sub>-Z<sub>A</sub>.
+then the predicted value, Z<sub>P</sub>, is given by Z<sub>P</sub> = 2xZ<sub>B</sub>-Z<sub>A</sub>.
 
 The Triangle Predictor was described by Kidner & Smith (1992).  It uses three neighboring
 points A, B, and C, to predict the value of a target sample as shown in the figure below.
