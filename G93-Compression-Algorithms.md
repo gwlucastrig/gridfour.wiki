@@ -351,8 +351,8 @@ new techniques are waiting to be discovered.
 The G93 project is especially interested in non-lossy, or nearly non-lossy, techniques
 for compressing real-valued data.  The current G93 implementation only works
 for integral data and must address floating point data sets by using scaling functions
-to convert them to integers before compression. Clearly an approach that preserved
-more of the precision of floating-point data would have significant advantages.
+to convert them to integers before compression. Clearly an approach that offered a direct
+treatment of floating-point data would have significant advantages.
 
 If you are investigating raster-based data compression, we wish you the best
 of luck and hope that insights from G93 can help you on your way. And, as always,
