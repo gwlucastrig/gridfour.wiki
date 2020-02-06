@@ -1,5 +1,4 @@
-**Under Construction -- Corrections and Additional Text Coming Soon**
-
+ 
 # Introduction
 This document provides details on the design, methods, and algorithms used by the G93 grid-based data compression implementation.
 
@@ -332,7 +331,33 @@ It is worth noting that the Reference Implementation focuses on correctness
 of implementation and clarity of code, so lacks some optimizations that
 would tend to complicate or obscure the logic. So, there may be opportunities
 for reducing the processing time. Arithmetic coding may be the subject
-of future investigation for the G93 project.    
+of future investigation for the G93 project.  
+
+# Future Work
+The introduction to this wiki page made the claim that the G93 package is intended
+to serve as a testbed for investigators and software developers who wish to
+experiment with their own solutions for raster data compression. We hope that by
+describing the current implementations, we demonstrated some of the reasons that
+we think that claim is valid.
+
+There are many, many promising avenues to explore for better solutions
+to the raster data compression problem. Kidner and Smith (2003) used a more
+power predictor based on Legrange multipliers and arithmetic coding.
+Some commercial solutions (and the JPEG 2000 standard) have explored
+the use of wavelet functions. Data compression continues to be an area
+of active interest in the software community, and we fully expect that
+new techniques are waiting to be discovered.
+
+The G93 project is especially interested in non-lossy, or nearly non-lossy, techniques
+for compressing real-valued data.  The current G93 implementation only works
+for integral data and must address floating point data sets by using scaling functions
+to convert them to integers before compression. Clearly an approach that preserved
+more of the precision of floating-point data would have significant advantages.
+
+If you are investigating raster-based data compression, we wish you the best
+of luck and hope that insights from G93 can help you on your way. And, as always,
+we welcome your ideas and suggestions.
+  
 
 # References
 Adobe Systems, Inc. (1992). _TIFF Revision 6.0 Final – June 3, 1992_. Retrieved January 2020 from https://www.adobe.io/open/standards/TIFF.html
