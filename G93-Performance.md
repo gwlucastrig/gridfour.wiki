@@ -1,5 +1,3 @@
-**Under Construction -- Updates and Additional Detail Coming Soon**
-
 # Introduction
 The primary design goal for Gridfour's G93 API was to create an API that would
 provide a simple and reliable interface for working with grid-based data sources.
