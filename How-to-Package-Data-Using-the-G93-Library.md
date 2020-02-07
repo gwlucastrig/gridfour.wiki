@@ -1,5 +1,3 @@
-**Under construction -- Corrections and more content coming soon**
-
 # Introduction
 Gridfour's G93File classes help Java applications manage raster (grid) data in situations
 where the size of the data exceeds what could reasonably be kept in memory.  To do so,
@@ -316,7 +314,7 @@ integer values. So if floating-point data is to be stored in a compressed form, 
 be converted to an integral form.  The scale and offset parameters are used only when
 compressing data. They are applied as:
 
-	intValue = (floatValue-offset) &ast; scale
+	intValue = (floatValue-offset) &#42; scale
 	floatValue = (intValue/scale) + offset
 
 ## Data Compression
