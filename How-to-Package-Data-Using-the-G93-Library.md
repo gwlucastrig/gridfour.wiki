@@ -314,7 +314,7 @@ integer values. So if floating-point data is to be stored in a compressed form, 
 be converted to an integral form.  The scale and offset parameters are used only when
 compressing data. They are applied as:
 
-	intValue = (floatValue-offset) &#42; scale
+	intValue = (floatValue-offset) * scale
 	floatValue = (intValue/scale) + offset
 
 ## Data Compression
