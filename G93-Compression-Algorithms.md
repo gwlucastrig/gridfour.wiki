@@ -10,7 +10,7 @@ Huffman coding (Huffman, 1952) and Deflate algorithms (Deutsch, 1996).
 The G93 implementations provide moderate data compression with good
 access speed, but there is certainly room for improvement.
 The algorithms used in the current G93 file management software are based on work that
-was conducted in 1993 for a project called Gem93 under funding from the U.S. Navy.
+was conducted in 1993 for a project called Gem93 (the name "G93" was chosen as a tribute to that work).
 Clearly, the state of the art has advanced since that time. Many interesting techniques
 that could be applied to compressing raster data are now available. The information
 in this document is presented with the hope that it will assist researchers and
