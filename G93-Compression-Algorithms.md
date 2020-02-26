@@ -172,7 +172,8 @@ So using 4 bytes to store these small values would be wasteful.
 To serialize the residuals, G93 uses a scheme that it calls the M32 code.
 M32 is an integer-to-byte coding scheme that adjusts the number of bytes
 in the output to reflect the magnitude of each term in the input.
-As in the case of the standard UTF-8 character encoding, the first byte in the sequence
+In that regard, it uses an approach similar to that used for the widely used UTF-8 character encoding.
+As in the case of UTF-8, the first byte in the sequence
 can represent either a literal value or a format-indicator that
 specifies the number of bytes to follow. M32 also resembles the
 variable-length integer code used by SQLite4 (SQLite4, 2019), except that
@@ -279,7 +280,7 @@ root node of the tree.
     1. Introduce with sequence with an unsigned byte indicating the number
        of unique symbols, N, in the tree. Since there will never be zero symbols
        in the tree, G93 stores the value N-1 in this byte. Thus one byte is sufficient
-       to represent all possible symbol counts for a M93 representation.
+       to represent all possible symbol counts for a M32 representation.
     2. Traverse the Huffman tree starting from the root node using RecusiveStore(rootNode)
     3. RecursiveStore(node)
         a. If the node is a branch
