@@ -54,7 +54,7 @@ initialized and ready for operations when initialized.
 
 ## Does BZip2 Make Things Better?
 For this article, I implemented the CodeBZip2 class and ran it on the ETOPO1 data set that has been
-the subject of other "How-to" articles in this series.  There results are as follows:
+the subject of other "How-to" articles in this series.  The results are as follows:
 
 |   Version    |   Time to Process   |  Bits/Symbol  |  File Size  |
 | ------------ | ------------------- | ------------- | ----------- |
