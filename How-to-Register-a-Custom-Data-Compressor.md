@@ -1,4 +1,3 @@
-**Under Construction -- New Content Coming Soon**
 
 # Introduction
 One of the motivations for creating the Gridfour G93 API was to assist investigators
@@ -87,7 +86,9 @@ look for patterns in the data).  So in most cases where Deflate would have
 been used, BZip2 was preferred.  
 
 The following statistics were issued through a call to
+
 	g93.summarize(System.out, true)
+
 which was invoked after the storage of the G93 output file was complete.
 The times-used column indicates the number of tiles (and the percent of all tiles)
 for which a particular method was selected. 
