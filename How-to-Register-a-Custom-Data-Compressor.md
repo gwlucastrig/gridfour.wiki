@@ -44,8 +44,8 @@ be added to a G93File object.
     g93.setTileCacheSize(G93CacheSize.Large);
     g93.setIndexCreationEnabled(true);
 
-That's it. When G93File goes to store the data for the file, it will construct an instance
-of the CodecBZip2 class using the default constructor, and then use that instance to perform data compression.
+That's it. When the API goes to store the data for the G93 file, it constructs an instance
+of the CodecBZip2 class using the default constructor, and then uses that instance to perform data compression.
 Naturally, this approach leads to three important requirements for a supplemental compressor:
 1. G93 must be able to construct an instance using the default constructor and that instance must be fully
 initialized and ready for operations when initialized.
