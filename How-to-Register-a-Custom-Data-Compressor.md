@@ -63,9 +63,12 @@ the subject of other "How-to" articles in this series.  There results are as fol
    
 As you can see, the saving was modest, though the additional processing for
 adding BZip2 to the processing made a substantial increase in the processing time.
+While the extra processing times is a disadvantage, it would not necessarily disqualify
+BZip2 as an alternate solution to Deflate. In applications that use data compression,
+it is common to write data in a compressed form just once, but to read it back multiple times.
 Like many data compression techniques, BZip2 requires substantially more processing
-to compress data, than to decompress it. So this extra processing time would be
-a one-time expense.
+to compress data, than to decompress it. So the extra processing for compression would be
+a one-time expense for the data producer, but would not affect the data consumers.
 
 Details of how the Gridfour compressors work will be the subject of a future
 wiki article. For now, it is sufficient to note that G93 compresses the tiles
