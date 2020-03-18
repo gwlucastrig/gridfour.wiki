@@ -55,8 +55,8 @@ used the G93 block API to read multiple values at once (either an entire
 row or an entire tile). Other tests read values one-at-a-time.
 
 The following table lists timing results for various patterns
-of access. Times are given in seconds.   Results are given
-for both the standard (non-compressed) variations of the G93
+of access when reading all data in the indicated files. Times are given in seconds.
+Results are given for both the standard (non-compressed) variations of the G93
 files and the compressed forms.
 
 
@@ -67,6 +67,19 @@ files and the compressed forms.
 | Column-Major  |   3.29   |  6.28        |  96.83     |  148.27    |
 | Tile Block    |   1.80   |  4.74        |  29.40     |   77.66    |
 | Tile Load     |   0.53   |  3.33        |  20.81     |   69.32    |
+
+Again, these access times reflect the times to read the entire file.
+The values cited are a bit abstract and, at first glance, it may not be clear
+how they relate to actual performance. To put them in context,
+it is useful to remember that the ETOPO1 file is
+large (233 million points) and the GEBCO 2019 product is larger (3.7 billion points).
+Translating the times for the row-major access pattern to number of samples
+retrieved per second leads to the following results (all rates in millions
+of samples per second):
+
+|  ETOPO1     |  ETOP01 Comp | GEBCO_2019 | GEBCO Comp |
+| ----------- | ------------ | ---------- | ---------- |
+|   80.2 M/s  |  40.5 M/s    |  55.9 M/s  |  34.7 M/s  |
 
 
 ## Row Blocks versus Row-Major
