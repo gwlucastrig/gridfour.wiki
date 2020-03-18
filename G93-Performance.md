@@ -221,41 +221,57 @@ better compression ratios. Each tile is compressed individually, so
 an application that wants only part of the data in the file can
 obtain it without decompressing everything else. 
 
-The current implementation of G93 does have a limitation when it
-comes to data that consists of floating-point values. Its existing
-data compression algorithms work only on integer values. This limitation
-is not a problem for ETOPO1, because all of its elevation and depth
-values are given in integral meters.  But the GEBCO_2019 data is given
-as floating point values. 
+The G93 file format supports 3 different data formats:
 
-So in order to store GEBCO in compressed form
-using the current implementation, we need to truncate its values.
-In order to avoid losing all the information in the decimal part
-of the values, G93 multiplies it by an arbitrary scaling value
-before truncation. The larger the scaling value, the more precision
-it preserves.
+    1.  Integer (4-byte integers)
+	2.  Float (4-byte, 32 bit IEEE 754 standard floating-point values)
+	3.  Integer-Coded Floats (floating-point values scaled and stored as integers)
+	
+The GEBCO data is expressed in a non-integral form. While the data can be stored
+as integer-coded-floats, the integer coding requires some loss of precision. 
+So, to store the data in a non-lossy form, it needs to be represented using
+the 4-byte floating-point format.  While the floating-point representation of the
+data preserves all the precision in the original, it requires a different approach
+to data compression than the integer forms.  Unfortunately, the G93 floating-point
+implementation does not achieve quite as favorable compression ratios as the integer-based
+compressors. 
 
-One can reasonably ask just how much precision the GEBCO data really
-requires.  For ocean data with 1/2 kilometer sample spacing,
-even an accuracy of 1 meter is more than is warranted. Even on land, it is unlikely
-than many of the points in the data set are accurate to within 1 meter of the
-actual surface elevation. However, the extra precision may help reduce data artifacts
-due to quantization noise. Also, for purposes of this test, we were
-interested in how well the algorithm would work, so we applied various
-scaling factors as shown in the results below.
+The table below shows the relative storage size required for different products
+and storage options. The entries marked GEBCO x 1, GEBCO x 2, are scaled integer
+representations of the original sample points. There are two reasons that the scaled versions
+compress more readily than the floating-point. First, the G93 integer
+compressors are more powerful than the floating-point compressor. Second,
+the scaling operation truncates some of the fractional part of the original
+values and, thus, discards some of the information in the original product.
 
-|  Product   | Size (bits/sample) | Number of Samples  | Time to Compress (sec) |
-| ---------- | ------------------ | ------------------ | ---------------------- |
-|  ETOPO1    |      4.46          |    233,280,000     |      68.3              |
-|  GEBCO     |      2.89          |  3,732,480,000     |    1252.1              |
-|  GEBCO x 2 |      3.56          |  3,732,480,000     |    1210.7              |
-|  GEBCO x 4 |      4.35          |  3,732,480,000     |    1193.7              |
+
+|  Product        | Size (bits/sample) | Number of Samples  | Time to Compress (sec) |
+| --------------- | ------------------ | ------------------ | ---------------------- |
+|  ETOPO1         |      4.46          |    233,280,000     |      68.3              |
+|  GEBCO x 1      |      2.89          |  3,732,480,000     |    1252.1              |
+|  GEBCO x 2      |      3.56          |  3,732,480,000     |    1210.7              |
+|  GEBCO x 4      |      4.35          |  3,732,480,000     |    1193.7              |
+|  GEBCO (floats) |     15.41          |  3,732,480,000     |     748.2              |
 
 
 ETOPO1 data is stored in the form of integers with a small amount of overhead
 for metadata and file-management elements. As table above shows, G93 data compression reduces
 the raw data for ETOPO1 from 16 bits per sample to 4.46 bits per sample.  So the storage
 required for the data is reduced to about 27.9 % of the original size. 
+
+When deciding whether to use the native floating-point representation of the GEBCO data
+or the more compact integer-scaled float representation,  the main consideration is
+how much precision is required for the application that uses it. One can reasonably
+ask just how much precision the GEBCO data really requires.  For example, a scaling
+factor of 1 essentially rounds the floating-point values to their nearest integers.
+In effect, this process reduces the data to depth and elevation given in integer meters.
+For ocean data with 1/2 kilometer sample spacing, an accuracy of 1 meter may be more than is
+truly required. Even on land, it is unlikely than many of the points in the data set
+are accurate to within 1 meter of the actual surface elevation. However, the extra
+precision in the floating-point format (or that achieved with a larger scaling factor)
+may help reduce data artifacts due to quantization noise. Also, for purposes of this test, we were
+interested in how well the algorithm would work, so we applied various
+scaling factors as shown in the results above.
 
 # Future Work
 One item that was not fully explored in this article is the effect of disk speed in read
