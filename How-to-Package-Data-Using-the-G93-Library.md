@@ -303,10 +303,10 @@ also supported.
 
 G93Files also allow the specification of integer data or floating point values.
 
-The data type and dimension are specified using the following calls:
+The data type and dimension are specified using one of the following calls:
 
 	spec.setDataModelInt(  int dimension);
-        spec.setDataModelFloat(int dimension);
+	spec.setDataModelFloat(int dimension);
 	spec.setDataModelIntegerScaledFloat(int dimension,  double scale,  double offset);
 
 The scale and offset values specified as part of the integer-scaled-float model are used
