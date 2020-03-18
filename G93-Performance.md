@@ -68,10 +68,10 @@ files and the compressed forms.
 | Tile Block    |   1.80   |  4.74        |  29.40     |   77.66    |
 | Tile Load     |   0.53   |  3.33        |  20.81     |   69.32    |
 
-Again, these access times reflect the times to read the entire file.
-The values cited are a bit abstract and, at first glance, it may not be clear
-how they relate to actual performance. To put them in context,
-it is useful to remember that the ETOPO1 file is
+Again, these access-time values reflect how long it takes to read the entire file.
+The values cited are rather abstract and, without more information, it may not be clear
+how they can be used to estimate the performance of an actual application. To put the
+figures in context, it is useful to remember that the ETOPO1 file is
 large (233 million points) and the GEBCO 2019 product is larger (3.7 billion points).
 Translating the times for the row-major access pattern to number of samples
 retrieved per second leads to the following results (all rates in millions
