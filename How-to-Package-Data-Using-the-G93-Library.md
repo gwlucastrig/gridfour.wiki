@@ -294,25 +294,32 @@ to grid coordinates and vice versus.  These are shown below:
 Note that the mapping functions may return and/or accept fractional values for the row
 and column values the process. This feature is intended to support data value interpolation.
 
-## Data definition: rank and data type.
+## Data definition: dimension and data type.
 G93Files can process either scalar values or vector values. For example, surface elevation
 is a scalar value. But ocean currents or surface winds have both direction and magnitude
-and are usually treated as vectors.  For G93, scalar values are said to be of rank 1.
-A vector such as Earth surface wind data would be of rank 2.  Higher rank data is
-supported.
+and are usually treated as vectors.  For G93, scalar values are said to be of dimension 1.
+A vector such as Earth surface wind data would be of dimension 2.  Higher dimension data is
+also supported.
 
 G93Files also allow the specification of integer data or floating point values.
 
-The data type and rank are specified using the following calls:
+The data type and dimension are specified using the following calls:
 
-	spec.setDataModelInt(  int rank);
-	spec.setDataModelFloat(int rank,  double scale,  double offset);
+	spec.setDataModelInt(  int dimension);
+        spec.setDataModelFloat(int dimension);
+	spec.setDataModelIntegerScaledFloat(int dimension,  double scale,  double offset);
 
-The scale and offset values specified as part of the float model are used for data compression.
-Currently, the data-compression operations implemented for G93 can only handle 
-integer values. So if floating-point data is to be stored in a compressed form, it needs to
-be converted to an integral form.  The scale and offset parameters are used only when
-compressing data. They are applied as:
+The scale and offset values specified as part of the integer-scaled-float model are used
+in cases where floating point values are to be converted to integers for internal storage.
+While this approach can result in reduced precision for the input data, it has advantages
+when compressing the data. The G93 implementations of integer compression attain
+better compression ratios than the implementation for floating-point values.
+If data compression is not required, the integer-scaled option has little advantage.
+However, it is worth noting that this format is sometimes encountered in raster data
+formats used for publicly available data sources and the G93 equivalent may be useful
+in handling such source.
+
+Scale and offset are treated as follows:
 
 	intValue = (floatValue-offset) * scale
 	floatValue = (intValue/scale) + offset
