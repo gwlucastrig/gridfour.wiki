@@ -7,7 +7,8 @@ standard that can be adapted to a wide range of data products including both
 vector and raster (grid) data types. Examples of the use of NetCDF for raster data
 include digital elevation models, satellite imagery, and even ocean currents.
 But NetCDF's flexibility brings a level of complexity that sometimes makes
-it hard to get started with the NetCDF software libaries.
+it hard to get started with the NetCDF software libaries. On first inspection
+of the API, it is not always clear how to extract data from a NetCDF file.
 
 This article will attempt to assist software developers using NetCDF by presenting
 an example implementation of a Java application that uses the NetCDF to
@@ -56,7 +57,7 @@ repurposed to write to a text file if we wanted a more permanent record of the e
 data. When printing to standard output, I have one caveat... The 5.1 version of
 the NetCDF Java API had a bug in which it would close standard output when processing
 the GEBCO data (but not the ETOPO1). Therefore I recommend that you use
-more recent versions of the library. 
+more recent (or earlier) versions of the library. 
 
 
 	PrintStream ps = System.out;
