@@ -17,6 +17,31 @@ in this document is presented with the hope that it will assist researchers and
 developers in their own efforts to find newer and even more effective data
 compression techniques for raster data sets.
 
+## G93 Data Formats
+The G93 API supports 3 different formats for storing data:
+1.  Integer
+2.  Float
+3.  Integer-Coded Float
+
+The integer and float formats are both based on the fundamental data types used
+by contemporary hardware and software systems. Both require 4 bytes. Floating point
+data is stored using the IEEE-754 standard. 
+
+The integer-coded float format converts floating point values to the integer format
+by multiplying it by a scaling factor and adding an offset. This format
+can discard some of the precision of the input float values (depending on
+the scaling factor and the precision of the input data).  So it is, in
+effect, a lossy representation. But, because the integer-coded float approach
+is used for a number of publically available geophysical data sets, the G93 API
+implements logic to support it directly.
+
+The G93 API implements non-lossy data compression algorithms for both 
+integer and floating-point data.  The implementations for the two are much different.
+In particular, the floating-point data compression does not take advantage of
+the predictor methods described below. In general, floating-point data tends
+to be less readily compressed than integer data.  This fact is sometimes a motivation
+for using integer-coded float formats for data storage.   
+
 ## The ETOPO1 Example Data Set
 The discussion that follows uses a data set called ETOPO1 to illustrate key points
 related to raster data compression. ETOPO1 is a global-scale elevation and ocean depth
@@ -47,7 +72,7 @@ particularly geophysical information, tends to have a large number of unique
 values and, at least superficially, tends to exhibit relatively little redundancy.
 
 Many raster compression techniques address the problem of non-compliant raster
-data by using so called _predictive techniques_. These techniques implement
+data by using so called _predictive_ techniques_. These techniques implement
 models that predict the value at each grid point in the raster. The residuals
 from these predictions (actual value minus predicted value), tend to be small
 in magnitude and more readily compressed than the source data.  Thus, in its
@@ -350,10 +375,8 @@ of active interest in the software community, and we fully expect that
 new techniques are waiting to be discovered.
 
 The G93 project is especially interested in non-lossy, or nearly non-lossy, techniques
-for compressing real-valued data.  The current G93 implementation only works
-for integral data and must address floating point data sets by using scaling functions
-to convert them to integers before compression. Clearly an approach that offered a direct
-treatment of floating-point data would have significant advantages.
+for compressing real-valued data.  The current G93 implementation implements compression
+for floating point data, but the results are not as successful as they are for integers.
 
 If you are investigating raster-based data compression, we wish you the best
 of luck and hope that insights from G93 can help you on your way. And, as always,
