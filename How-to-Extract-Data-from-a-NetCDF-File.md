@@ -150,7 +150,7 @@ as shown above on the GEBCO_2019.nc file.
 
 As you can see, the GEBCO product uses different variable names than
 ETOPO1. The choice of variable names is a matter of convention and taste. In the GEBCO product,
-the order of the lon and lat Variables is four times that of the corresponding
+the dimensions of the lon and lat Variables are four times that of the corresponding
 x and y Variables used in ETOPO1.  These parameters reflect the factor
 of four difference in resolution (15 seconds of arc for GEBCO versus the
 60 minutes of arc used for ETOPO1). The GEBCO product also includes
