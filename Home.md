@@ -13,6 +13,6 @@ list of articles in the panel on the right side of this page.
 
 * The G93 Compression article provides background information on the algorithms, techniques,
   and methods used for the G93 data compression functions. And, because it is only fair to give
-  credit where credit is die, it also traces all the G93 techniques to their origins in the
+  credit where credit is due, it also traces all the G93 techniques to their origins in the
   the published literature.
    
