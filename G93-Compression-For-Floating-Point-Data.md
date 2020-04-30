@@ -145,9 +145,13 @@ yields better results from the compressor.
 
 Each of the 5 sequences of bytes is processed through Deflate separately. Differencing not applied
 to all the sequences. Where differencing _is_ applied, the G93 floating-point encoder follows the
-pattern that is used for its integer-based counterparts (see G93 Data Compression).
+pattern that is used for its integer-based counterparts ( see [G93 Compression Algorithms](https://github.com/gwlucastrig/gridfour/wiki/G93-Compression-Algorithms) ).
 In particular, differencing is used for all values. The transition from row to row is handled
 by referring the first value in the row to the previous row.
+
+
+The text below shows the general pattern of differences uses in all three mantissa sequences. In
+this text, the letters A, B, C, etc. represent single bytes from within a particular sequence.
 
 	A,   B-A, C-B
 	D-A, E-D, F-E
