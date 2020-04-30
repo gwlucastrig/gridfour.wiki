@@ -175,6 +175,9 @@ for the different components.
 	M3                    8955.62
 	M3 differencing       8857.40
 
-
+## Implementation Details
+Details of the implementation including byte order, bit packing, and byte-sequence encoding can be
+found by referring to the CodecFloat.java class included in the Gridfour source code distribution
+under the _core_ module (see [The Gridfour Project Page)](https://github.com/gwlucastrig/gridfour) ).
 
 
