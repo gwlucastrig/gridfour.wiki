@@ -9,7 +9,7 @@ _non-lossy_, it is suitable for various applications including data archival,
 distribution, and real-time processing systems.
 
 This wiki article provides information about the G93 technique. It includes performance test
-data for representative data sets and provides implementation details for the data-format
+data for representative data sets and provides implementation details for the data format
 used by the software. The notes included in this article should be useful to developers
 who wish to apply the G93 library to their own applications or who wish to implement
 their own data-compression logic for floating-point data.
@@ -92,7 +92,7 @@ we will begin with a brief look at its predecessor.
 
 ## Differencing Techniques
 Before processing data using a conventional compression algorithm, raster data formats such as TIFF
-often apply a pre-processing technique known as differencing. To see how the technique works,
+often apply a preprocessing technique known as differencing. To see how the technique works,
 consider a raster consisting of two rows of sample values given as:
 
     A, B, C,
@@ -131,7 +131,7 @@ The TIFF differencing proceeds as follows. For each row, the set of high-order b
 (order-3 bytes) are ganged together, followed by the set of order-2 bytes,
 order-1, and finally order-0. Within each gang, differencing is performed on a
 byte-by-byte basis. For example, let A0 be the low order byte of floating-point
-value A, A1 be the next higher-order byte, A2 the one after that, and finally A3
+value A, A1 be the next higher order byte, A2 the one after that, and finally A3
 be the highest order byte. The TIFF floating point differencing would encode the data as:
 
     A3, B3-A3, C3-B3, (A2-C3), B2-A2, C2-B2, (A1-C2), etc.
