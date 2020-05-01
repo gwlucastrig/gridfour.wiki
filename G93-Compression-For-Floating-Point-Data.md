@@ -74,7 +74,7 @@ for compressing floating-point data.
 
 The G93 does not actually break new ground, but is a refinement of ideas that were
 used in the TIFF image-file format. So as an introduction to the G93 floating-point format,
-we will being with a brief look at its predecessor.
+we will begin with a brief look at its predecessor.
 
 ## Differencing Techniques
 Before processing data using a conventional compression algorithm, raster data formats such as TIFF
@@ -98,7 +98,22 @@ Unfortunately, differencing techniques do not work well for floating-point forma
 While they do reduce the magnitude of the data, they do not reduce the complexity
 of the mantissa part of the floating-point representations. The TIFF data format
 addresses this limitation by splitting the floating point data into separate
-bytes and performing differencing on the components. For each row, the set of high-order bytes
+bytes and performing differencing on the components. 
+
+As we discuss bits and byte layouts, we will use the following conventions:
+
+1. Bits are numbered according to their power of 2.  So the low-order
+   bit in a 32-bit integer or floating point value is bit 0.  The
+   high order bit is bit 31.
+2. Bytes are numbered starting with 0 for the low-order byte and 3
+   for the high-order byte.
+3. The numbering schemes have nothing to do with byte ordering (little-endian
+   versus big-endian orders). They refer to the numeric positions of the
+   bits or bytes within the value being discussed.  Byte ordering is a necessary
+   consideration in implementation, but is not considered in this discussion of general idea.
+
+
+The TIFF differencing proceeds as follows. For each row, the set of high-order bytes
 (order-3 bytes) are ganged together, followed by the set of order-2 bytes,
 order-1, and finally order-0. Within each gang, differencing is performed on a
 byte-by-byte basis. For example, let A0 be the low order byte of floating-point
@@ -121,14 +136,28 @@ variability, while the mantissa components have high variability. By partitionin
 into separate sets of bytes, the TIFF approach arranges them in groups that have more uniform
 behavior and can compress more readily.
 
-The G93 implementation refines the TIFF approach by dividing the components into 5 separate groups.
+Once the bytes are separated into groups, the TIFF encoding scheme uses the
+general-purpose LZW compression scheme to reduce the final size of the data.  LZW works
+by recognizing patterns and redundant elements in the data stream and replacing them with more
+compact representations.  The differencing transformation converts the original floating-point representations
+(which have high variability, and thus low redundancy) to a form that yields more readily to
+conventional compression. 
+
+The TIFF approach has one important weakness.  By using byte boundaries as the division between
+pieces, it combines some dissimilar components into the same group.  
+
 Recall that the IEEE-754 single-precision floating point format lays out the 32 bit format as follows:
 
 1.	The sign bit (bit 31, the highest order bit)
 2.	The exponent (8 bits, bits 23 through 30)
 3.	The mantissa (23 bits, bits 0 through 27)
 
-The partitioning used for G93 is as follows:
+In the TIFF approach, the sign bit and the 7 high bits of the exponent
+are combined in the high-order byte group. The low bit from the exponent is combined with the 7 high bits
+of the mantissa.  But because these separate components have different statistical properties,
+combining them diminishes the ability of the compressor to reduce their size.
+
+The G93 implementation refines the TIFF approach by dividing the components into 5 separate groups:  
 
 1.	The set of sign bits (packed into bytes, 8 bits per byte), no differencing applied
 2.	The set of exponents (bits 23 through 30) one byte per value, no differencing applied
@@ -160,20 +189,23 @@ The choice of whether a set uses differencing is based on experimentation with a
 of data sets. So it is worth emphasizing that the choice is not based on any formal theory of data compression,
 but was established through plain-old trial-and-error. Thus, it may not be the optimal solution for all data sets.
 
-The output below shows an example of statistics collected while processing the GEBCO_2019 data set.
-As the data shows that, had differencing been used for the exponents, it would have degraded the data
-compression ratios. The compression statistics also reveal the differences in variability
-for the different components.
+The text block below shows an example of statistics collected while processing the GEBCO_2019 data set.
+The counts are the average number of bits used for each "tile" in the data set. A tile
+is a subset of the overall data grid that consists of 90 rows and 120 columns of samples.
+So before compression, the groups of Exponent and Mantissa components contain 90x120  =10800 elements
+(the sign bit group contains 10800/8 = 1350 elements). The text shows both variations (with and without
+differencing). As the data shows, had differencing been used for the exponents, it would have degraded the data
+compression ratios. But for the mantissa components (M2, M1, and M0), it has a small advantage. The magnitude of the component sizes also reflect the differences in variability for the different components.
 
 	Sign bits               26.90
 	Exponent               222.22
 	Exponent differencing  244.65
-	M1                    3364.05
-	M1 differencing       2810.71
-	M2                    9978.12
-	M2 differencing       8870.84
-	M3                    8955.62
-	M3 differencing       8857.40
+	M2                    3364.05    (high-order 7 bits of mantissa)
+	M2 differencing       2810.71
+	M1                    9978.12
+	M1 differencing       8870.84
+	M0                    8955.62    (low-order 8 bits of mantissa)
+	M0 differencing       8857.40
 
 ## Implementation Details
 Details of the implementation including byte order, bit packing, and byte-sequence encoding can be
