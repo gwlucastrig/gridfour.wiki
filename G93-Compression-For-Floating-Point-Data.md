@@ -58,16 +58,16 @@ Entropy values are essentially the idealized average number of bits per symbol r
 to encode the symbols (elevations, depths, etc.) in the source data based on certain
 formal definitions.
 
-What we see in the table is that entropy is a rough predictor of the ability of the data
-compression used by the three implementations (TIFF, NetCDF, and G93) to reduce the
+What we see in the table is that entropy is a rough predictor of the ability of the various
+data compression schemes used by the three implementations (TIFF, NetCDF, and G93) to reduce the
 size of the original 32-bit floating point values. In relatively flat regions, such as
 Newport News, the entropy is lower and the data compression results in small outputs.
 On the other hand, the State College PA sample features a series of alternating ridges and
 valleys that lead to a much larger variability in the source data, a larger entropy value,
 and a larger output size.
 
-Unfortunately, none of the floating-point techniques are not able to reduce
-the final storage size to the entropy threshold.  This tendency
+Unfortunately, none of the floating-point techniques are able to reduce
+the final storage size to the entropy threshold.  This limitation for floating-point processing
 contrasts with the compression for integer types which usually reduces data to sizes
 smaller than the entropy (see [G93 Performance](https://github.com/gwlucastrig/gridfour/wiki/G93-Performance) ).
 
