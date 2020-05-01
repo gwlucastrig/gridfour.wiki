@@ -165,19 +165,20 @@ The G93 implementation refines the TIFF approach by dividing the components into
 4.	The set of 8 middle-order bits from the mantissa (bits 8 through 15), differencing applied
 5.	The set of 8 low-order bits from the mantissa (bits 0 through 7), differencing applied
 
-Once the floating point data is separated into groups as described above, G93 uses the well-known Deflate
-data compression API to reduce the data to a more compact form. General purpose data compressors
-such as Deflate (which is the Zip compressor) look for repeated sequences in the data and use them
-to improve data compression. Partitioning the data into groups that are based on the nature
-of the components, tends to improve the amount of repetition in the input byte sequence and thus
+Once the floating point data is separated into groups as described above, G93 uses the general-purpose Deflate
+data compression API to reduce the data to a more compact form. Deflate is the compressor
+used in the well-known Zip data compression utilities. Like the LZW compressor used by TIFF,
+Deflate looks for repetition and redundancy in the data and uses compact representations
+to achieve data compression. By partitioning the data into groups that are based on the nature
+of the components, G93 improves the amount of repetition in the input byte sequence and thus
 yields better results from the compressor.
 
-Each of the 5 sequences of bytes is processed through Deflate separately. Differencing not applied
-to all the sequences. Where differencing _is_ applied, the G93 floating-point encoder follows the
+Each of the 5 sequences of bytes is processed through Deflate separately. Differencing is applied
+only to some of the sequences. Where differencing _is_ applied, the G93 floating-point encoder follows the
 pattern that is used for its integer-based counterparts ( see [G93 Compression Algorithms](https://github.com/gwlucastrig/gridfour/wiki/G93-Compression-Algorithms) ).
-In particular, differencing is used for all values. The transition from row to row is handled
+In particular, differencing is used for all values sequence in the data and is not
+limited to the length of a single row as it is in TIFF. Instead, the transition from row to row is handled
 by referring the first value in the row to the previous row.
-
 
 The text below shows the general pattern of differences uses in all three mantissa sequences. In
 this text, the letters A, B, C, etc. represent single bytes from within a particular sequence.
@@ -185,15 +186,13 @@ this text, the letters A, B, C, etc. represent single bytes from within a partic
 	A,   B-A, C-B
 	D-A, E-D, F-E
 
-The choice of whether a set uses differencing is based on experimentation with a number
-of data sets. So it is worth emphasizing that the choice is not based on any formal theory of data compression,
-but was established through plain-old trial-and-error. Thus, it may not be the optimal solution for all data sets.
-
 The text block below shows an example of statistics collected while processing the GEBCO_2019 data set.
 The counts are the average number of bits used for each "tile" in the data set. A tile
 is a subset of the overall data grid that consists of 90 rows and 120 columns of samples.
-So before compression, the groups of Exponent and Mantissa components contain 90x120  =10800 elements
-(the sign bit group contains 10800/8 = 1350 elements). The text shows both variations (with and without
+So before compression, the groups of Exponent and Mantissa components contain 90x120 = 10800 elements
+(the sign bit group contains 10800/8 = 1350 elements). So in each case except for the sign bits,
+the group started with a size of 10800 bytes and was reduced to something smaller by the
+Deflate compressor.  The text shows both variations (with and without
 differencing). As the data shows, had differencing been used for the exponents, it would have degraded the data
 compression ratios. But for the mantissa components (M2, M1, and M0), it has a small advantage. The magnitude of the component sizes also reflect the differences in variability for the different components.
 
@@ -206,6 +205,11 @@ compression ratios. But for the mantissa components (M2, M1, and M0), it has a s
 	M1 differencing       8870.84
 	M0                    8955.62    (low-order 8 bits of mantissa)
 	M0 differencing       8857.40
+
+The choice of whether a component group is processed using differencing is based on experimentation with a number
+of data sets including elevation sources and artificial test data. So it is worth emphasizing that the
+choice is not based on any formal theory of data compression, but was established through plain-old
+trial-and-error. In view of that, the choices made for G93 may not be the optimal solution for all data sets.
 
 ## Implementation Details
 Details of the implementation including byte order, bit packing, and byte-sequence encoding can be
