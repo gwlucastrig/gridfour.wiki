@@ -1,7 +1,7 @@
 **Under Construction. Corrections and additional text coming soon.**
 
 # Introduction
-The G93 library implements a data-compression technique that reduces many floating-point
+The G93 library implements a data compression technique that reduces many floating-point
 raster data sets to about 50% of their uncompressed size while preserving the full
 precision of the original data. The technique is relatively simple and requires
 moderate computational resources. Because the G93 data compression technique is
@@ -12,11 +12,11 @@ This wiki article provides information about the G93 technique. It includes perf
 data for representative data sets and provides implementation details for the data format
 used by the software. The notes included in this article should be useful to developers
 who wish to apply the G93 library to their own applications or who wish to implement
-their own data-compression logic for floating-point data.
+their own data compression logic for floating-point data.
 
 # Performance Testing
 
-The G93 developers tested the effectiveness of the G93 floating-point data compression algorithms
+The effectiveness of the G93 floating-point data compression algorithms was tested
 using elevation and ocean bottom depth data taken from the U.S Geological Survey
 (USGS) Cloud Optimized GeoTIFF (COG) data products and the GEBCO_2019 global
 bathymetry data set. Although G93 is not limited to processing geophysical
@@ -47,24 +47,27 @@ compression ratios is an area of continuing research.
 | Newport News, VA   | TIFF   |  10.9         |   17.4          |  12.6               |
 | GEBCO_2019         | NetCDF |  17.1         |   25.1          |  15.4               |
 
-The table above refers to a metric called Entropy. For purposes of this article,
+The table above refers to a metric called _entropy_. For purposes of this article,
 entropy can be thought of a measure of the amount of variability or complexity
 in a data set. Data with a lot of variability will have a high entropy value.
 Data with little variability will have a low entropy value. In practice, the
 amount of entropy in a data source is a good indicator of how well it should compress.
 It is used here because it provides an objective way of characterizing the variability
-of an input data set and rating the effectiveness of the data-compression algorithm.
+of an input data set and rating the effectiveness of the data compression algorithm.
 Entropy values are essentially the idealized average number of bits per symbol required
 to encode the symbols (elevations, depths, etc.) in the source data based on certain
 formal definitions.
 
-What we see in the table is that entropy is a rough predictor of the ability of the various
+What we see in the table confirms that entropy is a rough predictor of the ability of the various
 data compression schemes used by the three implementations (TIFF, NetCDF, and G93) to reduce the
-size of the original 32-bit floating point values. In relatively flat regions, such as
+size of the original 32-bit floating-point values. In relatively flat regions, such as
 Newport News, the entropy is lower and the data compression results in small outputs.
 On the other hand, the State College PA sample features a series of alternating ridges and
 valleys that lead to a much larger variability in the source data, a larger entropy value,
-and a larger output size.
+and a larger output size.  In the case of GEBCO_2019, the higher entropy is due both to
+the variability of the terrain it covers and the wider spacing of sample points.
+In practice, the larger the raster cell spacing, the more opportunity there is for a large change
+in value from sample to sample.
 
 Unfortunately, none of the floating-point techniques are able to reduce
 the final storage size to the entropy threshold.  This limitation for floating-point processing
@@ -75,7 +78,6 @@ Entropy is an important consideration in data compression and information theory
 Readers who are interested in learning more about the concept of entropy (and Claude Shannon’s elegant
 formulation of the idea) may refer to the Wikipedia article
 [Entropy (information theory)](https://en.wikipedia.org/wiki/Entropy_(information_theory)).
-
 
 
 
@@ -90,7 +92,7 @@ The G93 does not actually break new ground, but is a refinement of ideas that we
 used in the TIFF image-file format. So as an introduction to the G93 floating-point format,
 we will begin with a brief look at its predecessor.
 
-## Differencing Techniques
+## Differencing
 Before processing data using a conventional compression algorithm, raster data formats such as TIFF
 often apply a preprocessing technique known as differencing. To see how the technique works,
 consider a raster consisting of two rows of sample values given as:
@@ -111,13 +113,13 @@ representation of the data.
 Unfortunately, differencing techniques do not work well for floating-point formats.
 While they do reduce the magnitude of the data, they do not reduce the complexity
 of the mantissa part of the floating-point representations. The TIFF data format
-addresses this limitation by splitting the floating point data into separate
+addresses this limitation by splitting the floating-point data into separate
 bytes and performing differencing on the components. 
 
 As we discuss bits and byte layouts, we will use the following conventions:
 
 1. Bits are numbered according to their power of 2.  So the low-order
-   bit in a 32-bit integer or floating point value is bit 0.  The
+   bit in a 32-bit integer or floating-point value is bit 0.  The
    high order bit is bit 31.
 2. Bytes are numbered starting with 0 for the low-order byte and 3
    for the high-order byte.
@@ -132,7 +134,7 @@ The TIFF differencing proceeds as follows. For each row, the set of high-order b
 order-1, and finally order-0. Within each gang, differencing is performed on a
 byte-by-byte basis. For example, let A0 be the low order byte of floating-point
 value A, A1 be the next higher order byte, A2 the one after that, and finally A3
-be the highest order byte. The TIFF floating point differencing would encode the data as:
+be the highest order byte. The TIFF floating-point differencing would encode the data as:
 
     A3, B3-A3, C3-B3, (A2-C3), B2-A2, C2-B2, (A1-C2), etc.
     D3, E3-D3, F3-D3, (D2-F3), E2-D2, F2-E2, (F1-F2), etc.
@@ -143,7 +145,7 @@ as the first symbol. And, at the transition between byte sets, TIFF just continu
 not as optimal as they could be, the rows in actual raster data sets tend to be long enough
 that their overall contribution to the entropy in the encoded bytes is small.
 
-The motivation for the TIFF approach is that floating point data formats consist of three
+The motivation for the TIFF approach is that floating-point data formats consist of three
 parts -- the sign bit, the exponent, and the mantissa -- and each of these parts has slightly
 different statistical behavior. In general, the sign bits and exponents tend to have low
 variability, while the mantissa components have high variability. By partitioning the source data
@@ -160,7 +162,7 @@ conventional compression.
 The TIFF approach has one important weakness.  By using byte boundaries as the division between
 pieces, it combines some dissimilar components into the same group.  
 
-Recall that the IEEE-754 single-precision floating point format lays out the 32 bit format as follows:
+Recall that the IEEE-754 single-precision floating-point format lays out the 32 bit format as follows:
 
 1.	The sign bit (bit 31, the highest order bit)
 2.	The exponent (8 bits, bits 23 through 30)
@@ -171,6 +173,7 @@ are combined in the high-order byte group. The low bit from the exponent is comb
 of the mantissa.  But because these separate components have different statistical properties,
 combining them diminishes the ability of the compressor to reduce their size.
 
+### G93 Refinements
 The G93 implementation refines the TIFF approach by dividing the components into 5 separate groups:  
 
 1.	The set of sign bits (packed into bytes, 8 bits per byte), no differencing applied
@@ -179,7 +182,7 @@ The G93 implementation refines the TIFF approach by dividing the components into
 4.	The set of 8 middle-order bits from the mantissa (bits 8 through 15), differencing applied
 5.	The set of 8 low-order bits from the mantissa (bits 0 through 7), differencing applied
 
-Once the floating point data is separated into groups as described above, G93 uses the general-purpose Deflate
+Once the floating-point data is separated into groups as described above, G93 uses the general-purpose Deflate
 data compression API to reduce the data to a more compact form. Deflate is the compressor
 used in the well-known Zip data compression utilities. Like the LZW compressor used by TIFF,
 Deflate looks for repetition and redundancy in the data and uses compact representations
@@ -188,7 +191,7 @@ of the components, G93 improves the amount of repetition in the input byte seque
 yields better results from the compressor.
 
 Each of the 5 sequences of bytes is processed through Deflate separately. Differencing is applied
-only to some of the sequences. Where differencing _is_ applied, the G93 floating-point encoder follows the
+only to some of the sequences. Where differencing is applied, the G93 floating-point encoder follows the
 pattern that is used for its integer-based counterparts ( see [G93 Compression Algorithms](https://github.com/gwlucastrig/gridfour/wiki/G93-Compression-Algorithms) ).
 In particular, differencing is used for all values sequence in the data and is not
 limited to the length of a single row as it is in TIFF. Instead, the transition from row to row is handled
