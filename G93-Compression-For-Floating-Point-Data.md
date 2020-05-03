@@ -17,8 +17,8 @@ their own data compression logic for floating-point data.
 
 The effectiveness of the G93 floating-point data compression algorithms was tested
 using elevation and ocean bottom depth data taken from the U.S Geological Survey
-(USGS) Cloud Optimized GeoTIFF (COG) data products and the GEBCO_2019 global
-bathymetry data set. Although G93 is not limited to processing geophysical
+(USGS) Cloud Optimized GeoTIFF (COG) data products (USGS, 2019) and the GEBCO_2019 global
+bathymetry and elevation data set (GEBCO, 2019). Although G93 is not limited to processing geophysical
 applications, the availability of a large set of elevation data made these
 products a convenient source of test data. Both products provide raster data
 in grids with a uniform angular spacing (i.e fixed intervals of latitude and longitude). Each of the
