@@ -42,10 +42,10 @@ compression ratios is an area of continuing research.
 
 | Data Set           | Format | Entropy (bps) | Source sz (bps) | G93 Compressed (bps)|
 | ------------------ | ------ |-------------- | --------------- | ------------------- |
-| State College, PA  | TIFF   |  16.6         |   24.4          |  17.2               |
-| Mt. Washington, NH | TIFF   |  16.5         |   23.8          |  16.7               |
-| Newport News, VA   | TIFF   |  10.9         |   17.4          |  12.6               |
-| GEBCO_2019         | NetCDF |  17.1         |   25.1          |  15.4               |
+| State College, PA  | TIFF   |  23.9         |   24.4          |  17.2               |
+| Mt. Washington, NH | TIFF   |  23.8         |   23.8          |  16.7               |
+| Newport News, VA   | TIFF   |  17.7         |   17.4          |  12.6               |
+| GEBCO_2019         | NetCDF |  24.7         |   25.1          |  15.4               |
 
 The table above refers to a metric called _entropy_. For purposes of this article,
 entropy can be thought of a measure of the amount of variability or complexity
@@ -69,20 +69,14 @@ the variability of the terrain it covers and the wider spacing of sample points.
 In practice, the larger the raster cell spacing, the more opportunity there is for a large change
 in value from sample to sample.
 
-Unfortunately, none of the floating-point techniques are able to reduce
-the final storage size to the entropy threshold.  This limitation for floating-point processing
-contrasts with the compression for integer types which usually reduces data to sizes
-smaller than the entropy (see [G93 Performance](https://github.com/gwlucastrig/gridfour/wiki/G93-Performance) ).
-
 Entropy is an important consideration in data compression and information theory in general.
 Readers who are interested in learning more about the concept of entropy (and Claude Shannon’s elegant
 formulation of the idea) may refer to the Wikipedia article
 [Entropy (information theory)](https://en.wikipedia.org/wiki/Entropy_(information_theory)).
-
-
+The entropy values shown in the table above were computed using the EntropyTabulator class which is
+provided in the Gridfour project software distribution. 
 
 # The G93 Technique
-
 Floating-point data presents special problems for data compression implementations. Many of the
 techniques that produce good results for integer forms exhibit lack-luster performance for
 real-valued raster products. This characteristic led the G93 project to implement special procedures
