@@ -1,4 +1,3 @@
-**Under Construction. Corrections and additional text coming soon.**
 
 # Introduction
 The G93 library implements a data compression technique that reduces many floating-point
