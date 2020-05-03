@@ -108,7 +108,7 @@ Unfortunately, differencing techniques do not work well for floating-point forma
 While they do reduce the magnitude of the data, they do not reduce the complexity
 of the mantissa part of the floating-point representations. The TIFF data format
 addresses this limitation by splitting the floating-point data into separate
-bytes and performing differencing on the components. 
+bytes and performing differencing on the components (Adobe, 2005). 
 
 As we discuss bits and byte layouts, we will use the following conventions:
 
@@ -228,9 +228,14 @@ found by referring to the CodecFloat.java class included in the Gridfour source 
 under the _core_ module (see [The Gridfour Project Page)](https://github.com/gwlucastrig/gridfour) ).
 
 ## References
-General Bathymetric Chart of the Oceans [GEBCO], 2019. _GEBCO Gridded Bathymetry Data_.
-Accessed December 2019 from [https://www.gebco.net/data_and_products/gridded_bathymetry_data/](https://www.gebco.net/data_and_products/gridded_bathymetry_data/)
+Adobe, Inc. (2005). _Adobe Photoshop&reg; TIFF Technical Note 3_ April 8, 2005. Accessed April 2020 from
+[http://chriscox.org/TIFFTN3d1.pdf](http://chriscox.org/TIFFTN3d1.pdf).
 
+General Bathymetric Chart of the Oceans [GEBCO], 2019. _GEBCO Gridded Bathymetry Data_.
+Accessed April 2020 from [https://www.gebco.net/data_and_products/gridded_bathymetry_data/](https://www.gebco.net/data_and_products/gridded_bathymetry_data/)
+
+U.S. Geological Survey [USGS] (2019). _USGS Digital Elevation Models (DEM) Switching to New Distribution Format_.
+Accessed April 2020 from [https://www.usgs.gov/news/usgs-digital-elevation-models-dem-switching-new-distribution-format](https://www.usgs.gov/news/usgs-digital-elevation-models-dem-switching-new-distribution-format)
 
 ## Notes
 <a name="note1">&lsqb;1&rsqb;</a>The USGS Cloud Optimized GeoTIFF files contain multiple
