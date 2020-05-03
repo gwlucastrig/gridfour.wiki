@@ -33,10 +33,14 @@ used for this test series were taken from files in either the GeoTIFF or NetCDF 
 both of which implement their own techniques for
 data compression. Thus the bits-per-symbol rates for the source files were
 already less than the 32 bits that would be expected for the single-precision
-floating-point data that they provided. As the table shows, the G93 generally
-outperforms the more widely used data formats. However, there are other, commercially
-available data compression implementations that outperform G93. Improving the G93 data
-compression ratios is an area of continuing research.
+floating-point data that they provided. Again, all three of the data formats cited
+in the table are based on _non-lossy_ compression techniques that preserve
+the full precision of the original data. Better compression ratios are available
+using _lossy_ methods, but only at the cost of losing some information from the source data. 
+
+As the table shows, the G93 generally outperforms the better established data formats.
+However, there are other, commercially available data compression implementations
+that outperform G93. Improving the G93 data compression ratios is an area of continuing research.
 
 
 
