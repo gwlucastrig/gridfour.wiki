@@ -28,7 +28,7 @@ high-resolution USGS products use a 1/3 second of arc spacing and cover a
 Earth (land and water) and provides a raster data with a spacing of 15 seconds of arc.
 
 In the table, the regions of coverage for the USGS data are indicated by named locations.
-All data values are given in bits-per-symbol (bits for elevation point). The data sources
+All data values are given in bits-per-symbol (bits for elevation point)[&lsqb;1&rsqb;](#note1). The data sources
 used for this test series were taken from files in either the GeoTIFF or NetCDF data format,
 both of which implement their own techniques for
 data compression. Thus the bits-per-symbol rates for the source files were
@@ -226,5 +226,15 @@ trial-and-error. In view of that, the choices made for G93 may not be the optima
 Details of the implementation including byte order, bit packing, and byte-sequence encoding can be
 found by referring to the CodecFloat.java class included in the Gridfour source code distribution
 under the _core_ module (see [The Gridfour Project Page)](https://github.com/gwlucastrig/gridfour) ).
+
+## References
+General Bathymetric Chart of the Oceans [GEBCO], 2019. _GEBCO Gridded Bathymetry Data_.
+Accessed December 2019 from [https://www.gebco.net/data_and_products/gridded_bathymetry_data/](https://www.gebco.net/data_and_products/gridded_bathymetry_data/)
+
+
+## Notes
+<a name="note1">&lsqb;1&rsqb;</a>The USGS Cloud Optimized GeoTIFF files contain multiple
+raster data products including a full-resolution source data set and 4 or 5 lower-resolution
+"overview" data sets.  The bit counts cited above are based solely on the full-resolution product.
 
 
