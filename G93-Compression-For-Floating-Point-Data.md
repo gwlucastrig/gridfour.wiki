@@ -46,6 +46,8 @@ that outperform G93. Improving the G93 data compression ratios is an area of con
 | Data Set           | Format | Entropy (bps) | Source sz (bps) | G93 Compressed (bps)|
 | ------------------ | ------ |-------------- | --------------- | ------------------- |
 | State College, PA  | TIFF   |  23.9         |   24.4          |  17.2               |
+| Ann Arbor, MI      | TIFF   |  21.7         |   21.3          |  14.9               |
+| Columbus, OH       | TIFF   |  22.6         |   24.5          |  17.7               |   
 | Mt. Washington, NH | TIFF   |  23.8         |   23.8          |  16.7               |
 | Newport News, VA   | TIFF   |  17.7         |   17.4          |  12.6               |
 | GEBCO_2019         | NetCDF |  24.7         |   25.1          |  15.4               |
