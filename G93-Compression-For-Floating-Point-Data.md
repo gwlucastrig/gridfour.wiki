@@ -245,7 +245,8 @@ Accessed April 2020 from [https://www.usgs.gov/news/usgs-digital-elevation-model
 ## Notes
 <a name="note1">&lsqb;1&rsqb;</a>While the 2019 GEBCO data set featured non-integral data
 given in the form of floats, the 2020 version released 28 April 2020, uses short (2-byte) integers.
-The G93 integer data compression reduced the size of this set from 16 bits to 3.12 bits per sample.
+The G93 integer data compression reduced the size of this set from its 16-bit format with an entropy of 12.9
+bits per sample down to 3.12 bits per sample.
 
 <a name="note2">&lsqb;2&rsqb;</a>The USGS Cloud Optimized GeoTIFF files contain multiple
 raster data products including a full-resolution source data set and 4 or 5 lower-resolution
