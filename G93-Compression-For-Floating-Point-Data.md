@@ -145,7 +145,7 @@ not as optimal as they could be, the rows in actual raster data sets tend to be 
 that their overall contribution to the entropy in the encoded bytes is small.
 
 The motivation for the TIFF approach is that floating-point data formats consist of three
-parts -- the sign bit, the exponent, and the mantissa -- and each of these parts has slightly
+parts -- the sign bit, the exponent, and the mantissa -- and each of these parts has
 different statistical behavior. In general, the sign bits and exponents tend to have low
 variability, while the mantissa components have high variability. By partitioning the source data
 into separate sets of bytes, the TIFF approach arranges them in groups that have more uniform
