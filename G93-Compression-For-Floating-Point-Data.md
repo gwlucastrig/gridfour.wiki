@@ -116,7 +116,8 @@ Unfortunately, differencing techniques do not work well for floating-point forma
 While they do reduce the magnitude of the data, they do not reduce the complexity
 of the mantissa part of the floating-point representations. The TIFF data format
 addresses this limitation by splitting the floating-point data into separate
-bytes and performing differencing on the components (Adobe, 2005). 
+bytes and performing differencing on the component bytes rather than the overall
+values (Adobe, 2005). 
 
 As we discuss bits and byte layouts, we will use the following conventions:
 
