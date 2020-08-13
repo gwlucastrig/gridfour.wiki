@@ -53,8 +53,11 @@ that outperform G93. Improving the G93 data compression ratios is an area of con
 | GEBCO_2019         | NetCDF |  24.7         |   25.1          |  15.4               |
 
 The table above refers to a metric called _entropy_. For purposes of this article,
+we focus on _order-zero_ entropy, which is based on the frequency with which
+specific values occur in the raster set and is computed without regard to
+observable trends or relationships between neighboring samples. In this regard,
 entropy can be thought of a measure of the amount of variability or complexity
-in a data set. Data with a lot of variability will have a high entropy value.
+in a data set.  Data grids with a lot of variability will have a high entropy value.
 Data with little variability will have a low entropy value. In practice, the
 amount of entropy in a data source is a good indicator of how well it should compress.
 It is used here because it provides an objective way of characterizing the variability
