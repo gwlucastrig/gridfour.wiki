@@ -186,7 +186,7 @@ using the following:
 ![Variables for triangle predictor](images/G93Compression/TriangleAlgebra2.png) 
 
 When we solve for Z<sub>P</sub>, the _x_, _y_, _s_, and _t_ variables cancel out and we find
-the simple computation used by the Triangle Model predictive transform.
+the simple computation used by the Triangle Predictor model.
 
 Both the Linear and the Triangle Predictor require special handling to initialize
 the grid before applying the prediction computations. In the case of the Linear
