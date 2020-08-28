@@ -123,6 +123,7 @@ constant or nearly constant. These differences are just the residuals from
 the Constant Predictor Model. They would exhibit a high degree of redundancy
 and, thus, would compress to a highly compact form.
 
+### Access Patterns for In-Memory Data
 There are different ways we can construct a predictive model for raster data,
 but all of them depend on being able to relate any particular sample
 to its neighbors. When we consider the Constant Predictor Model over a single
