@@ -9,14 +9,16 @@ ratios and good data-access speeds.
 
 Although the algorithm used by the LSOP compressor was described in 1994, it has been
 largely overshadowed by lossy techniques based on wavelets or the discrete
-cosine transform. But because it is lossless, Smith and Lewis' optimal rredictor method
-has the advantage of preserving the exact values provided by its input data.
-By implementing the optimal predictor algorithm as a G93
+cosine transform. But because it is lossless, Smith and Lewis' optimal predictor method
+has the advantage of preserving the exact values provided by its input data. This feature
+makes the compression technique suitable for archival, baselining, and data distribution
+applications. Optimal predictors also have the attractive characteristic of requiring
+a light processing load. By implementing the optimal predictor algorithm as a G93
 data compression format, the Gridfour project hopes to direct some overdue attention
 to this useful technique.
 
-The algorithm used by Smith and Lewis was published in _Computers & Geosciences_
-but an alternate version (Lewis & Smith, 1993) may obtained without fee from  [https://cartogis.org/](https://cartogis.org/docs/proceedings/archive/auto-carto-11/pdf/optimal-predictors-for-the-data-compression-of-digital-elevation-models-using-the-method-of-lagrange-multipliers.pdf) 
+The algorithm used by Smith and Lewis was published in _Computers & Geosciences_(Smith & Lewis, 1994),
+but an alternate version (Lewis & Smith, 1993) may obtained without fee from  [Cartography and Geographic Information Society website](https://cartogis.org/docs/proceedings/archive/auto-carto-11/pdf/optimal-predictors-for-the-data-compression-of-digital-elevation-models-using-the-method-of-lagrange-multipliers.pdf).
 
 
 ## Performance
@@ -44,7 +46,7 @@ do well enough that the extra predictive power only offers a small improvement.
 # Referenceces
 
 Lewis, M., & Smith, D.H. (1993). Optimal predictors for the data compression of digital 
-elevation models using the method of Lagrange Multipliers.  In _Auto-Carto XI Proceedings of the
+elevation models using the method of Lagrange multipliers.  In _Auto-Carto XI Proceedings of the
 International Symposium on Computer-Assisted Cartography_, Oct 30-Nov 1, 1993. PDF document accessed
 Aug, 2020 from https://cartogis.org/docs/proceedings/archive/auto-carto-11/pdf/optimal-predictors-for-the-data-compression-of-digital-elevation-models-using-the-method-of-lagrange-multipliers.pdf
 
