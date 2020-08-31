@@ -9,9 +9,11 @@ ratios and good data-access speeds.
 
 Although the algorithm used by the LSOP compressor was described in 1994, it has been
 largely overshadowed by lossy techniques based on wavelets or the discrete
-cosine transform. By implementing Smith and Lewis's algorithm in a G93
-data compression format, the Gridfour project hopes to direct attention
-to their interesting technique.
+cosine transform. But because it is lossless, Smith and Lewis' optimal rredictor method
+has the advantage of preserving the exact values provided by its input data.
+By implementing the optimal predictor algorithm as a G93
+data compression format, the Gridfour project hopes to direct some overdue attention
+to this useful technique.
 
 The algorithm used by Smith and Lewis was published in _Computers & Geosciences_
 but an alternate version (Lewis & Smith, 1993) may obtained without fee from  [https://cartogis.org/](https://cartogis.org/docs/proceedings/archive/auto-carto-11/pdf/optimal-predictors-for-the-data-compression-of-digital-elevation-models-using-the-method-of-lagrange-multipliers.pdf) 
@@ -41,8 +43,9 @@ do well enough that the extra predictive power only offers a small improvement.
 
 # Referenceces
 
-Lewis, M., & Smith, D.H. (1993). Optimal predictors for the daa compression of digital 
-elevation models using the method of Lagrange Multipliers.  PDF document accessed
+Lewis, M., & Smith, D.H. (1993). Optimal predictors for the data compression of digital 
+elevation models using the method of Lagrange Multipliers.  In _Auto-Carto XI Proceedings of the
+International Symposium on Computer-Assisted Cartography_, Oct 30-Nov 1, 1993. PDF document accessed
 Aug, 2020 from https://cartogis.org/docs/proceedings/archive/auto-carto-11/pdf/optimal-predictors-for-the-data-compression-of-digital-elevation-models-using-the-method-of-lagrange-multipliers.pdf
 
 Smith, Derek H., & Lewis, Michael. (1994).  Optimal predictors for compression of digital elevation models.
