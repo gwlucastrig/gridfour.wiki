@@ -14,7 +14,7 @@ data compression format, the Gridfour project hopes to direct attention
 to their interesting technique.
 
 The algorithm used by Smith and Lewis was published in _Computers & Geosciences_
-but an alternate version (Lewis & Smith, 1994) may obtained without fee from  [https://cartogis.org/](https://cartogis.org/docs/proceedings/archive/auto-carto-11/pdf/optimal-predictors-for-the-data-compression-of-digital-elevation-models-using-the-method-of-lagrange-multipliers.pdf) 
+but an alternate version (Lewis & Smith, 1993) may obtained without fee from  [https://cartogis.org/](https://cartogis.org/docs/proceedings/archive/auto-carto-11/pdf/optimal-predictors-for-the-data-compression-of-digital-elevation-models-using-the-method-of-lagrange-multipliers.pdf) 
 
 
 ## Performance
@@ -41,7 +41,7 @@ do well enough that the extra predictive power only offers a small improvement.
 
 # Referenceces
 
-Lewis, M., & Smith, D.H. (1994). Optimal predictors for the daa compression of digital 
+Lewis, M., & Smith, D.H. (1993). Optimal predictors for the daa compression of digital 
 elevation models using the method of Lagrange Multipliers.  PDF document accessed
 Aug, 2020 from https://cartogis.org/docs/proceedings/archive/auto-carto-11/pdf/optimal-predictors-for-the-data-compression-of-digital-elevation-models-using-the-method-of-lagrange-multipliers.pdf
 
