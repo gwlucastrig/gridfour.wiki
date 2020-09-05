@@ -11,7 +11,7 @@ Although the algorithm used by the LSOP compressor was described in 1994, it has
 largely overshadowed by lossy techniques based on wavelets or the discrete
 cosine transform. But because it is lossless, Smith and Lewis' optimal predictor method
 has the advantage of preserving the exact values provided by its input data. This feature
-makes the compression technique suitable for archival, baselining, and data distribution
+makes the compression technique suitable for archival, reference, and data distribution
 applications. Optimal predictors also have the attractive characteristic of requiring
 a light processing load. By implementing the optimal predictor algorithm as a G93
 data compression format, the Gridfour project hopes to direct some overdue attention
