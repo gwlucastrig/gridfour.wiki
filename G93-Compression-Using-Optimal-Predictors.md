@@ -3,17 +3,17 @@
 The G93 software library recently added a supplemental data compression that
 offers an incremental improvement in data compression ratios for integer-based
 raster data sets. The implementation, which is designated LSOP, is based on
-the method of optimal predictors proposed by Smith and Lewis (1994).
+the method of Optimal Predictors proposed by Smith and Lewis (1994).
 LSOP is a lossless data compression technique that offers good compression
 ratios and good data-access speeds.
 
 Although the algorithm used by the LSOP compressor was described in 1994, it has been
 largely overshadowed by lossy techniques based on wavelets or the discrete
-cosine transform. But because it is lossless, Smith and Lewis' optimal predictor method
+cosine transform. But because it is lossless, Smith and Lewis' Optimal Predictor method
 has the advantage of preserving the exact values provided by its input data. This feature
 makes the compression technique suitable for archival, reference, and data-distribution
 applications. Optimal predictors also have the attractive characteristic of requiring
-a light processing load. By implementing the optimal predictor algorithm as a G93
+a light processing load. By implementing the Optimal Predictor algorithm as a G93
 data compression format, the Gridfour project hopes to direct some overdue attention
 to this useful technique.
 
@@ -42,7 +42,28 @@ One interesting feature in the compression statistics is that the LSOP predictor
 give a much larger percentage improvement for the lower-resolution ETOPO1 product
 than for the higher-resolution GEBCO product. The LSOP predictor is more powerful
 than the standard predictors, but in the denser product the standard predictors already
-do well enough that the extra predictive power only offers a small improvement.
+do well enough that the extra predictive power produces only a small improvement.
+
+### Total Reduction for Storage Size
+We can consider the degree to which the combination of both the Gridfour standard
+and Optimal Predictor compression techniques reduce 
+the size of data by comparing the output file size to a realistic estimate of
+the input size. Both the ETOPO1 and GEBCO_2020 products give elevations in integer values ranging from
+-10952 meters to 8627 meters. These values could comfortably be stored in a standard
+two-byte (16 bit) integer format. So if we compute the size for the original data as using two
+bytes per sample, we can compare it to the compressed output size as shown below.
+
+| Product    | Grid Dimensions  |  # Values     | Source Size  |  Compressed Size    |
+| ---------- | ---------------- | ------------- | ------------ | ------------------- |
+| ETOPO1     |  10800x21600     | > 233 Million |    444.9 MB  | 101.63 MB (22.84 %) |
+| GEBCO 2020 |  43200x86400     | > 3.7 Billion |   7119.1 MB  |1279.06 MB (17.97 %) |
+
+Once again, we see the influence of data density on the effectiveness of a predictor
+based data compression.  When samples are spaced closer together, the residuals from
+the predictor tend to be smaller in magnitude and more readily compressed. Thus the
+GEBCO_2020 product yields a somewhat better storage reduction (17.97 % of its original size)
+than the less dense ETOPO1 product (22.84%). 
+
 
 # Referenceces
 
