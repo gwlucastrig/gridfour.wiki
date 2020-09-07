@@ -114,8 +114,8 @@ The method of Lagrange Multipliers resembles that of the method of Ordinary Leas
 Because the least-squares technique is better known than Lagrange, we will begin with that 
 method before moving to Lagrange Multipliers. 
 
-For the three-point case, we wish to find suitable coefficients  ![Variables for triangle predictor](images/OptimalPredictors/image003.png)  
-for a predictor in the form 
+For the three-point case, we wish to find suitable
+coefficients  ![Variables for triangle predictor](images/OptimalPredictors/image003.png) for a predictor in the form 
 
 ![Estimator for grid cell i,j](images/OptimalPredictors/image004.png)
 
