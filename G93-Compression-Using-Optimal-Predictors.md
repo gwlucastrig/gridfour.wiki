@@ -53,9 +53,11 @@ a file.  For this test, the LSOP predictor was added to the roster, and the same
 
 The LSOP predictor proved to be the most effective predictor in 90.1 % of the tiles for ETOPO1
 and 53.7 % of the tiles for GEBCO_2020.  Normally, the Deflate data compression technique is
-usually the preferred method for the standard predictors. Surprisingly, when using the Optimal Predictor implementation,
+the preferred method for the standard predictors (with only a small number of tiles using Huffman).
+Since the Deflate algorithm is generally more powerful that Huffman, this preference is not surprising.
+However, when the Optimal Predictor implementation was added to the to the data compression process,
 the Huffman data compression technique was preferred by 5-to-1 margin for both
-test data sets.   
+test sets.   
 
 One interesting feature in the compression statistics is that the LSOP predictors
 give a much larger percentage improvement for the lower-resolution ETOPO1 product
