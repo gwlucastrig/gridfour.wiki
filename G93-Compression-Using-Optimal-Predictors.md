@@ -3,7 +3,7 @@
 
 
 # Introduction
-The G93 software library recently added a supplemental data compression module that
+The Gridfour software library recently added a supplemental data compression module that
 offers an incremental improvement in data compression ratios for integer-based
 raster data sets. The implementation, which is designated LSOP, is based on
 the method of Optimal Predictors proposed by Smith and Lewis (1994).
