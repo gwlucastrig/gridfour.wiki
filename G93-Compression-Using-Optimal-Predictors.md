@@ -172,7 +172,7 @@ when the frequency distribution for symbols in an encoded data set is strongly n
 So if a predictor could produce a set of residuals in which the value zero occurs much more
 frequently than other values, it will tend to compress well using Huffman. 
 
-Let's ssume that the predictor residuals fall into a normal distribution, so that the majority
+Let's assume that the predictor residuals fall into a normal distribution, so that the majority
 of the error values lie close to the average error. Suppose that a data set exists in which
 Ordinary Least Squares produces an average error of 0.5.  Since the compression operates on
 integer values, some of the residuals in the mid range will round up to one and some down to zero. Thus the
@@ -190,9 +190,27 @@ Huffman encoding than the output from Ordinary Least Squares.
 The derivation of the method of Lagrange Multipliers is outside the scope
 of this article, but it discussed in detail in Lewis and Smith (1993).
 
-    
+# Implementation Details
+In addition to the three-coefficient Optimal Predictor described above, Smith and Lewis also implemented an
+eight-coefficient variation. Later, Kidner & Smith added 12 and 24-coefficient variations. The layout for these
+predictors is shown below.
+ 
+![Layout for predictor coefficients](images/OptimalPredictors/lsgroups.png)
 
+The Gridfour implementation uses the 12 coefficient variation. 
 
+## Module Layout
+The current implementation policy for the Gridfour project is to ensure that the _core_ Gridfour module (GridfourCore.jar)
+has no external dependencies beyond the standard Java API. Determining coefficients for a 12-coefficient Optimal Predictor
+requires solving a system of 13 linear equations.  The linear algebra and matrix operations required to find
+such a solution are not supported by the standard Java API.  Thus the LSOP algorithm for _data compression_
+was implemented in a separate module named "lsop" (GridfourLsop.jar).
+
+Fortunately, the logic required to decompress LSOP data does not require solving linear systems and, thus, does
+not require external dependencies. Therefore, the _data decompression_ logic for the LSOP algorithm
+is implemented in the Gridfour core module. This approach ensures that an application will always be able
+to decode an existing G93-formatted data file, even if it contains information compressed using the Optimal Predictor
+module. 
 
 # Referenceces
 
