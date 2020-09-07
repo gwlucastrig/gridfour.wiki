@@ -111,7 +111,12 @@ where the ridges have a diagonal orientation, the value for B might be a better 
 than either A or B. Obtaining the best predictions depends on having a way 
 to pick an optimal set of parameters.
 
-![Terrain with ridges](images/OptimalPredictors/image002.jpg)
+<figure>
+  <img src="images/OptimalPredictors/image002.jpg" alt="Terrain with ridges">
+  <figcaption>Figure 1 - Terrain (rendering using Gridfour DemoCOG application, land-cover from Natural Earth Data (2020).</figcaption>
+</figure>
+
+
 
 The method of Lagrange Multipliers resembles that of the method of Ordinary Least Squares. 
 Because the least-squares technique is better known than Lagrange, we will begin with that 
