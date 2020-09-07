@@ -41,6 +41,22 @@ terms of bits-per-symbol is smaller for GEBCO than for ETOPO1.
 | ETOPO1     |  1 minute     |  233 Million   | 4.40 bps  | 3.67 bps  | 3.66 bps  | 16.8%, 20.6 MB |
 | GEBCO 2020 |  15 seconds   |  3.7 Billion   | 3.08 bps  | 2.97 bps  | 2.87 bps  |  6.8%, 71.2 MB |
 
+In order to manage large raster data sets such as ETOPO1 and GEBCO_2020, the Gridfour library's 
+G93 file format divides the overall collection into subsets called "tiles".  For the test results
+given above, the partitioning scheme was specified to uses tiles 120 rows high and 240 columns wide.
+Each tile is compressed independently. When a tile is compressed, the Gridfour library uses a _brute force_
+method for compressing the data: it reduces the tile using one of the three standard predictors
+(Constant, Linear, and Triangle) and the compresses the residual values using either of
+the conventional data compression techniques Huffman coding or the Deflate algorithm.  The compressed
+sizes are compared and the combination that produces the best results is used to store data to
+a file.  For this test, the LSOP predictor was added to the roster, and the same approach was applied.
+
+The LSOP predictor proved to be the most effective predictor in 90.1 % of the tiles for ETOPO1
+and 53.7 % of the tiles for GEBCO_2020.  Normally, the Deflate data compression technique is
+usually the preferred method for the standard predictors. Surprisingly, when using the Optimal Predictor implementation,
+the Huffman data compression technique was preferred by 5-to-1 margin for both
+test data sets.   
+
 One interesting feature in the compression statistics is that the LSOP predictors
 give a much larger percentage improvement for the lower-resolution ETOPO1 product
 than for the higher-resolution GEBCO product. The LSOP predictor is more powerful
@@ -68,7 +84,6 @@ GEBCO_2020 product yields a somewhat better storage reduction (17.97 % of its or
 than the less dense ETOPO1 product (22.84%). 
 
 # How it works
-
 The concept of using predictive algorithms to improve data compression was introduced
 in a previous article in this series (Lucas, 2019).  In practice, raster data often compresses
 poorly when processed by convention data compressors such as Huffman coding or
@@ -215,6 +230,24 @@ the GridfourLsop.jar file, it will still be able to decode an existing G93-forma
 information compressed using the Optimal Predictor module. This approach reflects the Gridfour design
 philosophy of open-source and open-data implementations and ensuring that information stored in the G93
 format remains accessible to external applications both now and in the future.  
+
+### Configuring a File to use Optimal Predictors
+During construction of a G93 file, the parameters for a file are specified using the G93FileSpecification class
+(see [How to Package Data Using the G93 Library](https://github.com/gwlucastrig/gridfour/wiki/How-to-Package-Data-Using-the-G93-Library). A Java application can specify the use of the Optimal Predictors compressor, using the approach shown in the
+following code snippet:
+
+    import org.gridfour.g93.lsop.compressor.LsEncoder12;
+    import org.gridfour.g93.lsop.decompressor.LsDecoder12;
+
+    public static void addLsopToSpecification(G93FileSpecification spec) {
+        spec.addCompressionCodec("G93_LSOP12", LsEncoder12.class, LsDecoder12.class);
+    }
+
+The compression codec must be specified before a file is created. As noted above, the LsEncoder12 class depends on
+the Apache Common Math library.  Once a file is created and fully populated, the encoder and the math library
+are no longer needed. So an application that access a G93 file on a read-only basis does not need to
+include these resources.
+
 
 # Referenceces
 
