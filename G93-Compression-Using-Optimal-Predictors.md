@@ -91,7 +91,7 @@ the Triangle Predictor, which was introduced by Kidner and Smith in 1993.
 The triangle predictor estimates the value for a grid cell using a linear combination
 of the values of its three neighboring points as shown below:
 
-![Variables for triangle predictor](images/OptimalPredictors/SLGrid_3x3.png)
+![Geometry for triangle predictor](images/OptimalPredictors/SLGrid_3x3.png)
 
 Give a grid with uniform spacing and sample points A, B, and C, the predicted value
 for point P is computed as
@@ -108,32 +108,33 @@ where the ridges have a diagonal orientation, the value for B might be a better 
 than either A or B. Obtaining the best predictions depends on having a way 
 to pick an optimal set of parameters.
 
+![Terrain with ridges](images/OptimalPredictors/image002.png)
 
 The method of Lagrange Multipliers resembles that of the method of Ordinary Least Squares. 
 Because the least-squares technique is better known than Lagrange, we will begin with that 
 method before moving to Lagrange Multipliers. 
 
-For the three-point case, we wish to find suitable coefficients  ![Variables for triangle predictor](images/OptimalPredictors/image002.png)  
+For the three-point case, we wish to find suitable coefficients  ![Variables for triangle predictor](images/OptimalPredictors/image003.png)  
 for a predictor in the form 
 
-![Variables for triangle predictor](images/OptimalPredictors/image004.png)
+![Estimator for grid cell i,j](images/OptimalPredictors/image004.png)
 
-The error term, or residual, ![Variables for triangle predictor](images/OptimalPredictors/image005.png) is given as
+The error term, or residual, ![Residual](images/OptimalPredictors/image005.png) is given as
 
-![Variables for triangle predictor](images/OptimalPredictors/image006.png)
+![Residual calculation](images/OptimalPredictors/image006.png)
 
 The classic least-squares estimator attempts to find the set of coefficients ![Variables for triangle predictor](images/OptimalPredictors/image007.png) that would minimize
 the sum of the squares of the 
 
-![Variables for triangle predictor](images/OptimalPredictors/image008.png)
+![Sum of the squared errors](images/OptimalPredictors/image008.png)
 
 From calculus, we know that for the choice of coefficients that results in the minimum of 
 the error function, the partial derivatives with respect to each of the coefficients will be equal to zero:
 
-![Variables for triangle predictor](images/OptimalPredictors/image009.png)
+![Calculus based minimization](images/OptimalPredictors/image009.png)
 
 Finding the partial derivatives leads to a system of three linear equations that can be 
-solved to find a set of coefficients ![Variables for triangle predictor](images/OptimalPredictors/image007.png) where the sum of the squared errors
+solved to find a set of coefficients ![Coefficients for triangle predictor](images/OptimalPredictors/image007.png) where the sum of the squared errors
 is minimized.
 
 ## Lagrange Multipliers
@@ -146,7 +147,7 @@ to increase slightly but guaranteeing that the constraint condition is met by th
 In the case of the Optimal Predictors technique, Smith and Lewis specified that the mean error
 for the predictors must equal zero
  
-![Variables for triangle predictor](images/OptimalPredictors/image011.png)
+![Mean error](images/OptimalPredictors/image011.png)
 
 This additional constraint is the key to the success of the Optimal Predictors method.
 While Ordinary Least Squares guarantees a minimum error, there is no requirement that mean
