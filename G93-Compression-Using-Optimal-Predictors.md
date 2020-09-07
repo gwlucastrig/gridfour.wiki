@@ -108,7 +108,7 @@ where the ridges have a diagonal orientation, the value for B might be a better 
 than either A or B. Obtaining the best predictions depends on having a way 
 to pick an optimal set of parameters.
 
-![Terrain with ridges](images/OptimalPredictors/image002.png)
+![Terrain with ridges](images/OptimalPredictors/image002.jpg)
 
 The method of Lagrange Multipliers resembles that of the method of Ordinary Least Squares. 
 Because the least-squares technique is better known than Lagrange, we will begin with that 
@@ -123,7 +123,8 @@ The error term, or residual, ![Residual](images/OptimalPredictors/image005.png) 
 
 ![Residual calculation](images/OptimalPredictors/image006.png)
 
-The classic least-squares estimator attempts to find the set of coefficients ![Variables for triangle predictor](images/OptimalPredictors/image007.png) that would minimize
+The classic least-squares estimator attempts to find the set of
+coefficients ![Variables for triangle predictor(images/OptimalPredictors/image007.png) that would minimize
 the sum of the squares of the 
 
 ![Sum of the squared errors](images/OptimalPredictors/image008.png)
