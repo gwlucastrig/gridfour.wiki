@@ -1,4 +1,7 @@
 
+**Under construction -- Corrections, better formatting, and more text coming soon**
+
+
 # Introduction
 The G93 software library recently added a supplemental data compression that
 offers an incremental improvement in data compression ratios for integer-based
