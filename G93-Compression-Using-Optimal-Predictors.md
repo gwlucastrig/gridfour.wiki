@@ -114,7 +114,7 @@ to pick an optimal set of parameters.
 <figure>
   <img src="images/OptimalPredictors/image002.jpg" alt="Terrain with ridges">
 <br>
-  <figcaption>Figure 1 - Terrain (rendering using Gridfour DemoCOG application, land-cover from Natural Earth Data (2020).</figcaption>
+  <figcaption>Figure 1 - Terrain with ridges (rendered using Gridfour DemoCOG application, land-cover from Patterson (2020).</figcaption>
 </figure>
 
 ## Lagrange Multipliers
@@ -202,6 +202,8 @@ Lewis, M., & Smith, D.H. (1993). Optimal predictors for the data compression of 
 elevation models using the method of Lagrange multipliers.  In _Auto-Carto XI Proceedings of the
 International Symposium on Computer-Assisted Cartography_, Oct 30-Nov 1, 1993. PDF document accessed
 Aug, 2020 from https://cartogis.org/docs/proceedings/archive/auto-carto-11/pdf/optimal-predictors-for-the-data-compression-of-digital-elevation-models-using-the-method-of-lagrange-multipliers.pdf
+
+Patterson, Tom. (2020). _100-meter Natural Earth Map Data_. Accessed September 2020 from  [http://shadedrelief.com/NE_100m/](http://shadedrelief.com/NE_100m/)
 
 Smith, Derek H., & Lewis, Michael. (1994).  Optimal predictors for compression of digital elevation models.
 _Computers & Geosciences, Volume 20, Issues 7-8,_ August-October 1994, 1137-1141
