@@ -117,8 +117,7 @@ to pick an optimal set of parameters.
   <figcaption>Figure 1 - Terrain (rendering using Gridfour DemoCOG application, land-cover from Natural Earth Data (2020).</figcaption>
 </figure>
 
-
-
+## Lagrange Multipliers
 The method of Lagrange Multipliers resembles that of the method of Ordinary Least Squares. 
 Because the least-squares technique is better known than Lagrange, we will begin with that 
 method before moving to Lagrange Multipliers. 
@@ -147,8 +146,7 @@ Finding the partial derivatives leads to a system of three linear equations that
 solved to find a set of coefficients ![Coefficients for triangle predictor](images/OptimalPredictors/image007.png) where the sum of the squared errors
 is minimized.
 
-## Lagrange Multipliers
-
+### Adding Constraints for Optimization
 The method of Lagrange Multipliers is generally classified as an optimization technique
 (thus the “optimal” in Optimal Predictors). It extends the Ordinary Least Squares
 technique by permitting the specification of one or more constraints
