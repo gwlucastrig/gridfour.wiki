@@ -208,9 +208,11 @@ was implemented in a separate module named "lsop" (GridfourLsop.jar).
 
 Fortunately, the logic required to decompress LSOP data does not require solving linear systems and, thus, does
 not require external dependencies. Therefore, the _data decompression_ logic for the LSOP algorithm
-is implemented in the Gridfour core module. This approach ensures that an application will always be able
-to decode an existing G93-formatted data file, even if it contains information compressed using the Optimal Predictor
-module. 
+is implemented in the Gridfour core module. This approach ensures that even if an application does not include
+the GridfourLsop.jar file, it will still be able to decode an existing G93-formatted data file that contains
+information compressed using the Optimal Predictor module. This approach reflects the Gridfour design
+philosophy of open-source and open-data implementations and ensuring that information stored in the G93
+format remains accessible to external applications both now and in the future.  
 
 # Referenceces
 
