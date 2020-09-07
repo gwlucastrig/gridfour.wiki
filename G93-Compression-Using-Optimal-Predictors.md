@@ -113,6 +113,7 @@ to pick an optimal set of parameters.
 
 <figure>
   <img src="images/OptimalPredictors/image002.jpg" alt="Terrain with ridges">
+<br>
   <figcaption>Figure 1 - Terrain (rendering using Gridfour DemoCOG application, land-cover from Natural Earth Data (2020).</figcaption>
 </figure>
 
