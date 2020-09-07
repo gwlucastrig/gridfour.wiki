@@ -254,7 +254,7 @@ include these resources.
 Kidner and Smith (2003) reported using arithmetic coding as their preferred method for compressing
 the post-prediction data set (the residuals). Since arithmetic coding is conceptually similar to Huffman
 coding, and since Huffman coding was the preferred compression technique for the LSOP predictor,
-I investigated the use of Arithmetic Coding in the Gridfour implementation.  For purposes of this investigation,
+I investigated the use of arithmetic coding in the Gridfour implementation.  For purposes of this investigation,
 the _Reference arithmetic coding_ library (Project Nayuki, 2020) was used to support arithmetic coding operations.  
 
 In testing, arithmetic coding yielded only small improvements in data compression.  For ETOPO1, the
@@ -265,7 +265,7 @@ required an average of 234 seconds across multiple trials versus 122 seconds for
 With regard to these results, it is worth noting that the Gridfour implementation of Huffman coding is
 carefully tuned to the requirements of the G93 data compression application. A great deal of attention
 has been given both to speed of access and the representation of the Huffman tree when data is stored.
-The Nayuki arithmetic coding is a reference implementation that is intended to demonstrate how arithmetic
+The Nayuki arithmetic coding API is a reference implementation that is intended to demonstrate how arithmetic
 coding works and does not focus on the most minimal compression or fastest data access.  In the test implementation,
 I paid considerable attention to creating a compact representation of the frequency table for storing the
 data, but did otherwise attempt to optimize the code.
