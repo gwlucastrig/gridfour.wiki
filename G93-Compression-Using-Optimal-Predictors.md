@@ -114,7 +114,7 @@ to pick an optimal set of parameters.
 <figure>
   <img src="images/OptimalPredictors/image002.jpg" alt="Terrain with ridges">
 <br>
-  <figcaption>Figure 1 - Terrain with ridges (rendered using Gridfour DemoCOG application, land-cover from Patterson (2020).</figcaption>
+  <figcaption>Figure 1 - Terrain with ridges rendered using Gridfour DemoCOG application, land-cover from Patterson (2020).</figcaption>
 </figure>
 
 ## Lagrange Multipliers
