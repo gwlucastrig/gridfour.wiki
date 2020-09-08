@@ -43,7 +43,7 @@ terms of bits-per-symbol is smaller for GEBCO than for ETOPO1.
 
 In order to manage large raster data sets such as ETOPO1 and GEBCO_2020, the Gridfour library's 
 G93 file format divides the overall collection into subsets called "tiles".  For the test results
-given above, the partitioning scheme was specified to uses tiles 120 rows high and 240 columns wide.
+given above, the partitioning scheme was specified to use tiles 120 rows high and 240 columns wide.
 Each tile is compressed independently. When a tile is compressed, the Gridfour library uses a _brute force_
 method for compressing the data: it reduces the tile using one of the three standard predictors
 (Constant, Linear, and Triangle) and the compresses the residual values using either of
@@ -160,7 +160,7 @@ the error function, the partial derivatives with respect to each of the coeffici
 ![Calculus based minimization](images/OptimalPredictors/image009.png)
 
 Finding the partial derivatives leads to a system of three linear equations that can be 
-solved to find a set of coefficients ![Coefficients for triangle predictor](images/OptimalPredictors/image007.png) where the sum of the squared errors
+solved to find a set of coefficients ![Coefficients for predictor](images/OptimalPredictors/image007.png) where the sum of the squared errors
 is minimized.
 
 ### Adding Constraints for Optimization
@@ -180,7 +180,7 @@ error it produces is zero. In fact, it often is not. But Smith and Lewis reporte
 adding the constraint, they could improve the compression ratios by about 35 % (Lewis & Smith, pg. 256).
 So while we might expect that allowing the overall sum of the squared errors to increase might
 degrade the effectiveness of the predictor, it turns out that just the opposite is true.
-The zero-mean error constraint improves the overall redundancy in the set of residuals
+The mean-error-of-zero constraint improves the overall redundancy in the set of residuals
 produced by the predictor.  This increase in redundancy, in turn, leads to better compressibility.
 
 To get a sense of why this improvement occurs, let’s consider an example where we are
