@@ -247,8 +247,9 @@ information compressed using the Optimal Predictor module. This approach reflect
 philosophy of open-source and open-data implementations and ensuring that information stored in the G93
 format remains accessible to external applications both now and in the future.  
 
+## Computational Considerations
 
-The Gridfour implementation uses the 12 coefficient variation. For the internal computations,
+As noted above, the current Gridfour implementation uses the 12 coefficient variation. For the internal computations,
 the neighboring values are numbered as shown below.
 
 ![Layout for neighbor values](images/OptimalPredictors/SLGrid_12x12.png)
