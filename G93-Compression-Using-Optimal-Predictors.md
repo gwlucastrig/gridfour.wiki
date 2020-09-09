@@ -165,10 +165,9 @@ solved to find a set of coefficients ![Coefficients for predictor](images/Optima
 is minimized.
 
 ### Adding Constraints for Optimization
-The method of Lagrange Multipliers is generally classified as an optimization technique
-(thus the “optimal” in Optimal Predictors). It extends the Ordinary Least Squares
+The method of Lagrange Multipliers extends the Ordinary Least Squares
 technique by permitting the specification of one or more constraints
-on the nature of the solution.  The method makes a tradeoff, permitting the overall sum of the squared errors
+on the minimization result.  The method makes a tradeoff, permitting the overall sum of the squared errors
 to increase slightly but guaranteeing that the constraint condition is met by the solution.
 In the case of the Optimal Predictors technique, Smith and Lewis specified that the mean error
 for the predictors must equal zero
