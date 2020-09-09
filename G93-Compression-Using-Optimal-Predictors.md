@@ -258,10 +258,26 @@ format remains accessible to external applications both now and in the future.
 
 ## Computational Considerations
 
-As noted above, the current Gridfour implementation uses the 12 coefficient variation. For the internal computations,
-the neighboring values are numbered as shown below.
-
+As noted above, the current Gridfour implementation uses the 12 coefficient variation. If you refer to the source code
+for the implementation, you will note that the data elements and predictor coefficients are assigned
+variables named according to their position relative to the data cell of interest as shown below (for example u1, u2, u3, etc.)
+ 
 ![Layout for neighbor values](images/OptimalPredictors/SLGrid_12x12.png)
+
+### Floating-point Operations
+The predictor used in the LSOP compressor is based on floating-point arithmetic. Writing the code
+for the LSOP predictor, encoder, and decoder, required strict attention to the way computer
+systems and the Java programming language perform floating-point operations. 
+One of the most important considerations in the design of the G93 file format is that data created on one
+system, or in one development environment (Java, C/C++, .NET, etc.), can be accessed by another.
+In order to support that goal, it essential that the floating-point arithmetic needed for the
+Optimal Predictor be reproducible in a consistent manner.
+
+In order to ensure consistency, LSOP uses 4-byte, single-precision floating point arithmetic for
+its predictor. The Java classes related to Optimal Predictors are implemented using Java's **strictfp** keyword.
+All floating-point to integer conversions are all performed using Java's StrictMath.round() function.
+Similar capabilities are available for most modern development environments and programming languages.
+  
 
 ### Configuring a File to use Optimal Predictors
 During construction of a G93 file, the parameters for a file are specified using the G93FileSpecification class
