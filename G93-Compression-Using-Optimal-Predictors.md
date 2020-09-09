@@ -225,7 +225,7 @@ predictability than for the rest of the world.
 | Mean absolute error                  |      4.78    |    1.74      |
 | Integer residuals with zero value    |     25.3 %   |   43.4 %     |
 | Avg. bits/sample (LSOP only)         |       3.67   |     2.97     |
-|
+ 
 
 The statistics in the table above confirm that the denser spacing of the GEBCO 2020 data set
 leads to an increase in the predictability of its values compared to ETOPO1. The effects
