@@ -219,6 +219,18 @@ the neighboring values are numbered as shown below.
 
 ![Layout for neighbor values](images/OptimalPredictors/SLGrid_12x12.png)
 
+The following table gives some general statistics for the prediction using the 12-coefficient predictor
+over the ETOPO1 data set. Data from the polar regions was excluded because it tends to have a higher
+predictability than for the rest of the world.
+
+|          Statistic                |    Value     |  
+| --------------------------------- | ------------ |
+| Mean error predicted values       |     -1.49E-6 |
+| RMSE predicted values             |     14.73    |
+| Mean absolute error               |      4.78    |  
+| Integer residuals with zero value |     25.3 %   | 
+
+
 ## Module Layout
 The current implementation policy for the Gridfour project is to ensure that the _core_ Gridfour module (GridfourCore.jar)
 has no external dependencies beyond the standard Java API. Determining coefficients for a 12-coefficient Optimal Predictor
