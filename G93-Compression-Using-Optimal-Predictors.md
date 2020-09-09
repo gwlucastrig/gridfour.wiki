@@ -269,9 +269,9 @@ The predictor used in the LSOP compressor is based on floating-point arithmetic.
 for the LSOP predictor, encoder, and decoder, required strict attention to the way computer
 systems and the Java programming language perform floating-point operations. 
 One of the most important considerations in the design of the G93 file format is that data created on one
-system, or in one development environment (Java, C/C++, .NET, etc.), can be accessed by another.
-In order to support that goal, it essential that the floating-point arithmetic needed for the
-Optimal Predictor be reproducible in a consistent manner.
+system, or in one development environment (Java, C/C++, .NET, etc.), can be accessed software
+running on another. In order to support that goal, it essential that the floating-point
+arithmetic needed for the Optimal Predictor be reproducible in a consistent manner. 
 
 In order to ensure consistency, LSOP uses 4-byte, single-precision floating point arithmetic for
 its predictor. The Java classes related to Optimal Predictors are implemented using Java's **strictfp** keyword.
