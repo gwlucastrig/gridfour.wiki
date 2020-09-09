@@ -22,8 +22,9 @@ to this useful technique.
 
 The algorithm used by Smith and Lewis was published in _Computers & Geosciences_ (Smith & Lewis, 1994),
 but an earlier version of their paper (Lewis & Smith, 1993) may obtained without fee from the  [Cartography and Geographic Information Society website](https://cartogis.org/docs/proceedings/archive/auto-carto-11/pdf/optimal-predictors-for-the-data-compression-of-digital-elevation-models-using-the-method-of-lagrange-multipliers.pdf).  The Lewis & Smith paper provided
-the basis for the implementation used for Gridfour.  The author Derek Smith also contributed to an "overview" paper
-that gives much useful background on the ideas used for data compression (see Kidner and Smith, 2003).
+the basis for the implementation used for Gridfour.  One of the paper's authors, Derek Smith,
+also contributed to an "overview" paper that gives much useful background on the ideas used
+for data compression (see Kidner and Smith, 2003).
 
 
 ## Performance
