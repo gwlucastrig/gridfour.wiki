@@ -214,7 +214,10 @@ predictors is shown below.
  
 ![Layout for predictor coefficients](images/OptimalPredictors/lsgroups.png)
 
-The Gridfour implementation uses the 12 coefficient variation. 
+The Gridfour implementation uses the 12 coefficient variation. For the internal computations,
+the neighboring values are numbered as shown below.
+
+![Layout for neighbor values](images/OptimalPredictors/SLGrid_12x12.png)
 
 ## Module Layout
 The current implementation policy for the Gridfour project is to ensure that the _core_ Gridfour module (GridfourCore.jar)
