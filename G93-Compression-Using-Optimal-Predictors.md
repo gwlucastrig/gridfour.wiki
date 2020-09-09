@@ -228,7 +228,7 @@ predictability than for the rest of the world.
 |
 
 The statistics in the table above confirm that the denser spacing of the GEBCO 2020 data set
-leads to an increase in the predictability of its values increases compared to ETOPO1. The effects
+leads to an increase in the predictability of its values compared to ETOPO1. The effects
 of this improved predictability are reflected in the reduced number of bits needed to encode the data. 
 
  
