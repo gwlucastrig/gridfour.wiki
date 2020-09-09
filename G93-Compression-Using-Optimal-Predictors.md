@@ -161,9 +161,9 @@ the error function, the partial derivatives with respect to each of the coeffici
 
 ![Calculus based minimization](images/OptimalPredictors/image009.png)
 
-Finding the partial derivatives leads to a system of three linear equations that can be 
-solved to find a set of coefficients where the sum of the squared errors
-is minimized.
+Finding the partial derivatives leads to a system of four linear equations that contain the desired
+coefficients as variables. Solving that system of linear equations yields the parameters for an
+estimator function that minimizes the sum of the squared errors.
 
 ### Adding Constraints for Optimization
 The method of Lagrange Multipliers extends the Ordinary Least Squares
