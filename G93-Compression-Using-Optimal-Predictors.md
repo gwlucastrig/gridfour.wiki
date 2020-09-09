@@ -215,18 +215,26 @@ Currently, the Gridfour implementation uses the 12 coefficient variation.
 
 The following table gives some general statistics for the prediction using the 12-coefficient predictor
 over the ETOPO1 data set. Data from the polar regions was excluded because it tends to have a higher
-predictability than for the rest of the world.
+predictability than for the rest of the world.  
 
-|                                   |   ETOPO1     |  GEBCO 2020  |  
-| --------------------------------- | ------------ | ------------ |
-| Mean error predicted values       |     -1.49E-6 |    8.99E-7   |
-| RMSE predicted values             |     14.73    |   10.67      |
-| Mean absolute error               |      4.78    |    2.53      |
-| Integer residuals with zero value |     25.3 %   |   43.4 %     |
+|                                      |   ETOPO1     |  GEBCO 2020  |  
+| ------------------------------------ | ------------ | ------------ |
+| Mean error predicted values          |     -1.49E-6 |    8.99E-7   |
+| RMSE predicted values                |     14.73    |   10.67      |
+| Mean absolute error                  |      4.78    |    1.74      |
+| Integer residuals with zero value    |     25.3 %   |   43.4 %     |
+| Avg. bits/sample (LSOP only)         |       3.67   |     2.97     |
+|
+
+The statistics in the table above confirm that the denser spacing of the GEBCO 2020 data set
+leads to an increase in the predictability of its values increases compared to ETOPO1. The effects
+of this improved predictability are reflected in the reduced number of bits needed to encode the data. 
+
  
 ### Derivation for Optimal Predictors
 The equations and derivation for Optimal Predictors using Lagrange Multipliers is
 discussed in detail in [Lewis & Smith](https://cartogis.org/docs/proceedings/archive/auto-carto-11/pdf/optimal-predictors-for-the-data-compression-of-digital-elevation-models-using-the-method-of-lagrange-multipliers.pdf) (1993).
+
 
 # Implementation Details
  
