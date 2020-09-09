@@ -162,7 +162,7 @@ the error function, the partial derivatives with respect to each of the coeffici
 ![Calculus based minimization](images/OptimalPredictors/image009.png)
 
 Finding the partial derivatives leads to a system of three linear equations that can be 
-solved to find a set of coefficients ![Coefficients for predictor](images/OptimalPredictors/image007.png) where the sum of the squared errors
+solved to find a set of coefficients ![Coefficients for predictor](images/OptimalPredictors/image003.png) where the sum of the squared errors
 is minimized.
 
 ### Adding Constraints for Optimization
