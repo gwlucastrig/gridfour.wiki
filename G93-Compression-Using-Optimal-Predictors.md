@@ -97,7 +97,7 @@ into a form that exhibits a greatly improved degree of redundancy and, thus, is 
 for compression by conventional means.  To do so, predictive techniques implement models that
 estimate the value at various grid points based on the values of their immediate neighbors.
 In practice, the residuals (error terms) for the predictions tend to have a small magnitude
-and exhibit a high degree of redundancy from grid cell to grid cells.  Thus the sequence
+and exhibit a high degree of redundancy from grid cell to grid cell.  Thus the sequence
 of residuals tends to compress much more effectively than the data from the source grid.
 With appropriate coding, it is possible to reconstruct the original data from the residuals.
 So the use of predictors leads to a lossless data compression technique that produces
