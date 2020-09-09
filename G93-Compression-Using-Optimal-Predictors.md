@@ -217,38 +217,20 @@ The following table gives some general statistics for the prediction using the 1
 over the ETOPO1 data set. Data from the polar regions was excluded because it tends to have a higher
 predictability than for the rest of the world.
 
-|          Statistic                |    Value     |  
-| --------------------------------- | ------------ |
-| Mean error predicted values       |     -1.49E-6 |
-| RMSE predicted values             |     14.73    |
-| Mean absolute error               |      4.78    |  
-| Integer residuals with zero value |     25.3 %   | 
+|                                   |   ETOPO1     |  GEBCO 2020  |  
+| --------------------------------- | ------------ | ------------ |
+| Mean error predicted values       |     -1.49E-6 |    8.99E-7   |
+| RMSE predicted values             |     14.73    |   10.67      |
+| Mean absolute error               |      4.78    |    2.53      |
+| Integer residuals with zero value |     25.3 %   |   43.4 %     |
  
 ### Derivation for Optimal Predictors
-The equations and derivation for Optimal Predictors of Lagrange Multipliers is
-discussed in detail in Lewis and Smith (1993).
+The equations and derivation for Optimal Predictors using Lagrange Multipliers is
+discussed in detail in [Lewis & Smith](https://cartogis.org/docs/proceedings/archive/auto-carto-11/pdf/optimal-predictors-for-the-data-compression-of-digital-elevation-models-using-the-method-of-lagrange-multipliers.pdf) (1993).
 
 # Implementation Details
-In addition to the three-coefficient Optimal Predictor described above, Smith and Lewis also implemented an
-eight-coefficient variation. Later, Kidner & Smith added 12 and 24-coefficient variations. The layout for these
-predictors is shown below.
  
-![Layout for predictor coefficients](images/OptimalPredictors/lsgroups.png)
-
-
-The following table gives some general statistics for the prediction using the 12-coefficient predictor
-over the ETOPO1 data set. Data from the polar regions was excluded because it tends to have a higher
-predictability than for the rest of the world.
-
-|          Statistic                |    Value     |  
-| --------------------------------- | ------------ |
-| Mean error predicted values       |     -1.49E-6 |
-| RMSE predicted values             |     14.73    |
-| Mean absolute error               |      4.78    |  
-| Integer residuals with zero value |     25.3 %   | 
-
-
-## Module Layout
+## Modules and Dependencies in the Java Implementation
 The current implementation policy for the Gridfour project is to ensure that the _core_ Gridfour module (GridfourCore.jar)
 has no external dependencies beyond the standard Java API. Determining coefficients for a 12-coefficient Optimal Predictor
 requires solving a system of 13 linear equations.  The linear algebra and matrix operations required to find
