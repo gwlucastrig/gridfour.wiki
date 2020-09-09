@@ -204,8 +204,29 @@ of residuals with a value of zero will be larger than those with a value of one.
 So we see that the output from Optimal Predictors is better suited for the
 Huffman encoding than the output from Ordinary Least Squares.
 
-The derivation of the method of Lagrange Multipliers is outside the scope
-of this article, but it discussed in detail in Lewis and Smith (1993).
+### Configuration and Performance of Optimal Predictors
+In addition to the three-coefficient Optimal Predictor described above, Smith and Lewis also implemented an
+eight-coefficient variation. Later, Kidner & Smith added 12 and 24-coefficient variations. The layout for these
+predictors is shown below.
+ 
+![Layout for predictor coefficients](images/OptimalPredictors/lsgroups.png)
+
+Currently, the Gridfour implementation uses the 12 coefficient variation.  
+
+The following table gives some general statistics for the prediction using the 12-coefficient predictor
+over the ETOPO1 data set. Data from the polar regions was excluded because it tends to have a higher
+predictability than for the rest of the world.
+
+|          Statistic                |    Value     |  
+| --------------------------------- | ------------ |
+| Mean error predicted values       |     -1.49E-6 |
+| RMSE predicted values             |     14.73    |
+| Mean absolute error               |      4.78    |  
+| Integer residuals with zero value |     25.3 %   | 
+ 
+### Derivation for Optimal Predictors
+The equations and derivation for Optimal Predictors of Lagrange Multipliers is
+discussed in detail in Lewis and Smith (1993).
 
 # Implementation Details
 In addition to the three-coefficient Optimal Predictor described above, Smith and Lewis also implemented an
@@ -214,10 +235,6 @@ predictors is shown below.
  
 ![Layout for predictor coefficients](images/OptimalPredictors/lsgroups.png)
 
-The Gridfour implementation uses the 12 coefficient variation. For the internal computations,
-the neighboring values are numbered as shown below.
-
-![Layout for neighbor values](images/OptimalPredictors/SLGrid_12x12.png)
 
 The following table gives some general statistics for the prediction using the 12-coefficient predictor
 over the ETOPO1 data set. Data from the polar regions was excluded because it tends to have a higher
@@ -247,6 +264,12 @@ the GridfourLsop.jar file, it will still be able to decode an existing G93-forma
 information compressed using the Optimal Predictor module. This approach reflects the Gridfour design
 philosophy of open-source and open-data implementations and ensuring that information stored in the G93
 format remains accessible to external applications both now and in the future.  
+
+
+The Gridfour implementation uses the 12 coefficient variation. For the internal computations,
+the neighboring values are numbered as shown below.
+
+![Layout for neighbor values](images/OptimalPredictors/SLGrid_12x12.png)
 
 ### Configuring a File to use Optimal Predictors
 During construction of a G93 file, the parameters for a file are specified using the G93FileSpecification class
