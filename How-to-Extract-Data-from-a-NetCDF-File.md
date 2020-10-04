@@ -312,7 +312,7 @@ this approach provides a good high-order estimate.  The results are shown below:
 | Surface Area          |  361782018 km<sup>2</sup>    |   361747563 km<sup>2</sup> |
 | Avg. Depth            |       3435 m              |      3448 m              |  
   
-The numbers printed by the Gridfour application show more digits of precision than are actually
+The numbers printed by the Gridfour application show more digits of precision that is actually
 supported by the data.  The extra digits are intended for testing purposes and should be viewed with
 an appropriate skepticism. The difference in results for the data two products is a consequence
 of their different grid cell size and data sources.
