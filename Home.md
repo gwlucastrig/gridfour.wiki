@@ -1,7 +1,7 @@
 Welcome to the gridfour wiki! 
 
 Although we are just getting started, we've added
-articles on using the new Gridfour Virtual Raster System API.
+articles on using the new Gridfour Virtual Raster System (GVRS) API.
 You may access content through the
 list of articles in the panel on the right side of this page.
 
