@@ -1,12 +1,12 @@
 
 # Introduction
-One of the motivations for creating the Gridfour G93 API was to assist investigators
+One of the motivations for creating the Gridfour GVRS API was to assist investigators
 who were experimenting with different techniques for compressing raster data.
-To that end, G93 makes it easy to register new data-compression classes with
-the existing API so that you can add custom compression functions to G93 without
+To that end, GVRS makes it easy to register new data-compression classes with
+the existing API so that you can add custom compression functions to GVRS without
 modifying any of the existing API.
 
-Currently, G93 uses two internal compression modules: one based on Huffman codes and
+Currently, GVRS uses two internal compression modules: one based on Huffman codes and
 one based on the well-known Deflate library.  For this article, we will explore adding
 a new compression module based on BZip2. For general data compression applications,
 BZip2 can produce somewhat better results than Deflate, though it does require more
@@ -17,39 +17,39 @@ Gridfour Project has adopted a _strict_ rule that the Core Gridfour module does 
 any secondary dependencies to a Java application. The Core module is pure Java code and
 depends only on the standard Java API.  The Core module has no external dependencies. But, because BZip2
 is not part of the standard Java API, adding it to the Core would have required allowing
-an external dependency. To work around that restriction the G93 file specification allows an application
+an external dependency. To work around that restriction the GVRS file specification allows an application
 to register compression classes that belong to libraries external to Core.
 
 ## Implementing a BZip2 Compressor
 Suppose we were to write a compression class called CodecBZip2 that depended on the
 compression utilities in the Apache Compression Library (commons-compress-1.19.jar or more recent
-versions).   The class could be written by implementing the Gridfour interface IG93CompressorCodec:
+versions).   The class could be written by implementing the Gridfour interface IGvrsCompressorCodec:
 
-    public class CodecBzip2 implements IG93CompressorCodec {
+    public class CodecBzip2 implements IGvrsCompressorCodec {
         public CodecBzip2(){
         }
         // methods from interface as appropriate
     }
 
 We'll discuss more about the implementation below.  For now, let's look at how the compression could
-be added to a G93File object.
+be added to a GvrsFile object.
 
-    G93FileSpecification spec = new G93FileSpecification(nRows, nCols, 90, 120);
+    GvrsFileSpecification spec = new GvrsFileSpecification(nRows, nCols, 90, 120);
     spec.addCompressionCodec("BZip2", CodecBzip2.class);  // BZip2 is an arbitrary name for the compressor
     spec.setDataCompressionEnabled(true);
 
-    File outputFile = new File("Test.g93");
-    G93File g93 = new G93File(outputFile, spec);
-    g93.setTileCacheSize(G93CacheSize.Large);
-    g93.setIndexCreationEnabled(true);
+    File outputFile = new File("Test.gvrs");
+    GvrsFile gvrs = new GvrsFile(outputFile, spec);
+    gvrs.setTileCacheSize(GvrsCacheSize.Large);
+    gvrs.setIndexCreationEnabled(true);
 
-That's it. When the API goes to store the data for the G93 file, it constructs an instance
+That's it. When the API goes to store the data for the GVRS file, it constructs an instance
 of the CodecBZip2 class using the default constructor, and then uses that instance to perform data compression.
 Naturally, this approach leads to three important requirements for a supplemental compressor:
-1. G93 must be able to construct an instance using the default constructor and that instance must be fully
+1. GVRS must be able to construct an instance using the default constructor and that instance must be fully
 initialized and ready for operations when initialized.
 2. The Java Virtual Machine (JVM) must be able to find the class supplied as a supplemental compressor in its classpath.
-3. The supplemental compressor must implement the interface IG93CompressorCodec.
+3. The supplemental compressor must implement the interface IGvrsCompressorCodec.
 
 ## Does BZip2 Make Things Better?
 For this article, I implemented the CodecBZip2 class and ran it on the ETOPO1 data set that has been
@@ -70,9 +70,9 @@ to compress data, than to decompress it. So the extra processing for compression
 a one-time expense for the data producer, but would not affect the data consumers.
 
 Details of how the Gridfour compressors work will be the subject of a future
-wiki article. For now, it is sufficient to note that G93 compresses the tiles
+wiki article. For now, it is sufficient to note that GVRS compresses the tiles
 in a data file individually. Each time a tile is written to the file,
-G93 tries each registered compression method and picks the one that yields
+GVRS tries each registered compression method and picks the one that yields
 the largest reduction in data storage size.
 
 Each of the existing compression methods uses _Predictive-Transform_ methods
@@ -87,19 +87,19 @@ been used, BZip2 was preferred.
 
 The following statistics were issued through a call to
 
-	g93.summarize(System.out, true)
+	gvrs.summarize(System.out, true)
 
-which was invoked after the storage of the G93 output file was complete.
+which was invoked after the storage of the GVRS output file was complete.
 The times-used column indicates the number of tiles (and the percent of all tiles)
 for which a particular method was selected. 
 
-	Codec G93_Huffman
+	Codec GvrsHuffman
 	   Predictor                Times Used        bits/sym   entropy     avg bits in tree/tile
 	   Differencing              393 ( 1.8 %)      1.9         2.3          205.4/20487.5
 	   Linear                   1572 ( 7.3 %)      2.9         2.9          744.3/30985.3
 	   Triangle                 3956 (18.3 %)      3.7         4.0          773.9/39829.3
 	   DifferencingWithNulls       0 ( 0.0 %)      0.0         0.0            0.0/0.0
-	Codec G93_Deflate
+	Codec GvrsDeflate
 	   Predictor               Times Used         bits/sym   entropy     avg bits per tile
 	   Differencing              205 ( 0.9 %)      1.6         2.0         17037.2
 	   Linear                    179 ( 0.8 %)      5.3         5.6         56868.0
@@ -121,7 +121,7 @@ Java Deflate API with calls to the Apache Compress BZip2 API.
 
 However, it is important to note that the fact that we chose to simply refactor
 an existing module doesn't mean that all alternate compression techniques
-need to do the same thing. One of the ideas of G93 is to provide as much room
+need to do the same thing. One of the ideas of GVRS is to provide as much room
 for experimentation and variation as possible. So if you do wish to write your own
 compressor variation, feel free to do things differently. 
 
@@ -133,6 +133,6 @@ compressors to extend the capabilities of the Gridfour Core library.
 
 If you choose to conduct your own investigations, we look forward to hearing
 about your results.  Who knows?  Perhaps you may discover techniques that
-substantially reduce the storage required for G93-based data products.
+substantially reduce the storage required for GVRS-based data products.
 
  
