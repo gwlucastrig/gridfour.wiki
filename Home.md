@@ -1,4 +1,4 @@
-# Welcome to the gridfour wiki! 
+# Welcome to the Gridfour wiki! 
 
 Although we are just getting started, we've added
 articles on using the new Gridfour Virtual Raster System (GVRS) API.
