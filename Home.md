@@ -5,8 +5,9 @@ articles on using the new Gridfour Virtual Raster System (GVRS) library.
 You may access content through the
 list of articles in the panel on the right side of this page.
 
-* The How-To Articles trace the GVRS Raster file package process from the acquisition of
+* The "How-To" articles trace the GVRS Raster file package process from the acquisition of
   data, to storing it in GVRS, the the advanced topic of writing custom data compression.
+* Future articles will give implementation notes specific to the Gridfour software library. 
    
 ## Articles on General Topics
 In addition to Gridfour-focused topics, our [User Notes](https://gwlucastrig.github.io/gridfour/notes/index.html) page also
