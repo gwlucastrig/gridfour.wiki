@@ -10,8 +10,8 @@ list of articles in the panel on the right side of this page.
    
 ## Articles on General Topics
 In addition to Gridfour-focused topics, our [User Notes](https://gwlucastrig.github.io/gridfour/notes/index.html) page also
-covers related topics. Most of the articles on that include information that is relevant not
-just to Gridfour, but to general raster-based algorithms and applications. The notes cover
+covers related topics. The articles on that page include information that is relevant to both
+Gridfour _and_ general raster-based algorithms and applications. The User Notes cover
 everything from data-compression algorithms for raster products, to rendering techniques, and
-even how-to articles for extracting data from well-known raster data formats such as
-NetCDF.
+even to articles that tell how to extract data from public information sources in formats such as
+GeoTIFF and NetCDF.
