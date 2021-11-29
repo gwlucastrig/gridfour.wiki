@@ -53,6 +53,7 @@ information in Europe would load the relevant tiles without needing
 to access information from South America.
 
 ![Tiling Scheme](images/PackingData/TileScheme.png)
+
 In GVRS, the size of tiles are arbitrary (though all tiles must be of
 a uniform size).  Applications are free to specify tile sizes according
 to their needs. In the case of the ETOPO1 data set, the PackageData
