@@ -41,7 +41,10 @@ to the problem of memory use is to store the data on a file and load
 (or store) pieces of it on an as-needed basis. This approach is
 used in data formats such as the TIFF image specification which
 partition large grids into smaller, regularly sized sub-grids
-known as tiles (Adobe, 1992, pg. 68).
+known as tiles (Adobe, 1992, pg. 68).  The figure below illustrates
+the idea of a larger grid being subdivided into tiles.
+
+![Tiling Partitions](images/PackingData/TilingPartitions.png)
 
 The figure below illustrates how a tiling scheme works.  A collection of surface
 elevation and bathymetry data could be divided into regular
