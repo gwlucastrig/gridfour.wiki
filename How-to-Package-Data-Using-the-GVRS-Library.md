@@ -212,7 +212,7 @@ performance. The other setting of interest is
 
 When writing data to a GVRS file, we have the option of telling GVRS to write
 an index file when the file is closed. The index file is a companion data file
-written with the sample root name as the GVRS file and the file extension ".g9x".
+written with the sample root name as the GVRS file and the file extension ".gvrx".
 The index carries information about the location of tiles within the
 GVRS file.  Without the index, the GvrsFile class has to perform a scan of
 the full file at start-up. Since GVRS files can be quite large, such
