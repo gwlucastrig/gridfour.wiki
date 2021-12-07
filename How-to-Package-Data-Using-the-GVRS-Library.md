@@ -362,20 +362,29 @@ Note that the mapping functions may return and/or accept fractional values for t
 and column values the process. This feature is intended to support data value interpolation.
 
 ## Data definition: dimension and data type.
-GvrsFiles can process either scalar values or vector values. For example, surface elevation
-is a scalar value. But ocean currents or surface winds have both direction and magnitude
-and are usually treated as vectors.  For GVRS, scalar values are said to be of dimension 1.
-A vector such as Earth surface wind data would be of dimension 2.  Higher dimension data is
-also supported.
+As noted above, a GVRS definition may specify one or more elements per each grid cell.
+These elements can be of the same or a mixed data type.  GVRS currently supports
+four different data types:
 
-GvrsFiles also allow the specification of integer data or floating point values.
+1. Short -- data stored as two-byte signed integers (GvrsElementSpecShort)
+2. Integer -- data stored as four-byte signed integers (GvrsElementSpecInt)
+3. Float -- data stored as single-precision floating-point values (GvrsElementSpecFloat)
+4. Integer-coded-float -- floating point data is scaled and stored as an integer value (GrsElementSpecIntCodedFloat)
 
-The data type and dimension are specified using one of the following calls:
+All of these elements allow the specification of range-of-value limits and "fill" values.
+These parameters may be specified using the alternate constructors for the GvrsElement classes.
+See the API Javadoc for further informaiton.
 
-	spec.setDataModelInt(  int dimension);
-	spec.setDataModelFloat(int dimension);
-	spec.setDataModelIntegerScaledFloat(int dimension,  double scale,  double offset);
+A fill value is the value of any grid cell that has not otherwise been populated.
+Conceptually, you can think of a GVRS file as being initially populated
+with fill-values when it is created.  However, fill values are not actually
+stored in the file unless they are explicitly set by the calling application,
+ 
+The integer-coded-float is a special case in that it requires a scale and offset value
+as part of its constructor
 
+        GvrsElementSpecIntCodedFloat(String name, float scale, float offset)
+ 
 The scale and offset values specified as part of the integer-scaled-float model are used
 in cases where floating point values are to be converted to integers for internal storage.
 While this approach can result in reduced precision for the input data, it has advantages
