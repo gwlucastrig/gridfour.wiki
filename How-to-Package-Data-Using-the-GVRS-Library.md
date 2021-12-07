@@ -87,14 +87,38 @@ A few other details about GVRS tiling are worth noting:
    reference to other tiles.
 4. A key feature of the GVRS file API is that it maintains an
    in-memory cache to store tiles for rapid access.
- 
+
+## Data Elements
+
+A GVRS file may store one or more data values for each grid cell. In the simplest
+case, each grid cell is assigned a single value. Examples of the single-value
+case include terrestrial elevation, surface temperature, average rainfall, etc.
+Some phenomena, like winds or ocean currents, requires specifications
+for speed and direction, and may require the storage of two values for
+grid cell. Some products involve a mix of elements with different data types.
+For example, the GEBCO ocean depth product mentioned above gives real-valued
+depth values. But it also features a supplemental grid of integer codes
+that indicate what kind of data-collection method was used for each sample point.
+
+In GVRS, we view each grid cell as consisting of a set of one or more _elements_ .
+Each element has an independent data type and range of values. GVRS also expects
+an application to assign distinct names to various elements. The GVRS API
+provides two families of classes for working with elements:
+
+1. GvrsElementSpecification -- Provides the definitions for an element including
+   name and data type. Provided to the API when a GvrsFile is constructed.
+
+2. GvrsElement -- Provides access to the content of a GVRS file, used for
+   read and write operations.
 
 # Creating a GVRS File
 The GVRS library is a tool for both creating raster files and accessing them.
 Writing a GVRS file is a 3 step process:
 
-1. A specification is created giving the grid and tile size parameters.
-   Other metadata may be specified as needed.
+1. Create a specification object to describe the organization of the GVRS file:
+    - Specify the grid dimensions and tile size
+    - Specify data types
+    - Set other configuration options (data compression, checksums, etc.)
 2. The grid specification and a file-path specification are used to
    create a new file for writing data. The initial file is treated as
    an empty collection of tiles and will typically be smaller than 1 kilobyte
@@ -103,6 +127,37 @@ Writing a GVRS file is a 3 step process:
    bookkeeping and management of tiles is mostly transparent to the
    calling application.
    
+
+The code snippet below gives an example of a simple case, in which a single
+value is stored in a 10-by-10 grid. 
+
+	// set up file specification, add one element named "z" ------
+	GvrsFileSpecification fileSpec = 
+			new GvrsFileSpecification(10, 10, 10, 10);
+	GvrsElementSpecShort zElementSpec = 
+			new GvrsElementSpecShort("z");
+	fileSpec.addElementSpecification(zElementSpec);
+
+	// create a new file, access the element named "z" --------
+	File outputFileRef = new File("Example1.gvrs");
+	try(GvrsFile gvrsFile = new GvrsFile(outputFileRef, fileSpec)){
+		GvrsElement zElement = gvrsFile.getElement("z");
+		// the zElement object may now be used to read-and-write
+		// data to the file:
+		zElement.writeValue(0, 1, 2021); // write a value a grid row 0, col 1
+	}catch(IOException ioex){}
+	}
+
+
+When creating a new GVRS file, GvrsElementSpecification objects are created and
+registered with a GvrsFileSpecification object. When the specifications
+are passed into the GvrsFile constructor, they are used to establish the
+internal organization of the file. Once a GVRS file is opened, applications
+can obtain instances of the GvrsElement objects that were built from the
+GVRS element specifications.  Then the application uses GVRS elements
+to read or write data.
+
+## The PackageData example
 The code fragment below is taken from the PackageData example
 application (with some simplifications applied for the sake of
 this discussion).   PackageData extracts elevation and bathymetry
