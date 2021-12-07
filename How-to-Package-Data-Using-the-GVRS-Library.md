@@ -132,10 +132,8 @@ The code snippet below gives an example of a simple case, in which a single
 value is stored in a 10-by-10 grid. 
 
 	// set up file specification, add one element named "z" ------
-	GvrsFileSpecification fileSpec = 
-			new GvrsFileSpecification(10, 10, 10, 10);
-	GvrsElementSpecShort zElementSpec = 
-			new GvrsElementSpecShort("z");
+	GvrsFileSpecification fileSpec    = new GvrsFileSpecification(10, 10, 10, 10);
+	GvrsElementSpecShort zElementSpec = new GvrsElementSpecShort("z");
 	fileSpec.addElementSpecification(zElementSpec);
 
 	// create a new file, access the element named "z" --------
@@ -183,11 +181,13 @@ that might use the GVRS file.
 	// Create a specification for the overall grid and tiling.
 	GvrsFileSpecification spec
             = new GvrsFileSpecification(nRowsInGrid, nColsInGrid, nRowsInTile, nColsInTile);
-	
+	GvrsElementSpecShort elementSpec = new GvrsElementSpecShort("z");
+        spec.addElementSpecification(elementSpec);
 
 	// Create a GVRS-formatted file for output
 	File outputFile = new File("ETOPO1.gvrs");
 	GvrsFile gvrsFile = new GvrsFile(outputFile, spec); 
+	GvrsElement zElement = gvrsFile.getElement("z");
 	
 When a GVRS file is created, the metadata from the specification object is used to populate
 the header file.  Some of this metadata is immutable and must be fully specified before
@@ -217,7 +217,7 @@ row at a time.  This is the most efficient pattern for accessing the ETOPO1 file
 		Array array = z.read(readOrigin, readShape);.
 		for (int iCol = 0; iCol < nColsInGrid; iCol++) {
 			int sample = array.getInt(iCol);
-			gvrs.storeValue(iRow, iCol, sample);
+			zElement.writeValue(iRow, iCol, sample);
 		}
 	}
 	gvrs.flush();
