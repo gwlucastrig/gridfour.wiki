@@ -1,6 +1,7 @@
-> **Note:** This article does not yet reflect the recent changes to the API introduced for Issue #10.
+> **Note:** This article is currently being edited to reflect the recent changes to the API introduced for Issue #10.
 >
-> I will be updating the article in the near future.
+> Please be advised that some of the information in this article may not yet be correct.
+> We will continue revising this document and should have it complete in the near future.
 >
 > In the meantime, please refer to the demonstration code for the PackageData.java class.
 > The PackageData code shows how to use the new GvrsElement and GvrsMetadata classes.
