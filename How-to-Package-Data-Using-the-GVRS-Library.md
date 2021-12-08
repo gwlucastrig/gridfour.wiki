@@ -133,7 +133,7 @@ value is stored in a 10-by-10 grid.
 
 	// set up file specification, add one element named "z" ------
 	GvrsFileSpecification fileSpec    = new GvrsFileSpecification(10, 10, 10, 10);
-	GvrsElementSpecShort zElementSpec = new GvrsElementSpecShort("z");
+	GvrsElementSpecificationShort zElementSpec = new GvrsElementSpecificationShort("z");
 	fileSpec.addElementSpecification(zElementSpec);
 
 	// create a new file, access the element named "z" --------
@@ -181,7 +181,7 @@ that might use the GVRS file.
 	// Create a specification for the overall grid and tiling.
 	GvrsFileSpecification spec
             = new GvrsFileSpecification(nRowsInGrid, nColsInGrid, nRowsInTile, nColsInTile);
-	GvrsElementSpecShort elementSpec = new GvrsElementSpecShort("z");
+	GvrsElementSpecificationShort elementSpec = new GvrsElementSpecificationShort("z");
         spec.addElementSpecification(elementSpec);
 
 	// Create a GVRS-formatted file for output
@@ -366,10 +366,10 @@ As noted above, a GVRS definition may specify one or more elements per each grid
 These elements can be of the same or a mixed data type.  GVRS currently supports
 four different data types:
 
-1. Short -- data stored as two-byte signed integers (GvrsElementSpecShort)
-2. Integer -- data stored as four-byte signed integers (GvrsElementSpecInt)
-3. Float -- data stored as single-precision floating-point values (GvrsElementSpecFloat)
-4. Integer-coded-float -- floating point data is scaled and stored as an integer value (GrsElementSpecIntCodedFloat)
+1. Short -- data stored as two-byte signed integers (GvrsElementSpecificationShort)
+2. Integer -- data stored as four-byte signed integers (GvrsElementSpecificationInt)
+3. Float -- data stored as single-precision floating-point values (GvrsElementSpecificationFloat)
+4. Integer-coded-float -- floating point data is scaled and stored as an integer value (GrsElementSpecificationIntCodedFloat)
 
 All of these elements allow the specification of range-of-value limits and "fill" values.
 These parameters may be specified using the alternate constructors for the GvrsElement classes.
@@ -383,7 +383,7 @@ stored in the file unless they are explicitly set by the calling application,
 The integer-coded-float is a special case in that it requires a scale and offset value
 as part of its constructor
 
-        GvrsElementSpecIntCodedFloat(String name, float scale, float offset)
+		GvrsElementSpecIntCodedFloat(String name, float scale, float offset)
  
 The scale and offset values specified as part of the integer-scaled-float model are used
 in cases where floating point values are to be converted to integers for internal storage.
@@ -437,13 +437,37 @@ is maintained.
 In order to maintain a simple design, the GVRS API presents a deliberately
 minimal feature set. Even so, we recognize that many users have application-specific
 requirements for the product. In some cases, users may wish to attach supplemental
-data to a GVRS file. This requirement can be met through the use of the
-Variable-Length Record feature.
+data to a GVRS file. This requirement can be met through the use of 
+GVRS Metadata records.
 
-Variable-Length Records (VLRs) are blocks of text or binary data that can be
-stored as part of a GVRS file. The GVRS API treats these elements as _opaque_ and
-does not perform any operation related to their content. These elements may be
-stored or retrieved using identification tags provided by the application.
+GVRS Metadata records are blocks of text or binary data that can be
+stored as part of a GVRS file. The GvrsMetadata class serves as a container
+for receiving and delivering data in the form of standard primitive types
+including int, short, float, double, String, and byte. Each instance of the
+GvrsMetadata class is identified using an arbitrary name and optional
+integer ID.  The following code snippet shows an example:
+
+	GvrsMetadata applicationSpecificData = 
+		new GvrsMetadata("AppString", 0, GvrsMetadataType.String);
+	applicationSpecificData.setString("my application data");
+	gvrs.writeMetadata(applicationSpecificString);
+	
+	GvrsMetadata result = gvrs.readMetadata("AppString", 0);
+	String resultString = result.getString();
+	System.out.println("result: "+resultString);
+
+The example above creates an arbitrary metadata instance with the
+name "AppString", an integer identifier of zero, and a data-type specification
+of String. The integer ID serves as a way of ensuring that the particular
+metadata entry is unique.  In cases where uniqueness is not required,
+an alternate constructor is supported:
+
+	GvrsMetadata note1 = new GvrsMetadata("Note", GvrsMetadataType.String);
+	GvrsMetadata note2 = new GvrsMetadata("Note", GvrsMetadataType.String);
+	note1.setString("Elevation in meters MSL");
+	note2.setString("All data accurate to 1 meter.");
+	gvrs.writeMetadata(note1);
+	gvrs.writeMetadata(note2);
 
 The ETOPO1 and GEBCO products provide an example of how this feature may be used.
 Both data sets are based on geophysical information and, naturally, there are
@@ -460,43 +484,22 @@ specifications for Earth's size and shape ("datums"), and other information
 needed to accurately represent the data on a map. While neither ETOPO1 nor GEBCO
 supply WKT files in their distributions, both include relevant specifications on
 their product web sites. For the demo, we used the information to create a
-file called GlobalMSL.prj that contains metadata in WKT format.
+file called GlobalMSL.prj that contains metadata in WKT format.  GlobalMSL.prj is bundled
+as a resource with the Gridfour demo module and is accessed by the PackageData application
+as shown below:
 
-Variable-Length Records are stored using a call to the GvrsFile class' storeVariableLengthRecord()
-method as shown in the following code snippet:
+	String wkt = readGlobalMSL();
 
-    byte []b; // an array of bytes containing the WKT data
-	
-    gvrs.storeVariableLengthRecord(
-            "GvrsProjection",
-            2111,
-            "WKT Projection Metadata",
-            b, 0, b.length, true);
+	GvrsMetadata metadataWKT = new GvrsMetadata("WKT", 0, GvrsDataType.String);
+	metadataWKT.setDescription("Well-Known Text, geographic metadata");
+	metadataWKT.setString(wkt);
+	gvrs.writeMetadata(metadataWKT);
 
-The first two arguments in the call provide application-defined identification
-keys for the variable-length text.  The last argument indicates that the payload (content)
-for the VLR is a text product. An application wishing to fetch the information
-from the GVRS file would do so by calling
-
-    VariableLengthRecord vlr = gvrs.getVariableLengthRecord("GvrsProjection", 2111);
-    String payloadText = vlr.readPayloadText();
-
-The method that fetches the VLR is named "get" because the record identifications
-are loaded from a GVRS file when it is initially opened. So the method simply gets
-the identification from memory. However, the method that fetches the text
-is named "read" because a file-read operation is needed to retrieve it.
-
-As mentioned above, the assignment of the identification string and numeric
-value (in this case, "GvrsProjection" and 2111) are arbitrary and are defined
-by the application. The parameters used for this example are based on the LAS file
-standard that are used for terrestrial Lidar (see [What is Lidar?](https://oceanservice.noaa.gov/facts/lidar.html)
-at the National Oceanic and Atmospheric Administration web site).
-The LAS standard defines a data structure called "Variable Length Record"
-which was the model for the GVRS implementation.  LAS uses the identifications
-LASF_Projection, 2111 for Well-Known Text.
- 
-At present, there is no registry or official standard for specifying
-identification strings in GVRS. The development of such a resource would
+One issue for future creation is whether the Gridfour project can create a set
+of standardized names for storing metadata in a GVRS file. Some commonly used values
+including WKT, TIFF (for TIFF files), and Copyright are already defined in
+the GvrsMetadataConstants class. The development of a formally managed standard
+for specifying identification strings in GVRS would
 depend on much wider adoption of GVRS than is currently the case. 
 
 # Conclusion
