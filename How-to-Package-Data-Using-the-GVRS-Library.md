@@ -186,9 +186,9 @@ that might use the GVRS file.
         spec.addElementSpecification(elementSpec);
 
 	// Create a GVRS-formatted file for output
-	File outputFile = new File("ETOPO1.gvrs");
-	GvrsFile gvrsFile = new GvrsFile(outputFile, spec); 
-	GvrsElement zElement = gvrsFile.getElement("z");
+	File outputFile      = new File("ETOPO1.gvrs");
+	GvrsFile gvrs        = new GvrsFile(outputFile, spec); 
+	GvrsElement zElement = gvrs.getElement("z");
 	
 When a GVRS file is created, the metadata from the specification object is used to populate
 the header file.  Some of this metadata is immutable and must be fully specified before
@@ -198,14 +198,26 @@ We will look at some of these setting later on.
 ## Storing Data
 As shown in the code block below, storing data in a GVRS file is a relatively straightforward process.
 In fact, most of complexity in the code example comes from accessing the NetCDF data
-rather than writing the GVRS.  The example reads data from the source file one
-row at a time.  This is the most efficient pattern for accessing the ETOPO1 file.
+rather than writing it to the GVRS API.  The example reads data from the source file one
+row at a time.  Because of the way it is organized, this approach is the most efficient
+pattern for accessing the ETOPO1 file.
+
+Readers who are familiar with the NetCDF API may notice similarities between the
+NetCDF concept of a "variable" and the GVRS concept of an "element".  Although the
+underlying structure of the two products is fundamentally different, the NetCDF
+Variable and the GvrsElement serve a similar role in that they provide
+access points for reading and writing data from a file. 
  	
 	// initialize access specifications for NetCDF.
-	int[] readOrigin = new int[2];
+	Variable z = ncfile.findVariable("z");  // the NetCDF variable for reading values
+	int[] readOrigin = new int[2]; 
 	int[] readShape = new int[2];
 
+	GvrsElement zElement = gvrs.getElement("z");  // the GVRS element for reading/writing values
+
 	for (int iRow = 0; iRow < nRowsInGrid; iRow++) {
+		// NetCDF uses the origin and shape arrays
+		// to specify a section of the grid to be read.
 		readOrigin[0] = iRow;
 		readOrigin[1] = 0;
 		readShape[0] = 1;
@@ -214,7 +226,6 @@ row at a time.  This is the most efficient pattern for accessing the ETOPO1 file
 		// The data will be stored in a NetCDF "Array" object.
 		// Then loop on each column, obtain the elevation/bathymetry data
 		// and store it in GVRS.   ETOPO1 stores data as integers.
-		// GEBCO_2019 stores it as doubles.
 		Array array = z.read(readOrigin, readShape);.
 		for (int iCol = 0; iCol < nColsInGrid; iCol++) {
 			int sample = array.getInt(iCol);
