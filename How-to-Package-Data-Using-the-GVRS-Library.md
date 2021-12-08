@@ -433,7 +433,7 @@ Again, we emphasize that the value truncation is required only for compressed da
 is stored in its non-compressed form, the full precision of the 4-byte floating-point variables
 is maintained.
 	
-## Adding Supplemental Content with Variable-Length Records
+## Adding Supplemental Content with GVRS Metadata Records
 In order to maintain a simple design, the GVRS API presents a deliberately
 minimal feature set. Even so, we recognize that many users have application-specific
 requirements for the product. In some cases, users may wish to attach supplemental
@@ -477,8 +477,9 @@ adding direct support for such standards is outside its scope. However, the Pack
 demonstration application implements code for storing relevant metadata in a
 GVRS file.
 
-The metadata bundled with the demonstration code is based on the _Well-Known Text (WKT)_ standard
-which is supported by many Geographic Information Systems. Well-Known Text files provide
+One of the example metadata elements used the PackageData demonstration code
+is based on the _Well-Known Text (WKT)_ standard.
+Well-Known Text is used by many Geographic Information Systems (GIS) to supply
 information about coordinate systems (map projections), units of measure, and 
 specifications for Earth's size and shape ("datums"), and other information
 needed to accurately represent the data on a map. While neither ETOPO1 nor GEBCO
