@@ -117,7 +117,7 @@ The GVRS library is a tool for both creating raster files and accessing them.
 Writing a GVRS file is a 3 step process:
 
 1. Create a specification object to describe the organization of the GVRS file:
-    - Specify the grid dimensions and tile size
+    - Specify the grid dimensions. Optionally, specify the tile size
     - Specify data types
     - Set other configuration options (data compression, checksums, etc.)
 2. The grid specification and a file-path specification are used to
@@ -130,10 +130,14 @@ Writing a GVRS file is a 3 step process:
    
 
 The code snippet below gives an example of a simple case, in which a single
-value is stored in a 10-by-10 grid. 
+value is stored in a 10-by-10 grid.  The two-argument version of the GvrsFileSpecification
+constructor takes the specifications for the number of rows and number of columns
+in the grid.  An alternate version allows an application to control the size of the
+tiles, but the automatic selection is usually adequate.  In GVRS, row and column
+settings are always given in the order row first, then column.
 
 	// set up file specification, add one element named "z" ------
-	GvrsFileSpecification fileSpec    = new GvrsFileSpecification(10, 10, 10, 10);
+	GvrsFileSpecification fileSpec    = new GvrsFileSpecification(10, 10);
 	GvrsElementSpecificationShort zElementSpec = new GvrsElementSpecificationShort("z");
 	fileSpec.addElementSpecification(zElementSpec);
 
@@ -439,12 +443,12 @@ decimal part of their values loses some information.  For the second
 GEBCO value in the table above(GEBCO x 2), a scaling factor of two
 was specified for the data model:
 
-	spec.setDataModelFloat(1, 2.0, 0.0);
+	GvrsElementSpecification zElemSpec = GvrsElementSpecificationIntCodedFloat("z", 2.0, 0.0);
 
 Again, we emphasize that the value truncation is required only for compressed data. When data
 is stored in its non-compressed form, the full precision of the 4-byte floating-point variables
 is maintained.
-	
+
 ## Adding Supplemental Content with GVRS Metadata Records
 In order to maintain a simple design, the GVRS API presents a deliberately
 minimal feature set. Even so, we recognize that many users have application-specific
