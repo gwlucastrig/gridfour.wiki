@@ -94,7 +94,7 @@ A few other details about GVRS tiling are worth noting:
 A GVRS file may store one or more data values for each grid cell. In the simplest
 case, each grid cell is assigned a single value. Examples of the single-value
 case include terrestrial elevation, surface temperature, average rainfall, etc.
-Some phenomena, like winds or ocean currents, requires specifications
+Some phenomena, like winds or ocean currents, require specifications
 for speed and direction, and may require the storage of two values for
 grid cell. Some products involve a mix of elements with different data types.
 For example, the GEBCO ocean depth product mentioned above gives real-valued
@@ -278,35 +278,12 @@ cache size would not have been required. This consideration applies
 both when writing data and when reading data for a GVRS file.
 
 # Other Settings
-
-## Run-time Settings
-By run-time settings, we are referring to those parameters that can be set using
-access methods for the GvrsFile class after a GvrsFile is opened. These parameters
-are not part of the file definition and are not stored between sessions.
-
-We already introduced the tile-cache size and described how it can affect run-time
-performance. The other setting of interest is
-
-	gvrs.setIndexCreationEnabled(boolean enabled);
-
-When writing data to a GVRS file, we have the option of telling GVRS to write
-an index file when the file is closed. The index file is a companion data file
-written with the sample root name as the GVRS file and the file extension ".gvrx".
-The index carries information about the location of tiles within the
-GVRS file.  Without the index, the GvrsFile class has to perform a scan of
-the full file at start-up. Since GVRS files can be quite large, such
-scans can take a few seconds (more on slow file systems).  The availablity of
-an index expedites that process considerably. Again, the index file is optional.
-If it was accidentally deleted, the GVRS API would be able to open
-the main file just fine.
-
-## Specification Settings
 In addition to the overall grid size and tiling scheme specifications,
 there are a number of other settings that can be stored in a GVRS file header
 when it is created.  These settings are supplied through calls to the
 GvrsFileSpecification class' access methods.
 
-### Coordinate System
+## Coordinate System
 The main GvrsFile API allows an application to read and write raster data
 values by supplying the row and column indices for the values of interest.
 Many real-world applications depend on a horizontal coordinate system
@@ -326,11 +303,11 @@ arc (1/60th of a degree). There are a couple of ETOPO1 variations. The
 one chosen for this discussion runs from south to north and west to east.
 The latitudes start just above the South Pole and run to just below the North.
 The longitudes start just to the east of the International Date Line (-179.99166
-longitude) and extend to just to its west (+179.99166 longitude). The following code snippet shows an example of how a specification for ETOPO1 geographic coordinates could be constructed:
+longitude) and extend to just to its west (+179.99166 longitude). The following code snippet shows
+an example of how a specification for ETOPO1 geographic coordinates could be constructed:
 
-    GvrsFileSpecification spec
-            = new GvrsFileSpecification(nRows, nCols, nRowsInTile, nColsInTile);
-	double h = 1.0/60.0;  // one minute spacing, 1/60th of a degree
+    GvrsFileSpecification spec = new GvrsFileSpecification(nRows, nCols, nRowsInTile, nColsInTile);
+    double h = 1.0/60.0;  // one minute spacing, 1/60th of a degree
     spec.setGeographicCoordinates(
              -90+h/2,   // south, first row in grid 
             -180+h/2,   // west, first column in grid 
@@ -345,8 +322,7 @@ As an example of Cartesian coordinates, consider an example in which the
 (x, y) coordinates are normalized between 0 and 1.  In that case, we might specify
 coordinates using the following
   
-    GvrsFileSpecification spec
-            = new GvrsFileSpecification(nRows, nCols, nRowsInTile, nColsInTile);
+    GvrsFileSpecification spec = new GvrsFileSpecification(nRows, nCols, nRowsInTile, nColsInTile);
     spec.setCartesianCoordinates(
             0,   // x coordinate of first column in grid 
             0,   // y coordinate of first row in grid
