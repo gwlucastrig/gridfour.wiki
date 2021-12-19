@@ -168,7 +168,7 @@ values from the ETOPO1 and GEBCO products, and stores the information
 in a GVRS file with optional data compression.  Both ETOPO1 and GEBCO
 are distributed in a file format called NetCDF.  A wiki-page describing
 how to read data from NetCDF files is provided at this site under the title
-[How to Extract Data from a NetCDF File](https://github.com/gwlucastrig/gridfour/wiki/How-to-Extract-Data-from-a-NetCDF-File)
+[How to Extract Data from a NetCDF File](https://gwlucastrig.github.io/gridfour/notes/How-to-Extract-Data-from-a-NetCDF-File/index.html)
 
 The parameters for the number of rows and columns in the grid are based on the
 dimensions of the source data.  The number of rows and columns in the
