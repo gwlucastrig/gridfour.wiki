@@ -239,6 +239,9 @@ access points for reading and writing data from a file.
 	gvrs.flush();
 	gvrs.close();
 
+
+
+### The Tile Cache
 The snippet above would work just fine, except that it might be a little
 slower than we would prefer.  The reason for this is that each row
 stored to the data file requires swapping tiles in and out of memory.
