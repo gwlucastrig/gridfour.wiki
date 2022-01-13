@@ -21,8 +21,8 @@ to and from memory and files in a seamless manner.
    use of resources. These features make GVRS suitable for operation
    on single-board computers (such as Raspberry PI) and other small processors.
 
-5. GVRS is implemented as a software library that can be integrated into application
-   code.  It has a small code footprint, is sparing in its use of memory,
+5. GVRS is implemented as a software library that can be integrated into applications.
+   It has a small code footprint, is sparing in its use of memory,
    and does not introduce secondary dependencies into a code base.
 
 # What is it good for?
