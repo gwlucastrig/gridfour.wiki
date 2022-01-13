@@ -48,11 +48,19 @@ many more:
 # Is GVRS intended to compete with NetCDF?  
 Not even close... NetCDF is a well-established, widely used raster 
 data-exchange format that is well-funded and has a large user base
-and developer community. GVRS is a new project being developed
-by a small team of volunteers. More importantly, the two products
+and developer community. GVRS is a new project with a tiny user base
+and a small group of volunteer developers. More importantly, the two products
 tackle much different problems. NetCDF is primarily intended as a tool
-for distributing data. GVRS is primary intended as an API for developing
+for distributing data. GVRS is primary intended as an API for processing
 data products.
+
+The other difference between the two software products is complexity.
+NetCDF implements a broad set of requirements. But providing so many
+features leads to a more complex API and file format.  GVRS attempts
+to maintain simplicity by focusing on a core set of requirements
+and streamlining its API. That being said, the Java source code for
+NetCDF is solid and well executed. In fact, NetCDF set the bar pretty high
+for the GVRS implementation. We will do our best to live up to their standard. 
 
 # Are GVRS products portable across different operating systems?.
 Yes. The GVRS file format specification deliberately avoids
