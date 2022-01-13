@@ -1,0 +1,100 @@
+# What is GVRS?
+
+The Gridfour Virtual Raster System (GVRS) is a software tool that uses data files
+to manage raster (grid) data products. It is particularly useful for grids
+that are too large to be stored completely in memory.
+
+# What does GVRS do?
+GVRS implements a fast data cache that automatically moves raster data
+to and from memory and files in a seamless manner.
+
+1. Because the system is backed up by a data file, only part of the
+   grid needs to be kept in memory at any time. 
+
+2. Data files can be retained between different program-execution sessions
+   or shared between different applications.
+
+3. GVRS implements custom data-compression techniques that significantly
+   reduce the size of files needed to store data.
+
+4. GVRS is designed for simplicity of implementation and to make efficient
+   use of resources. These features make GVRS suitable for operation
+   on single-board computers (such as Raspberry PI) and other small processors.
+
+# What is it good for?
+We thought of a few potential uses for GVRS. We hope that our users will find
+many more:
+
+1. GVRS efficient caching mechanism and fast performance makes
+   it suitable in service-side applications that analyzing data
+   and create raster data products.
+   
+2. GVRS data compression allows it to compactly store large data sets
+   in long-term archives.  Data compression is also useful in
+   when data is transmitted across bandwidth-limited communication
+   channels.
+
+3. The GVRS API's light processing load makes it suitable for deployment
+   on autonomous platforms such airborne survey platforms and
+   Unmanned Underwater Vehicles (UUVs).
+
+4. The GVRS open-architecture can assist you in developing and testing
+   your own data compression algorithms.
+
+# Is GVRS intended to compete with NetCDF?  
+Not even close... NetCDF is a well-established, widely used raster 
+data-exchange format that is well-funded and has a large user base
+and developer community. GVRS is a new project being developed
+by a small team of volunteers. More importantly, the two products
+tackle much different problems. NetCDF is primarily intended as a tool
+for distributing data. GVRS is primary intended as an API for developing
+data products.
+
+# Are GVRS products portable across different operating systems?.
+Yes. The GVRS file format specification deliberately avoids
+platform-specific features.
+
+# Why is GVRS written in Java?
+Well, we had to start somewhere. GVRS is a new product and Java is just the 
+first language we chose for development. We hope that eventually GVRS will
+be ported to other languages such as C/C++, C#, and Rust.  And we'd
+really like to see a Python package compatible with numpy.
+
+From the start, we designed GVRS so that it would be easy to port to
+other languages or development environments. To that end, our software and
+data format aims for simplicity, consistency, and predictability.
+We also worked to keep our feature set small and nimble, so that translating
+the API would be a manageable task.
+
+# Why is it important to port GVRS to other languages?
+First off, we're not trying to build an empire. Honest!
+
+The idea behind porting GVRS to other languages is that it is the
+best way to ensure that data stored in GVRS files remains accessible
+to its users and authors, even if they are not running in a Java environment.
+When somebody invests a lot of effort into creating a data set,
+they should expect to be able to use that data for years to come.
+Porting GVRS to additional languages is one way of preserving
+data products from accidental obsolescence.
+
+
+# Is the GVRS file format documented?
+Not yet. Documenting the GVRS file format will be our highest priority
+once Version 1.0 of the software is released. 
+
+# How do you pronounce "GVRS" ?
+In English, you may find it convenient to pronounce GVRS as "givers". It will be interesting
+to hear what speakers of other languages come up with. 
+
+# What was the Gem93 project?
+We mentioned Gem93 on our main page, and we though you might be wondering what it was all about.
+Gem93 was a software project that anticipated many of the features that
+are incorporated into GVRS. It implemented predictor-based data compression,
+tile-indexing, dynamic file-space management, and a data caching mechanism
+that resembles the one used in GVRS today. Although the state-of-the-art has advanced in
+the 30 years since GEM93 was created, it is still in use at a few sites today.
+So that's a good legacy. And we will end this FAQ by acknowledging our
+roots. To Rick, Laura, Willi, and John...  Thank you for the work
+you did then and the inspiration you've given to the GVRS project now.
+
+
