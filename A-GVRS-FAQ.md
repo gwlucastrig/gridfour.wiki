@@ -60,7 +60,7 @@ features leads to a more complex API and file format.  GVRS attempts
 to maintain simplicity by focusing on a core set of requirements
 and streamlining its API. That being said, the Java source code for
 NetCDF is solid and well executed. In fact, NetCDF set the bar pretty high
-for the GVRS implementation. We will do our best to live up to their standard. 
+for the GVRS implementation. We are doing our best to live up to their standard. 
 
 # Are GVRS products portable across different operating systems?.
 Yes. The GVRS file format specification deliberately avoids
