@@ -8,7 +8,7 @@ that are too large to be stored completely in memory.
 GVRS implements a fast data cache that automatically moves raster data
 to and from memory and files in a seamless manner.
 
-1. Because the system is backed up by a data file, only part of the
+1. Because every GVRS raster product is backed up by a data file, only part of the
    grid needs to be kept in memory at any time. 
 
 2. Data files can be retained between different program-execution sessions
