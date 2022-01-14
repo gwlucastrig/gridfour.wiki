@@ -45,6 +45,20 @@ many more:
 4. The GVRS open-architecture can assist you in developing and testing
    your own data compression algorithms.
 
+# Is GVRS a GIS Tool?
+GVRS is a general purpose raster data processing utility.
+It is not a Geographic Information System (GIS) tool.
+
+A lot of the examples we use on the Gridfour software project website
+are based on geophysical or environmental data. But that's mainly a matter
+of convenience.  Geographic data is easy to find and easy for readers
+to relate to. So it provides an effective subject for illustrating
+some of our software concepts.
+
+Of course, GVRS would be useful for Geospatial processing as part of applications
+that combined it with conventional GIS libraries. And it would be a natural candidate
+as for inclusion in a geodatabase or other GIS implementation. 
+
 # Is GVRS intended to compete with NetCDF?  
 Not even close... NetCDF is a well-established, widely used raster 
 data-exchange format that is well-funded and has a large user base
