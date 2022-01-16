@@ -45,6 +45,41 @@ many more:
 4. The GVRS open-architecture can assist you in developing and testing
    your own data compression algorithms.
 
+# How well does the GVRS data compression work?
+GVRS implements data compression for two kinds of data: integers and floating-point values.
+In both case, the compression is _non-lossy_. In other words, the extracted
+output is an exact match for the input. The compression
+is also implemented as an on-demand feature. Data is compressed
+and decompressed a piece-at-a-time, so that an application does
+not actually have to decompress the entire data set in order
+to access values in a single location.
+
+As to how well it works... Integer data tends to compress quite well.
+In our tests with data from the Shuttle Topographic
+Radar Mission (SRTM), the GVRS compression logic between 1.25 and 2.3 bits per sample
+depending on the local terrain for the area studied. For more detail, see
+[Lossless Compression for Raster Data Using Optimal Predictors](https://gwlucastrig.github.io/gridfour/notes/CompressionUsingOptimalPredictors.html).
+
+Floating-point data presents a challenge for most data compression implementations. Let's take a look
+at how GVRS compares to two other compressed data formats: NetCDF and TIFF. GEBCO_2019
+is a global-scale elevation and bathymetry data set that is provided in NetCDF
+format.  It contains over 3 billion sample points. The San Jacinto data set
+is provided as a TIFF file (USGS_13_n34w117.tif) giving a high-resolution data
+set consisting of about 155 million points. Both the NetCDF and TIFF formats
+implement custom data compression for floating point data.  Here's how they
+compare:
+
+|       Product       | Standard Bits/symbol | GVRS bits/symbol |
+| ------------------- | -------------------- | ---------------- |
+| GEBCO_2019 (NetCDF) | 25.13                |    15.35         |
+| San Jacinto (TIFF)  | 24.09                |    16.42         |
+
+As you can see, the GVRS approach offers an improvement over both TIFF and NetCDF.
+Our technique is documented at [Lossless Compression for Floating Point Data](https://gwlucastrig.github.io/gridfour/notes/LosslessCompressionForFloatingPointData.html).
+Of course, NetCDF is an actively supported data format. So, it wouldn't surprise us if they
+were able to leverage our work to improve their own results in the near future.
+
+
 # Is GVRS a GIS Tool?
 GVRS is a general purpose raster data processing utility.
 It is not a Geographic Information System (GIS) tool.
