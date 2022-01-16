@@ -93,7 +93,9 @@ Our technique is documented at [Lossless Compression for Floating Point Data](ht
 Of course, NetCDF is an actively supported data format. So, it wouldn't surprise us if they
 were able to leverage our work to improve their own results in the near future.
 
-
+# Is GVRS fast?
+We like to think so. You can read about our test results at
+[GVRS Performance for Data Reading, Writing, and Compression](https://gwlucastrig.github.io/gridfour/notes/GVRS_Performance.html).
 
 # Is GVRS intended to compete with NetCDF?  
 Not even close... NetCDF is a well-established, widely used raster 
