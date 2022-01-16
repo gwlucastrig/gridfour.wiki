@@ -47,8 +47,8 @@ many more:
 
 # Why did you write the GVRS API?
 We started the GVRS project because we needed a good test platform for
-investigating new techniques non-lossy data compression techniques
-for numerical raster products. Although there were lots of platforms
+investigating new ways of performing non-lossy data compression
+on numerical raster products. Although there were lots of platforms
 for working with raster data, none of them provided straightforward
 ways to integrate new data compression logic with the existing code. 
 
