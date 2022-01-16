@@ -45,6 +45,20 @@ many more:
 4. The GVRS open-architecture can assist you in developing and testing
    your own data compression algorithms.
 
+# Why did you write the GVRS API?
+We started the GVRS project because we needed a good test platform for
+investigating new techniques non-lossy data compression techniques
+for numerical raster products. Although there were lots of platforms
+for working with raster data, none of them provided straightforward
+ways to integrate new data compression logic with the existing code. 
+
+At the beginning, we saw GVRS as an experimental tool.
+Later on, we realized that there could be a niche for a data format
+and API that struck a balance between simplicity and performance.
+So that became our motivation for continuing with the project.
+Future development will depend on finding a user base and
+identifying interesting enhancements.
+
 # How well does the GVRS data compression work?
 GVRS implements data compression for two kinds of data: integers and floating-point values.
 In both case, the compression is _non-lossy_. In other words, the extracted
@@ -80,19 +94,6 @@ Of course, NetCDF is an actively supported data format. So, it wouldn't surprise
 were able to leverage our work to improve their own results in the near future.
 
 
-# Is GVRS a GIS Tool?
-GVRS is a general purpose raster data processing utility.
-It is not a Geographic Information System (GIS) tool.
-
-A lot of the examples we use on the Gridfour software project website
-are based on geophysical or environmental data. But that's mainly a matter
-of convenience.  Geographic data is easy to find and easy for readers
-to relate to. So it provides an effective subject for illustrating
-some of our software concepts.
-
-Of course, GVRS would be useful for Geospatial processing as part of applications
-that combined it with conventional GIS libraries. And it would be a natural candidate
-as for inclusion in a geodatabase or other GIS implementation. 
 
 # Is GVRS intended to compete with NetCDF?  
 Not even close... NetCDF is a well-established, widely used raster 
@@ -111,6 +112,21 @@ and streamlining its API. That being said, we do not mean to imply that there
 is anything wrong with the NetCDF implementation. The Java source code for
 NetCDF is solid and well executed. In fact, NetCDF set the bar pretty high
 for the GVRS implementation. We are doing our best to live up to their standard. 
+
+
+# Is GVRS a GIS Tool?
+GVRS is a general purpose raster data processing utility.
+It is not a Geographic Information System (GIS) tool.
+
+A lot of the examples we use on the Gridfour software project website
+are based on geophysical or environmental data. But that's mainly a matter
+of convenience.  Geographic data is easy to find and easy for readers
+to relate to. So it provides an effective subject for illustrating
+some of our software concepts.
+
+Of course, GVRS would be useful for Geospatial processing as part of applications
+that combined it with conventional GIS libraries. And it would be a natural candidate
+as for inclusion in a geodatabase or other GIS implementation. 
 
 # Are GVRS products portable across different operating systems?.
 Yes. The GVRS file format specification deliberately avoids
