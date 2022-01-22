@@ -172,6 +172,7 @@ really is below sea level).
     Zürich, CH                   47.380,      8.543,        435.0
 
 
+## Look up operations using interpolation ##
 The elevations shown in the table represent the value of the grid cell that
 contains the specified coordinates.  Since the spacing of the grid is
 approximately 1.85 kilometers (1.15 miles), the distance between the specified
