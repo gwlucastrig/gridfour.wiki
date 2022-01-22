@@ -38,8 +38,8 @@ Java standard API's file-related classes such as a FileInputStream. The GvrsFile
 implements Java's Closeable interface, so it can be enclosed in a Java
 try-with-resource block.  Enclosing file-access code in a try-with-resources block
 ensures that the file will be properly closed and its resources freed up when
-the code exits the block. It is the preferred way to handle files in both Java
-and the GVRS API.
+the code exits the block. It is the preferred way to handle files both in Java's standard API
+and in the GVRS API.
 
 The code snippet doesn't do much except to print a summary of the file organization
 to standard output. The text below gives an edited view of the summary
