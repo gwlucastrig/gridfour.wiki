@@ -136,8 +136,13 @@ a set of Place objects with some arbitrarily chosen locations:
         new Place("Zürich, CH",                47.38,       8.543)
     };
 
+GVRS is not a Geographic Information System (GIS), but GVRS is useful for processing geophysical
+data sources.  The GVRS API implements support for geographic coordinates as a convenience for
+developers working with geospatial information.
+
 In the code snippet below, the geographic coordinates for the places are converted
-to integer grid coordinates and used to query elevations.
+to integer grid coordinates and used to query elevations.  Note that GVRS always gives
+geographic coordinates in the order latitude followed by longitude.
 
     try (GvrsFile gvrs = new GvrsFile(file, "r")) {
         GvrsElement zElement = gvrs.getElement("z");
