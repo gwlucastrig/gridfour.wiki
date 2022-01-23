@@ -111,7 +111,7 @@ do not change its data. Methods named _read_ and _write_ to modify the content o
 raster and may potentially trigger read or write operations for the associated
 data file.
 
-# Reading Data
+# Reading Data #
 So far, the example code snippets haven't done anything particularly interesting.
 So let's look at an example that actually used the GVRS ETOPO1 file to retrieve
 elevation data for inhabited locations on the face of the Earth.
@@ -225,6 +225,8 @@ As we might expect, none of them are exact matches for row and column values.
     Suzhou, CN                  7279.58,   18037.24,          6.1
     Zürich, CH                  8242.30,   11312.08,        459.1
 
+
+## The Value of Interpolation ##
 While the use of an interpolator adds an extra layer of interpretation
 to the data, it often represents a better way of modeling a surface.
 The difference between the two approaches &#8211; simple look up, and interpolation &#8211;
