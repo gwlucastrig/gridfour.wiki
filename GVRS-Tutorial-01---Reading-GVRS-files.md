@@ -234,4 +234,11 @@ can be summarized as follows:
 2. An interpolation provides an estimate of the actual value at
    the point of interest. 
 
+To get a sense of how surface modeling is affected by interpolation, consider the figure below.
+The figure shows the elevation profile for the route of the Boston Marathon with elevations
+in feet and distance traveled in miles.  The first frame shows the result using
+a simple lookup (nearest neighbor) without interpolation. The second frame shows
+the result using interpolation.
+
+![Boston Marathon Elevation Profile in feet and miles](images/BostonMarathonElevationProfile.png)
 
