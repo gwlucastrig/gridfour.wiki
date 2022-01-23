@@ -226,7 +226,7 @@ As we might expect, none of them are exact matches for row and column values.
     Zürich, CH                  8242.30,   11312.08,        459.1
 
 
-## The Value of interpolation ##
+## The value of interpolation ##
 While the use of an interpolator adds an extra layer of interpretation
 to the data, it often represents a better way of modeling a surface.
 The difference between the two approaches &#8211; simple look up, and interpolation &#8211;
