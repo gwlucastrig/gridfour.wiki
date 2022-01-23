@@ -5,9 +5,10 @@
 # Introduction
 
 We begin this series of tutorials by describing how to read data from a GVRS file. For the
-examples that follow, we will use a whole-Earth elevation and ocean-depth
-data set known as ETOPO1. The source data for ETOPO1 is available free-of-charge
-from the U.S. government's National Oceanographic and Atmospheric Administration (NOAA).
+examples that follow, we will use a GVRS file created from the ETOPO1 data set.
+ETOPO1 is a whole-Earth elevation and ocean-depth product that was created by
+the U.S. government's National Oceanographic and Atmospheric Administration (NOAA).
+It is available in the public domain and can be used free of charge.
 For this article, we used the open-source GVRS API to make a faithful transcription
 of the data from ETOPO1.  If you would like to obtain the GVRS-formatted version of 
 ETOPO1, you may download it from [ETOPO1_comp.gvrs](https://s3.amazonaws.com/gridfour.project.data/GVRS/ETOPO1_comp.gvrs)
@@ -110,12 +111,13 @@ do not change its data. Methods named _read_ and _write_ to modify the content o
 raster and may potentially trigger read or write operations for the associated
 data file.
 
-## Look up operations using geographic coordinates ##
+## Reading Data
 So far, the example code snippets haven't done anything particularly interesting.
 So let's look at an example that actually retrieves elevation data for 
 inhabited locations on the face of the Earth.
 
-I created a simple class named Place that stores a name and a set of geographic
+## Look up operations using geographic coordinates ##
+For the example below, I created a simple class named Place that stores a name and a set of geographic
 coordinates (latitude and longitude).  To create some sample data, I populated
 a set of Place objects with some arbitrarily chosen locations:
 
