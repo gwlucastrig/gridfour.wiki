@@ -113,8 +113,8 @@ data file.
 
 # Reading Data
 So far, the example code snippets haven't done anything particularly interesting.
-So let's look at an example that actually retrieves elevation data for 
-inhabited locations on the face of the Earth.
+So let's look at an example that actually used the GVRS ETOPO1 file to retrieve
+elevation data for inhabited locations on the face of the Earth.
 
 ## Look up operations using geographic coordinates ##
 For the example below, I created a simple class named Place that stores a name and a set of geographic
@@ -180,8 +180,8 @@ really is below sea level).
 
 
 ## Look up operations using interpolation ##
-The elevations shown in the table represent the value of the grid cell that
-contains the specified coordinates.  Since the spacing of the grid is
+The elevations shown in the table represent the value at the center of the grid cell
+that contains the specified coordinates.  Since the spacing of the grid is
 approximately 1.85 kilometers (1.15 miles), the distance between the specified
 location and the elevation "point" could be more than a kilometer. To adjust
 for changes in elevation over distance, we use an interpolation method.
@@ -191,7 +191,8 @@ merits. For the GVRS project, we implemented an interpolation based on the
 B-Spline method.  The code below shows an example.  One thing to note
 is that the interpolator accepts GVRS "model coordinates" rather than
 latitudes and longitudes. Model coordinates are essentially Cartesian
-coordinates, so the longitude for the interpolation is specified first.
+coordinates. So the interpolator accepts a value for longitude (e.g. the x coordinate) first
+and latitude (e.g. the y coordinate) second.
 
     GvrsElement zElement = gvrs.getElement("z");
     GvrsInterpolatorBSpline interpolator = new GvrsInterpolatorBSpline(zElement);
@@ -224,6 +225,13 @@ As we might expect, none of them are exact matches for row and column values.
     Suzhou, CN                  7279.58,   18037.24,          6.1
     Zürich, CH                  8242.30,   11312.08,        459.1
 
+While the use of an interpolator adds an extra layer of interpretation
+to the data, it often represents a better way of modeling a surface.
+The difference between the two approaches &#8211; simple look up, and interpolation &#8211;
+can be summarized as follows:
 
+1. A simple lookup obtains the data value nearest to the query point.
+2. An interpolation provides an estimate of the actual value at
+   the point of interest. 
 
 
