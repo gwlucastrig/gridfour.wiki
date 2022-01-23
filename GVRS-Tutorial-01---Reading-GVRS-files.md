@@ -22,7 +22,7 @@ Here are a few statistics about the ETOPO1 data source:
 5. Elevation and depth given in meters
 6. Download size for GVRS compressed version: 125 MB.
 
-# Opening a File
+# Opening a file #
 
 The code snippet below illustrates the steps in opening a GVRS file.
 
@@ -62,7 +62,7 @@ for ETOPO1_comp.gvrs
        Name   Type    Description
        z      SHORT   Elevation (positive values) or depth (negative), in meters
 
-## Identification Data
+## Identification data ##
 The first thing we see in the summary text are identification strings.
 
 All GVRS files are automatically assigned a Universally Unique Identifier (UUID).
@@ -78,7 +78,7 @@ identification.
 The identification strings are followed by the dimensions of the grid. These
 value match the statistics I cited about.
 
-## GVRS Elements
+## GVRS elements ##
 The most interesting item in the summary block may be the table of _elements_ .
 
 GVRS elements provide the primary access point for reading data from a GVRS file.
@@ -111,7 +111,7 @@ do not change its data. Methods named _read_ and _write_ to modify the content o
 raster and may potentially trigger read or write operations for the associated
 data file.
 
-# Reading Data #
+# Reading data #
 So far, the example code snippets haven't done anything particularly interesting.
 So let's look at an example that actually used the GVRS ETOPO1 file to retrieve
 elevation data for inhabited locations on the face of the Earth.
@@ -226,7 +226,7 @@ As we might expect, none of them are exact matches for row and column values.
     Zürich, CH                  8242.30,   11312.08,        459.1
 
 
-## The Value of Interpolation ##
+## The Value of interpolation ##
 While the use of an interpolator adds an extra layer of interpretation
 to the data, it often represents a better way of modeling a surface.
 The difference between the two approaches &#8211; simple look up, and interpolation &#8211;
@@ -240,7 +240,10 @@ To get a sense of how surface modeling is affected by interpolation, consider th
 The figure shows the elevation profile for the route of the Boston Marathon with elevations
 in feet and distance traveled in miles.  The first frame shows the result using
 a simple lookup (nearest neighbor) without interpolation. The second frame shows
-the result using interpolation.
+the result using interpolation. Clearly, the interpolated profile is a closer match
+to how we would expect a terrestrial surface to behave.
 
 ![Boston Marathon Elevation Profile in feet and miles](images/BostonMarathonElevationProfile.png)
+
+ 
 
