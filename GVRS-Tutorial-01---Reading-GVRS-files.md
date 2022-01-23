@@ -111,7 +111,7 @@ do not change its data. Methods named _read_ and _write_ to modify the content o
 raster and may potentially trigger read or write operations for the associated
 data file.
 
-## Reading Data
+# Reading Data
 So far, the example code snippets haven't done anything particularly interesting.
 So let's look at an example that actually retrieves elevation data for 
 inhabited locations on the face of the Earth.
