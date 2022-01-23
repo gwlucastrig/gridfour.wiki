@@ -116,7 +116,7 @@ So far, the example code snippets haven't done anything particularly interesting
 So let's look at an example that actually used the GVRS ETOPO1 file to retrieve
 elevation data for inhabited locations on the face of the Earth.
 
-## Look up operations using geographic coordinates ##
+## Look-up operations using geographic coordinates ##
 For the example below, I created a simple class named Place that stores a name and a set of geographic
 coordinates (latitude and longitude).  To create some sample data, I populated
 a set of Place objects with some arbitrarily chosen locations:
@@ -179,7 +179,7 @@ really is below sea level).
     Zürich, CH                   47.380,      8.543,        435.0
 
 
-## Look up operations using interpolation ##
+## Look-up operations using interpolation ##
 The elevations shown in the table represent the value at the center of the grid cell
 that contains the specified coordinates.  Since the spacing of the grid is
 approximately 1.85 kilometers (1.15 miles), the distance between the specified
