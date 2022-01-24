@@ -172,7 +172,7 @@ Gem93 was a software project that anticipated many of the features that
 are incorporated into GVRS. It implemented predictor-based data compression,
 tile-indexing, dynamic file-space management, and a data caching mechanism
 that resembles the one used in GVRS today. Although the state-of-the-art has advanced in
-the 30 years since GEM93 was created, it is still in use at a few sites today.
+the 30 years since Gem93 was created, it is still in use at a few sites today.
 So that's a good legacy. And we will end this FAQ by acknowledging our
 roots. To Rick, Laura, Willi, and John...  Thank you for the work
 you did then and the inspiration you've given to the GVRS project now.
