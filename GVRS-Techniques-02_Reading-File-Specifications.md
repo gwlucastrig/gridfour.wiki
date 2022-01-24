@@ -1,4 +1,4 @@
-
+**Under Construction: Additional content coming soon**
 
 # Introduction
 The previous article in this series introduced techniques for reading data from GVRS files.
@@ -77,5 +77,25 @@ The results are shown below:
 	   latitude:       -89.991667 to       89.991667
 	   longitude:      -179.991667 to      179.991667
 
- 
+ ## Understanding read methods and get methods
+The previous article in this series showed how to obtain data for individual raster cells in a GVRS file
+using a "read" method as shown in the code snippet below:
+
+    File file = new File("ETOPO1_comp.gvrs");
+    try (GvrsFile gvrs = new GvrsFile(file, "r")) {
+        GvrsElement zElement = gvrs.getElement("z");
+        float value = zElement.readValue(1500, 1000);
+    }
+
+But the code for obtaining the GvrsFileSpecification from an open GVRS file used a "get" method, not a "read".
+The reason for this is that the data for a file-specification object is read from the file in the GvrsFile constructor
+when it first accesses the file. The getSpecification() method does not actually read data from the file.
+It simply gets a safe-copy of the GvrsFileSpecification object that was already read. But when an application
+attempts to obtain data from a GVRS file, it may need to perform a file-read operation (unless the
+data is already in the GvrsFile object's internal cache).
+
+In the GVRS API, the names of methods give hints about what they do. Methods named "read" or "write" access the
+underlying data file.  Methods named "get" or "set" only access objects.  There's a another kind of method that
+we call a "map" operation.  These perform coordinate transformation. We will discuss them more below.
+
 
