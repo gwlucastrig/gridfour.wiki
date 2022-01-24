@@ -1,11 +1,8 @@
-
-**Under construction: additional details and improvements coming soon**
-
-
+ 
 # Introduction
 
-We begin this series of tutorials by describing how to read data from a GVRS file. For the
-examples that follow, we will use a GVRS file created from the ETOPO1 data set.
+We begin this series of articles on GVRS techniques by describing how to read data from a GVRS file.
+For the examples that follow, we will use a GVRS file created from the ETOPO1 data set.
 ETOPO1 is a whole-Earth elevation and ocean-depth product that was created by
 the U.S. government's National Oceanographic and Atmospheric Administration (NOAA).
 It is available in the public domain and can be used free of charge.
