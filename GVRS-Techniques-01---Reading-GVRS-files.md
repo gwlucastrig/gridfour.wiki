@@ -242,5 +242,11 @@ to how we would expect a terrestrial surface to behave.
 
 ![Boston Marathon Elevation Profile in feet and miles](images/BostonMarathonElevationProfile.png)
 
- 
+# Conclusion #
+This article introduced techniques used to access the data in a GVRS file. It is the first in a planned
+series of articles. In future articles I will provide more information about the GVRS API and 
+offer suggestions on how to get the best results when using it.
+
+As always, user feedback is a key to improving both the content of these wiki pages and the
+GVRS API itself.  Got something to say?  I'd be interested in hearing from you. 
 
