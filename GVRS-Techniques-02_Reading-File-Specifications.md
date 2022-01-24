@@ -77,7 +77,49 @@ The results are shown below:
 	   latitude:       -89.991667 to       89.991667
 	   longitude:      -179.991667 to      179.991667
 
- ## Understanding read methods and get methods
+## What the GvrsFileSpecification tells us ##
+Looking at the example output above, we can see most of the basic structure and organization
+of the ETOPO1 GVRS file:
+1. The dimensions of the raster are 10800 rows by 21600 columns
+2. The file was stored using the optional data compression
+3. The optional checksum computation was not applied.
+4. The coordinate system used for the data is based on geographic (latitude and longitude) coordinates.
+
+An application could use this information to configure the way it accesses the raster data.
+A file-inspection utility with a user interface might use this information to tell the
+user something about the data file (no such utility exists at this time, but it's on our "wish list").
+
+One thing that is missing from the example above is information about what kind of data is stored in the file.
+We obtain this information using the getElements() method:
+
+      List<GvrsElement> elements = gvrs.getElements();
+      for (GvrsElement element : elements) {
+        String name              = element.getName();     //mandatory
+        GvrsElementType dataType = element.getDataType(); // mandatory
+
+        String label             = element.getLabel();         // optional
+        String description       = element.getDescription();   // optional
+        String unitOfMeasure     = element.getUnitOfMeasure(); // optional
+
+        System.out.println("Element");
+        System.out.println("   Name:            " + name);
+        System.out.println("   Data Type:       " + dataType);
+        System.out.println("   Label:           " + label);
+        System.out.println("   Description:     " + description);
+        System.out.println("   Unit of Measure: " + unitOfMeasure);
+      }
+
+The ETOPO1 example product has only a single data element in it. Multiple elements are allowed.  Here's
+the content from the example.
+
+    Element
+       Name:            z
+       Data Type:       SHORT
+       Label:           die Höhenlage
+       Description:     Elevation (positive values) or depth (negative), in meters
+       Unit of Measure: m
+
+## Understanding read methods and get methods
 The previous article in this series showed how to obtain data for individual raster cells in a GVRS file
 using a "read" method as shown in the code snippet below:
 
@@ -87,15 +129,24 @@ using a "read" method as shown in the code snippet below:
         float value = zElement.readValue(1500, 1000);
     }
 
-But the code for obtaining the GvrsFileSpecification from an open GVRS file used a "get" method, not a "read".
+But the code for obtaining the GvrsFileSpecification and GvrsElement objects from an open GVRS file used a "get" method, not a "read".
 The reason for this is that the data for a file-specification object is read from the file in the GvrsFile constructor
 when it first accesses the file. The getSpecification() method does not actually read data from the file.
 It simply gets a safe-copy of the GvrsFileSpecification object that was already read. But when an application
 attempts to obtain data from a GVRS file, it may need to perform a file-read operation (unless the
-data is already in the GvrsFile object's internal cache).
+data is already in the GvrsFile object's internal cache). GvrsElement objects are also constructed when a GVRS file is opened.
+The get method for elements behaves slightly differently because they return the actual objects that are
+stored in the GvrsFile instance.  So elements are not safe copies. Rather, they are closely coupled to the GvrsFile
+from which they are obtained. 
 
+## The naming of methods ##
 In the GVRS API, the names of methods give hints about what they do. Methods named "read" or "write" access the
 underlying data file.  Methods named "get" or "set" only access objects.  There's a another kind of method that
 we call a "map" operation.  These perform coordinate transformation. We will discuss them more below.
+
+Also, the use of the strings "name" and "label" reflect the behavior of the strings they extract.  _Names_ are
+specific identifiers that are intended to be used by applications for finding data elements. They follow a
+strict software-friendly syntax similar to that used for variables in programming languages like Java and Python.
+_Labels_ are arbitrary identifications that are intended for display in user interfaces or printed reports.
 
 
