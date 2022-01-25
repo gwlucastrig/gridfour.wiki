@@ -215,6 +215,12 @@ In the upcomping release, a new set of mappings will be added (the old style wil
     System.out.println("row:    "+gridPoint.row);
     System.out.println("column: "+gridPoint.column);
 
-
+### Geographic coordinates and datums
+Datums are a specialized topic in cartography. Because it is so critical to GIS applications,
+I will address it here briefly. At this time, the Gridfour project has not integrated any explicit support
+for datums in our geographic coordinate implementation. The GVRS API leaves it to the application
+developer to ensure that all geographic coordinates passed to the code are in a consistent datum.
+For GIS specialists, GVRS does support the specification of Well-Known-Text (WKT) as part of
+a file specification. In fact, the ETOPO1_comp.gvrs file includes a WKT metadata block. 
 
 
