@@ -139,6 +139,7 @@ enough to fit comfortably into a 16-bit "Short" integer.
 
 I will be covering GVRS elements in more detail in a future article.
 
+# API components for accessing GVRS files.
 
 ## Understanding read methods and get methods
 The previous article in this series showed how to obtain data for individual raster cells in a GVRS file
