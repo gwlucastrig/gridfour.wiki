@@ -194,7 +194,7 @@ At the present time, GVRS defines three separate coordinate systems:
 3. Geographic coordinates &#8211; Real-valued coordinates given in degrees, aways given in the order
    latitude, longitude.
 
-## Coordinate systems and mappings
+## What we mean by "mappings"
 
 The GVRS API uses the term "map" for naming methods that transform coordinates from one system
 to another. The verb "map" is borrowed from mathematics, where it is often used as a
