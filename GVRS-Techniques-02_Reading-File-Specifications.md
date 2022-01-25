@@ -211,9 +211,10 @@ arrays is error prone. It's easy to get confused as to which array index refers 
 In the upcomping release, a new set of mappings will be added (the old style will be deprecated):
 
     GvrsGridPoint gridPoint = spec.mapGeographicToGridPoint(latitude, longitude);
+    GvrsGeoPoint  geoPoint  = spec.mapGridToGeoPoint(gridPoint);
     System.out.println("row:    "+gridPoint.row);
     System.out.println("column: "+gridPoint.column);
-    GvrsGeoPoint  geoPoint  = spec.mapGridToGeoPoint(gridPoint);
+
 
 
 
