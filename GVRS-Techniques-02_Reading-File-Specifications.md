@@ -176,12 +176,13 @@ underlying data file.  Methods named "get" or "set" only access objects.  There'
 we call a "map" operation. These perform coordinate transformation. We will discuss them more below.
 
 # GVRS coordinate systems
-In previous the previous article I discussed ways to perform look-up operations for named locations
+In previous the previous article, I discussed ways to perform look-up operations for named locations
 (Coachella, La Paz, Pontypridd) that were defined by latitude and longitude.
 The key to doing so was matching the geographic coordinates for the points-of-interest
 to row and column index values in the underlaying raster.
 In other words, the data query depended on the idea of transforming coordinates from one
-system into another.
+system into another.  Understanding how the GVRS API defines coordinate systems is essential
+to being able to perform successful data queries from GVRS products.
 
 At the present time, GVRS defines three separate coordinate systems:
 
@@ -196,10 +197,23 @@ At the present time, GVRS defines three separate coordinate systems:
 The GVRS API uses the term "map" for naming methods that transform coordinates from one system
 to another. The verb "map" is borrowed from mathematics, where it is often used as a
 synomyn for a function &#40; see [Wikipedia, "Map (mathematics)"](https://en.wikipedia.org/wiki/Map_(mathematics)) &#41;.
-Here's an example of one such mapping method:
+Here's an example of one pair of mapping method:
 
-    double []gridPoints = spec.mapGeographicToGrid(latitude, longitude);
+    double []gridPoint = spec.mapGeographicToGrid(latitude, longitude);
+    double []geoPoint  = spec.mapGridToGeographic(gridPoint[0], gridPoint[1];
 
-The array returned by this method gives coordinate in the order row as gridPoints[0] and column as gridPoints[1].
+The array returned by this method gives coordinate in the order row as gridPoint[0] and column as gridPoint[1].
 Even though grid cells can only be accessed by integral row and column indices, the return value for this method
 uses real-value coordinates to support interpolation or similar operations.
+
+Incidentally, the design of the API cited above turned out to be a bit of a mistake. For one thing, using
+arrays is error prone. It's easy to get confused as to which array index refers to which coordinate.
+In the upcomping release, a new set of mappings will be added (the old style will be deprecated):
+
+    GvrsGridPoint gridPoint = spec.mapGeographicToGridPoint(latitude, longitude);
+    System.out.println("row:    "+gridPoint.row);
+    System.out.println("column: "+gridPoint.column);
+    GvrsGeoPoint  geoPoint  = spec.mapGridToGeoPoint(gridPoint);
+
+
+
