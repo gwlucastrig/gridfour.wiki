@@ -175,5 +175,31 @@ In the GVRS API, the names of methods give hints about what they do. Methods nam
 underlying data file.  Methods named "get" or "set" only access objects.  There's a another kind of method that
 we call a "map" operation. These perform coordinate transformation. We will discuss them more below.
 
+# GVRS coordinate systems
+In previous the previous article I discussed ways to perform look-up operations for named locations
+(Coachella, La Paz, Pontypridd) that were defined by latitude and longitude.
+The key to doing so was matching the geographic coordinates for the points-of-interest
+to row and column index values in the underlaying raster.
+In other words, the data query depended on the idea of transforming coordinates from one
+system into another.
 
+At the present time, GVRS defines three separate coordinate systems:
 
+1. Grid coordinates &#8211; Grid cell indices, always given in the order row, column. 
+2. Model coordinates &#8211; Real-valued coodinates given in the coordinate system used by the
+   source data.  At this time, GVRS supports Cartesian coordinates for this purpose, though
+   future implementations may include alternate systems (polar coordinates, etc.). The term
+   "model" is borrowed from its use in the well-known TIFF image format.
+3. Geographic coordinates &#8211; Real-valued coordinates given in degrees, aways given in the order
+   latitude, longitude.
+
+The GVRS API uses the term "map" for naming methods that transform coordinates from one system
+to another. The verb "map" is borrowed from mathematics, where it is often used as a
+synomyn for a function &#40; see [Wikipedia, "Map (mathematics)"](https://en.wikipedia.org/wiki/Map_(mathematics)) &#41;.
+Here's an example of one such mapping method:
+
+    double []gridPoints = spec.mapGeographicToGrid(latitude, longitude);
+
+The array returned by this method gives coordinate in the order row as gridPoints[0] and column as gridPoints[1].
+Even though grid cells can only be accessed by integral row and column indices, the return value for this method
+uses real-value coordinates to support interpolation or similar operations.
