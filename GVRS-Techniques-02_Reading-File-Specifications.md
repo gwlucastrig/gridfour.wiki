@@ -130,8 +130,8 @@ essentially an identifier intended for human use. They are arbitrary strings tha
 be used for display in user interfaces or printed reports. In the example above, I set my label
 to a German-language string in order to show that it could include a broader syntax than the
 name field. The character set for labels, and descriptions, is based on the UTF-8 encoding.
-This, we can create a text string using lowercase ö with a umlaut. Other users might
-prefer non-Western character sets.
+Thus, I was able to specify a label with a text string using lowercase ö with a umlaut.
+Other users might prefer non-Western character sets.
 
 GVRS supports three basic data types: 16 and 32 bit integers, and single-precision floating
 point values. The range of global elevation and ocean depths given in meters is small
