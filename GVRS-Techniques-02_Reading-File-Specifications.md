@@ -196,7 +196,7 @@ At the present time, GVRS defines three separate coordinate systems:
 
 The GVRS API uses the term "map" for naming methods that transform coordinates from one system
 to another. The verb "map" is borrowed from mathematics, where it is often used as a
-synomyn for a function &#40; see [Wikipedia, "Map (mathematics)"](https://en.wikipedia.org/wiki/Map_(mathematics)) &#41;.
+synomyn for a function &#40;see [Wikipedia, "Map (mathematics)"](https://en.wikipedia.org/wiki/Map_(mathematics))&#41;.
 Here's an example of one pair of mapping method:
 
     double []gridPoint = spec.mapGeographicToGrid(latitude, longitude);
