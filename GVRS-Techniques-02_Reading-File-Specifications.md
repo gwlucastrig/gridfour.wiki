@@ -119,6 +119,27 @@ the content from the example.
        Description:     Elevation (positive values) or depth (negative), in meters
        Unit of Measure: m
 
+A GVRS Element contains two identifying strings: names, and labels.  The content of the
+mandatory _name_ field provides a unique identifier that can be used by applicaiton code
+to access elements in a GVRS file. In effect, the
+name field serves the same role as a variable name in a conventional program or Python script.
+And like variable names, their syntex is rigidly defined. They follow the same general rules
+as identifiers in mainstream programming languages.
+On the other hand, the _label_ field is intended for human consumption. A label is
+essentially an identifier intended for human use. They are arbitrary strings that can
+be used for display in user interfaces or printed reports. In the example above, I set my label
+to a German-language string in order to show that it could include a broader syntax than the
+name field. The character set for labels, and descriptions, is based on the UTF-8 encoding.
+This, we can create a text string using lowercase ö with a umlaut. Other users might
+prefer non-Western character sets.
+
+GVRS supports three basic data types: 16 and 32 bit integers, and single-precision floating
+point values. The range of global elevation and ocean depths given in meters is small
+enough to fit comfortably into a 16-bit "Short" integer. 
+
+I will be covering GVRS elements in more detail in a future article.
+
+
 ## Understanding read methods and get methods
 The previous article in this series showed how to obtain data for individual raster cells in a GVRS file
 using a "read" method as shown in the code snippet below:
@@ -130,23 +151,28 @@ using a "read" method as shown in the code snippet below:
     }
 
 But the code for obtaining the GvrsFileSpecification and GvrsElement objects from an open GVRS file used a "get" method, not a "read".
-The reason for this is that the data for a file-specification object is read from the file in the GvrsFile constructor
-when it first accesses the file. The getSpecification() method does not actually read data from the file.
-It simply gets a safe-copy of the GvrsFileSpecification object that was already read. But when an application
-attempts to obtain data from a GVRS file, it may need to perform a file-read operation (unless the
-data is already in the GvrsFile object's internal cache). GvrsElement objects are also constructed when a GVRS file is opened.
-The get method for elements behaves slightly differently because they return the actual objects that are
-stored in the GvrsFile instance.  So elements are not safe copies. Rather, they are closely coupled to the GvrsFile
-from which they are obtained. 
+The reason for this difference in method names is that the data for a file-specification
+object is that the getSpecification() method does not actually read data from the file.
+Rather, the specification information is read by the constructor when the file is first opened.
+So the getSpecification() method simply gets a safe-copy of the GvrsFileSpecification
+object that was already read. On the other hand, when an application
+attempts to obtain data from a GVRS file, it often needs to perform a file-read operation.
+So the access method is named "read" to reflect the potential overhead in accessing the data.
+GvrsElement objects are also obtained using a "get" method.  That's because they
+are also created by the GvrsFile constructor when it opens a GVRS file.
+
+The get methods for elements behave slightly differently from the get method for file specifications.
+The getSpecification() method makes a safe copy of the internal file-specificaiton object.
+The getElement() methods return direct references to the actual objects that are
+stored in the GvrsFile instance. So elements are not copies of anything. 
+This approach makes sense since the whole purpose of GvrsElement instances is to give an application
+a way of accessing data stored internally in the GvrsFile.
+ 
 
 ## The naming of methods ##
 In the GVRS API, the names of methods give hints about what they do. Methods named "read" or "write" access the
 underlying data file.  Methods named "get" or "set" only access objects.  There's a another kind of method that
-we call a "map" operation.  These perform coordinate transformation. We will discuss them more below.
+we call a "map" operation. These perform coordinate transformation. We will discuss them more below.
 
-Also, the use of the strings "name" and "label" reflect the behavior of the strings they extract.  _Names_ are
-specific identifiers that are intended to be used by applications for finding data elements. They follow a
-strict software-friendly syntax similar to that used for variables in programming languages like Java and Python.
-_Labels_ are arbitrary identifications that are intended for display in user interfaces or printed reports.
 
 
