@@ -1,6 +1,6 @@
 # What is GVRS?
 
-The Gridfour Virtual Raster System (GVRS) is a software tool that uses data files
+The Gridfour Virtual Raster Store (GVRS) is a software tool that uses data files
 to manage raster (grid) data products. It is particularly useful for grids
 that are too large to be stored completely in memory.
 
