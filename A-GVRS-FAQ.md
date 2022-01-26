@@ -25,7 +25,7 @@ to and from memory and files in a seamless manner.
    It has a small code footprint, is sparing in its use of memory,
    and does not introduce secondary dependencies into a code base.
 
-# What can I do with GVRS?
+# How can I use GVRS?
 We thought of a few potential uses for GVRS. We hope that our users will find
 many more:
 
