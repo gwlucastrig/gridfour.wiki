@@ -33,7 +33,7 @@ can also be used to store data between program runs.
 In fact, GVRS files can even be shared across systems to provide data to different applications.
 
 So behind every Gridfour Virtual Raster Store, there is a file. Creating that file isn't a goal
-in of its self.  It's just the way GVRS gets the job done.
+in of itself.  It's just the way GVRS gets the job done.
 
 # Create a Gridfour Virtual Raster Store
 
