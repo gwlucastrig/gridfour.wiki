@@ -24,9 +24,14 @@ answer three basic requirements:
 3. Allow different applications to share raster data.
 
 The obvious solution for these requirements is to store data in a file.
-The GVRS API allows applications to swap data to and from disk in
-an efficient and largely transparent manner.  So behind every Gridfour
-Virtual Raster Store, there is a file. Creating that file isn't a goal
+The GVRS API allows applications to off-load data from memory and write it
+to a file when it is not needed, and then read it back
+on an on-demand basis. GVRS manages this data-swapping operation using
+and efficient data cache that does it work in a manner transparent to application code.
+And, naturally, those same GVRS files can be used to store data between program runs.
+They can even be shared across systems to provide data to different applications.
+
+So behind every Gridfour Virtual Raster Store, there is a file. Creating that file isn't a goal
 in of its self.  It's just the way GVRS gets the job done.
 
 # Create a Gridfour Virtual Raster Store
