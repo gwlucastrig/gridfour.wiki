@@ -1,7 +1,7 @@
 **Under Construction: Additional content coming soon**
 
 # Introduction
-In the previous two articles, we looked at how to read data from GVRS files. In this article, I will
+The previous two articles in this series discussed how to read data from GVRS files. This article will
 build on the concepts introduced in those articles and use them to explore how to write a GVRS file.
 
 Before getting started, I should note that this wiki already includes an article on writing
