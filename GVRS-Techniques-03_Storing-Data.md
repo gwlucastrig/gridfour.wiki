@@ -26,10 +26,11 @@ answer three basic requirements:
 The obvious solution for these requirements is to store data in a file.
 The GVRS API allows applications to off-load data from memory and write it
 to a file when it is not needed, and then read it back
-on an on-demand basis. GVRS manages this data-swapping operation using
-and efficient data cache that does it work in a manner transparent to application code.
-And, naturally, those same GVRS files can be used to store data between program runs.
-They can even be shared across systems to provide data to different applications.
+on-demand. GVRS manages this data-swapping operation using
+and efficient in-memory cache that does it work in a manner transparent to application code.
+And, naturally, the same GVRS file that supports virtual memory management
+can also be used to store data between program runs.
+In fact, GVRS files can even be shared across systems to provide data to different applications.
 
 So behind every Gridfour Virtual Raster Store, there is a file. Creating that file isn't a goal
 in of its self.  It's just the way GVRS gets the job done.
