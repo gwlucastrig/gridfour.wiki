@@ -30,7 +30,7 @@ We thought of a few potential uses for GVRS. We hope that our users will find
 many more:
 
 1. GVRS efficient caching mechanism and fast performance makes
-   it suitable in service-side applications that analyzing data
+   it suitable in service-side applications that analyze data
    and create raster data products.
    
 2. GVRS data compression allows it to compactly store large data sets
