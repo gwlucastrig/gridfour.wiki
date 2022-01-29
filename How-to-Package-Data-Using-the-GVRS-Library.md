@@ -1,12 +1,4 @@
-> **Note:** This article is currently being edited to reflect the recent changes to the API introduced for Issue #10.
->
-> Please be advised that some of the information in this article may not yet be correct.
-> We will continue revising this document and should have it complete in the near future.
->
-> In the meantime, please refer to the demonstration code for the PackageData.java class.
-> The PackageData code shows how to use the new GvrsElement and GvrsMetadata classes.
-
-
+ 
 # Introduction
 Gridfour's GvrsFile classes help Java applications manage raster (grid) data in situations
 where the size of the data exceeds what could reasonably be kept in memory.  To do so,

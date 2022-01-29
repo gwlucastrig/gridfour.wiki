@@ -27,7 +27,7 @@ The obvious solution for these requirements is to store data in a file.
 The GVRS API allows applications to off-load data from memory and write it
 to a file when it is not needed, and then read it back
 on-demand. GVRS manages this data-swapping operation using
-and efficient in-memory cache that does it work in a manner transparent to application code.
+and efficient in-memory cache that does its work in a manner transparent to application code.
 And, naturally, the same GVRS file that supports virtual memory management
 can also be used to store data between program runs.
 In fact, GVRS files can even be shared across systems to provide data to different applications.
