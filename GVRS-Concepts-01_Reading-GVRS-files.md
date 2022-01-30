@@ -257,3 +257,13 @@ offer suggestions on how to get the best results when using it.
 As always, user feedback is a key to improving both the content of these wiki pages and the
 GVRS API itself.  Got something to say?  I'd be interested in hearing from you. 
 
+
+# References
+ 
+National Oceanographic and Atmospheric Administration [NOAA], 2019.
+_ETOPO1 Global Relief Model_. Accessed December 2019 from [https://www.ngdc.noaa.gov/mgg/global/](https://www.ngdc.noaa.gov/mgg/global/)
+
+University Corporation for Atmospheric Research [UCAR], 2019. _NetCDF-Java Library_
+Accessed December 2019 from [https://www.unidata.ucar.edu/software/netcdf-java/current/](https://www.unidata.ucar.edu/software/netcdf-java/current/)
+
+
