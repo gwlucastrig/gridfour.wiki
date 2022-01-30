@@ -20,7 +20,8 @@ Here are a few statistics about the ETOPO1 data source:
 6. Download size for GVRS compressed version: 125 MB.
 
 The picture below was derived using the GVRS API to process the elevation and bathymetry
-information in the ETOPO1 data set.
+information in the ETOPO1 data set. To produce the image, the source data was down sampled
+by a factor of 30-to-1.
 
 ![ETOPO1 global elevation and bathymetry data](images/ExtractingDataFromNetCDF/ETOPO1.jpg)
 
