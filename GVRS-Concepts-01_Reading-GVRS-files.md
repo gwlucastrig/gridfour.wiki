@@ -242,10 +242,11 @@ can be summarized as follows:
 
 To get a sense of how surface modeling is affected by interpolation, consider the figure below.
 The figure shows the elevation profile for the route of the Boston Marathon with elevations
-in feet and distance traveled in miles.  The first frame shows the result using
+in feet and distance traveled in miles.  The Boston Marathon follows a set of paved
+roads from Hopkinton, MA and ends on Boylston Street in Boston, MA. The first frame shows the result using
 a simple lookup (nearest neighbor) without interpolation. The second frame shows
 the result using interpolation. Clearly, the interpolated profile is a closer match
-to how we would expect a terrestrial surface to behave.
+to how we would expect a road surface to behave.
 
 ![Boston Marathon Elevation Profile in feet and miles](images/BostonMarathonElevationProfile.png)
 
