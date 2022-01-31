@@ -163,8 +163,7 @@ geographic coordinates in the order latitude followed by longitude.
         }
     }
 
-The results are shown below (and, yes, the the town of Coachella
-really is below sea level). 
+The results are shown below (and, yes, the the town of Coachella California really is below sea level). 
  
     Name                          Lat         Lon       Elevation (m)
     Auckland, NZ                -36.840,    174.740,         15.0
