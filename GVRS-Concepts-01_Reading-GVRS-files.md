@@ -80,7 +80,7 @@ called PackageData.java which uses the root-name of the source-file as its
 identification. 
 
 The identification strings are followed by the dimensions of the grid. These
-value match the statistics I cited about.
+value match the statistics I cited above.
 
 ## GVRS elements ##
 The most interesting item in the summary block may be the table of _elements_ .
