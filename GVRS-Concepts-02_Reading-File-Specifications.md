@@ -1,4 +1,3 @@
-**Under Construction: Additional content coming soon**
 
 # Introduction
 The previous article in this series introduced techniques for reading data from GVRS files.
@@ -321,4 +320,10 @@ depicted in shades of white and light gray to reflect the fact that they are per
 covered with ice. Further improvements to the depiction depend on additional data sources.
 Techniques for integrating additional data sources into a GVRS-based depiction will be the
 topic of a future article.
+
+# Conclusion
+Having covered the techniques used for reading a GVRS raster data store, we are
+now ready to move on to the topic of writing data. In the next article, we will
+use some of concepts introduced in this article to see how to create a new GVRS
+file and use it for the storage and processing of data.
  
