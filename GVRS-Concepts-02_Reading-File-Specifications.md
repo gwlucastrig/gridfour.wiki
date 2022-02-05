@@ -65,17 +65,17 @@ object, and uses it to print some descriptive information about the file.
 
 The results are shown below:
 
-	Rows:                     10800
-	Columns:                  21600
-	Cells in Grid:        233280000
+    Rows:                     10800
+    Columns:                  21600
+    Cells in Grid:        233280000
 
-	Identification:      ETOPO1_Ice_c_gmt4.grd
-	Compression Enabled: true
-	Checksums Enabled:   false
+    Identification:      ETOPO1_Ice_c_gmt4.grd
+    Compression Enabled: true
+    Checksums Enabled:   false
 
-	Geographic Coordinate System Range of Values
-	   latitude:       -89.991667 to       89.991667
-	   longitude:      -179.991667 to      179.991667
+    Geographic Coordinate System Range of Values
+       latitude:       -89.991667 to       89.991667
+       longitude:      -179.991667 to      179.991667
 
 ## What the GvrsFileSpecification tells us ##
 Looking at the example output above, we can see most of the basic structure and organization
@@ -225,4 +225,93 @@ developer to ensure that all geographic coordinates passed to the code are in a 
 For GIS specialists, GVRS does support the specification of Well-Known-Text (WKT) as part of
 a file specification. In fact, the ETOPO1_comp.gvrs file includes a WKT metadata block. 
 
+# The block-read API
+In the examples we've covered so far, data was read from the source raster one value at a time.
+Raster-based algorithms often require access to sets of adjacent data values.
+In such cases, processing can be streamlined by using the block-read operations provided
+by the GvrsElement classes.
 
+The code below shows an example in which we use the elevation and bathymetry data from
+ETOPO1 to create a color-coded image 720 pixels wide and 360 pixels high. For each pixel,
+we compute the average value for a block of data values 30 rows by 30 columns in size.
+In order to obtain a palette for mapping elevation values to color, we use a
+Color Palette Table (CPT) file named etopo1.cpt. The Color Palette Table format is
+supported by a number of applications. I obtained the etopo1.cpt file from
+the [Soliton cpt-city website)[http://soliton.vm.bytemark.co.uk/pub/cpt-city/].
+The Gridfour software library provides a utility API for handling CPT files.
+
+    File paletteFile = new File("etopo1.cpt");
+    CptReader cptReader = new CptReader();
+    ColorPaletteTable cpt = cptReader.read(paletteFile);
+    File file = new File("ETOPO1_comp.gvrs");
+    try (GvrsFile gvrs = new GvrsFile(file, "r")) {
+      gvrs.setTileCacheSize(GvrsCacheSize.Large);
+      GvrsFileSpecification spec = gvrs.getSpecification();
+      int nRows    = spec.getRowsInGrid();
+      int nColumns = spec.getColumnsInGrid();
+      GvrsElement zElement = gvrs.getElement("z");
+      int nBlockRows = nRows / 30;
+      int nBlockCols = nColumns / 30;
+      int nBlocks    = nBlockRows * nBlockCols;
+      int[] argb = new int[nBlocks];
+      for (int iBlockRow = 0; iBlockRow < nBlockRows; iBlockRow++) {
+        int pixelRow = nBlockRows - 1 - iBlockRow;
+        int pixelIndex = pixelRow * nBlockCols;
+        for (int iBlockCol = 0; iBlockCol < nBlockCols; iBlockCol++) {
+          int iRow = iBlockRow * 30;
+          int iCol = iBlockCol * 30;
+          float[] block = zElement.readBlock(iRow, iCol, 30, 30);
+          float sum = 0;
+          for (int i = 0; i < block.length; i++) {
+            sum += block[i];
+          }
+          float averageValue = sum / block.length;
+          argb[pixelIndex++] = cpt.getArgb(averageValue);
+        }
+      }
+    }
+
+    BufferedImage bImage = new BufferedImage(nBlockCols, nBlockRows, BufferedImage.TYPE_INT_RGB);
+    bImage.setRGB(0, 0, nBlockCols, nBlockRows, argb, 0, nBlockCols);
+    ImageIO.write(bImage, "PNG", new File("ETOPO1_ds1.png"));
+
+The resulting image is shown below.  
+
+![Color-relief image derived from down-sampled ETOPO1](images/GvrsConcepts/ETOPO1_ds1.png)
+
+The results are disappointing. The unattractive speckles that appear in the image are an artifact of
+the way color is assigned to averaged values.  An average is a linear combination of data values.
+But the mapping from an real-valued elevation to a color assignment is non-linear. The color-assignment
+is particularly non-linear at the transition from water to land. And that is exactly where the
+speckle effect is most prominent.
+
+We can improve the rendering by performing the color assigment on each individual value and
+then averaging the resulting RGB color components as shown in the code fragment below.
+
+    float[] block = zElement.readBlock(iRow, iCol, 30, 30);
+    int rSum = 0;
+    int gSum = 0;
+    int bSum = 0;
+    for (int i = 0; i < block.length; i++) {
+        int rgb = cpt.getArgb(block[i]);
+        rSum += (rgb >> 16) & 0xff;
+        gSum += (rgb >> 8) & 0xff;
+        bSum += rgb & 0xff;
+    }
+    int r = (int) ((double) rSum / (double) block.length + 0.5);
+    int g = (int) ((double) gSum / (double) block.length + 0.5);
+    int b = (int) ((double) bSum / (double) block.length + 0.5);
+    argb[pixelIndex++] = 0xff000000 | (r << 16) | (g << 8) | b;
+
+
+By averaging color values rather than elevation, we obtain the following result.
+ 
+![Color-relief image derived from down-sampled ETOPO1](images/GvrsConcepts/ETOPO1_ds2.png)
+
+Although the overall appearance of the image is better, it is not completely
+satifactory. Most of us are accustomed to seeing Greenland, Antarctica, and the high Himalays
+depicted in shades of white and light gray to reflect the fact that they are permanently
+covered with ice. Further improvements to the depiction depend on additional data sources.
+Techniques for integrating additional data sources into a GVRS-based depiction will be the
+topic of a future article.
+ 

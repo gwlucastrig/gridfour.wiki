@@ -247,7 +247,7 @@ a simple lookup (nearest neighbor) without interpolation. The second frame shows
 the result using interpolation. Clearly, the interpolated profile is a closer match
 to how we would expect a road surface to behave.
 
-![Boston Marathon Elevation Profile in feet and miles](images/BostonMarathonElevationProfile.png)
+![Boston Marathon Elevation Profile in feet and miles](images/GvrsConcepts/BostonMarathonElevationProfile.png)
 
 # Conclusion #
 This article introduced techniques used to access the data in a GVRS file. It is the first in a planned
