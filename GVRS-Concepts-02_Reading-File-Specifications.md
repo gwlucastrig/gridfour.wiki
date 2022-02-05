@@ -225,12 +225,18 @@ developer to ensure that all geographic coordinates passed to the code are in a 
 For GIS specialists, GVRS does support the specification of Well-Known-Text (WKT) as part of
 a file specification. In fact, the ETOPO1_comp.gvrs file includes a WKT metadata block. 
 
-# The block-read API
+# The GvrsElement readBlock API
 In the examples we've covered so far, data was read from the source raster one value at a time.
 Raster-based algorithms often require access to sets of adjacent data values.
 In such cases, processing can be streamlined by using the block-read operations provided
 by the GvrsElement classes.
 
+The read-block methods reduce the overhead required by multiple calls to the readValue
+method. Because they are reading data a block at a time, they allow the API to make
+more efficient use of the underlying data caches. They also result in a small reduction
+in the number of indexing computations required for data access.
+
+## Rendering numerical data using block read operations.
 The code below shows an example in which we use the elevation and bathymetry data from
 ETOPO1 to create a color-coded image 720 pixels wide and 360 pixels high. For each pixel,
 we compute the average value for a block of data values 30 rows by 30 columns in size.
@@ -285,6 +291,7 @@ But the mapping from an real-valued elevation to a color assignment is non-linea
 is particularly non-linear at the transition from water to land. And that is exactly where the
 speckle effect is most prominent.
 
+## Improving the rendering
 We can improve the rendering by performing the color assigment on each individual value and
 then averaging the resulting RGB color components as shown in the code fragment below.
 
