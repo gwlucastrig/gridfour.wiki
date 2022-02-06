@@ -125,7 +125,7 @@ And like variable names, their syntex is rigidly defined. They follow the same g
 as identifiers in mainstream programming languages.
 On the other hand, the _label_ field is an arbitrary identifier intended for human use.
 Labels are encoded using the UTF-8, multilingual text standard and can include any
-character set or syntax a data architect desires. developer Thus they are suited for
+character set or syntax a data architect desires. Thus they are suited for
 display in user interfaces or inclusion in printed reports. In the example above, I set my label
 to a German-language string in order to show that it could include a broader syntax than the
 name field. The character set for labels, and descriptions, is based on the UTF-8 encoding.
@@ -161,7 +161,7 @@ So the access method is named "read" to reflect the potential overhead in access
 GvrsElement objects are also obtained using a "get" method.  That's because they
 are also created by the GvrsFile constructor when it opens a GVRS file.
 
-The get methods for elements behave slightly differently from the get method for file specifications.
+The get methods for elements behave differently from the get method for file specifications.
 The getSpecification() method makes a safe copy of the internal file-specificaiton object.
 The getElement() methods return direct references to the actual objects that are
 stored in the GvrsFile instance. So elements are not copies of anything. 
@@ -204,7 +204,7 @@ Here's an example of one pair of mapping method:
     double []geoPoint  = spec.mapGridToGeographic(gridPoint[0], gridPoint[1];
 
 The array returned by this method gives coordinate in the order row as gridPoint[0] and column as gridPoint[1].
-Even though grid cells can only be accessed by integral row and column indices, the return value for this method
+Even though grid cells are accessed by integral row and column indices, the return value for this method
 uses real-value coordinates to support interpolation or similar operations.
 
 Incidentally, the design of the API cited above turned out to be a bit of a mistake. For one thing, using
@@ -230,9 +230,9 @@ Raster-based algorithms often require access to sets of adjacent data values.
 In such cases, processing can be streamlined by using the block-reading operations provided
 by the GvrsElement classes.
 
-The blocking methods fetch several data values in a single operation and thus
-reduce the overhead required by multiple calls to the readValue()
-method. Because they are reading data a block at a time, they allow the API to make
+The block-reading methods fetch several data values in a single operation. Thus, they
+reduce the overhead required by multiple calls to the readValue() method.
+Because they are reading data a block at a time, they allow the API to make
 more efficient use of the underlying data caches. They also result in a small reduction
 in the number of indexing computations required for data access.
 
@@ -287,10 +287,10 @@ The resulting image is shown below.
 
 The results are disappointing. The unattractive speckles that appear in the image are an artifact of
 the way color is assigned to averaged values. An average is a linear combination of data values.
-But the mapping from an real-valued elevation to a color assignment is non-linear. 
+But the mapping from a real-valued elevation to a color assignment is non-linear. 
 For the etopo1.cpt palette, the change in color value is particularly abrupt at the transition
 from water to land. In the logic above, a pixel taken near the coast combines 900 data values.
-Some of them represent depth samples. Some represent land. But the overall average can only be
+Some of them represent depth samples. Some represent land. But the overall average can be only
 one or the other. The change in pixel color from shades of green to shades of bluish white is instantaneous.
 
 ## Improving the rendering
