@@ -172,6 +172,10 @@ Because they are reading data a block at a time, they allow the API to make
 more efficient use of the underlying data caches. They also result in a small reduction
 in the number of indexing computations required for data access.
 
+The example that follows uses the GvrsElement's readBlock() method to access
+blocks of 900 grid cells at a time (30 rows by 30 columns). In testing, this approach
+reduced the average access time by a factor of about 20 percent.
+
 ## Rendering numerical data using block read operations.
 The code below shows an example in which we use the elevation and bathymetry data from
 ETOPO1 to create a color-coded image 720 pixels wide and 360 pixels high. For each pixel,
@@ -263,8 +267,8 @@ Techniques for integrating additional data sources into a GVRS-based depiction w
 topic of a future article.
 
 # GVRS coordinate systems
-In previous the previous article, I discussed ways to perform look-up operations for named locations
-(Coachella, La Paz, Pontypridd) that were defined by latitude and longitude.
+The previous article in this series discussed ways to perform look-up operations
+for named locations (Coachella, La Paz, Pontypridd, etc.) that were defined by latitude and longitude.
 The key to doing so was matching the geographic coordinates for the points-of-interest
 to row and column index values in the underlaying raster.
 In other words, the data query depended on the idea of transforming coordinates from one
