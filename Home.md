@@ -10,10 +10,10 @@ and other techniques.
 You may access this wiki's content by clicking on the
 list of articles in the panel on the right side of this page.
 
-* The "GVRS Concepts" articles provide a _getting-started_ guide for creating applications
+* The "GVRS Jump Start" articles provide a _getting-started_ guide for creating applications
   that use the GVRS API.
   data, to storing it in GVRS, the the advanced topic of writing custom data compression.
-* The "How-To" articles cover both the GVRS API and other topics.
+* The "How-To" articles cover both the GVRS API and other topics in added detail.
 * Future articles will provide additional discussion of the utilities provided through
   the Gridfour Software Project. 
    
