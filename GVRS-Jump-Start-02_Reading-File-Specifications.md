@@ -150,81 +150,17 @@ using a "read" method as shown in the code snippet below:
         float value = zElement.readValue(1500, 1000);
     }
 
-But the code for obtaining the GvrsFileSpecification and GvrsElement objects from an open GVRS file used a "get" method, not a "read".
-The reason for this difference in method names is that the data for a file-specification
-object is that the getSpecification() method does not actually read data from the file.
-Rather, the specification information is read by the constructor when the file is first opened.
-So the getSpecification() method simply gets a safe-copy of the GvrsFileSpecification
-object that was already read. On the other hand, when an application
-attempts to obtain data from a GVRS file, it often needs to perform a file-read operation.
-So the access method is named "read" to reflect the potential overhead in accessing the data.
-GvrsElement objects are also obtained using a "get" method.  That's because they
-are also created by the GvrsFile constructor when it opens a GVRS file.
+But the code for obtaining the GvrsFileSpecification and GvrsElement objects from an open GVRS file
+used a "get" method, not a "read".  In the GVRS API, the names of methods give hints about what they do.
+Methods named "get" or "put" access state data from GvrsFile objects. Methods named "read" or "write"
+access data from the GVRS data cache and may, in some cases, trigger a read or write operation
+for the backing data file. Thus, the read and write methods are declared as potentially
+throwing an IOException if used incorrectly.
 
-The get methods for elements behave differently from the get method for file specifications.
-The getSpecification() method makes a safe copy of the internal file-specificaiton object.
-The getElement() methods return direct references to the actual objects that are
-stored in the GvrsFile instance. So elements are not copies of anything. 
-This approach makes sense since the whole purpose of GvrsElement instances is to give an application
-a way of accessing data stored internally in the GvrsFile.
- 
+There's a another kind of method that we call a "map" operation. These perform coordinate
+transformation. We will discuss them more below.
 
-## The naming of methods ##
-In the GVRS API, the names of methods give hints about what they do. Methods named "read" or "write" access the
-underlying data file.  Methods named "get" or "set" only access objects.  There's a another kind of method that
-we call a "map" operation. These perform coordinate transformation. We will discuss them more below.
-
-# GVRS coordinate systems
-In previous the previous article, I discussed ways to perform look-up operations for named locations
-(Coachella, La Paz, Pontypridd) that were defined by latitude and longitude.
-The key to doing so was matching the geographic coordinates for the points-of-interest
-to row and column index values in the underlaying raster.
-In other words, the data query depended on the idea of transforming coordinates from one
-system into another.  Understanding how the GVRS API defines coordinate systems is essential
-to being able to perform successful data queries from GVRS products.
-
-At the present time, GVRS defines three separate coordinate systems:
-
-1. Grid coordinates &#8211; Grid cell indices, always given in the order row, column. 
-2. Model coordinates &#8211; Real-valued coodinates given in the coordinate system used by the
-   source data.  At this time, GVRS supports Cartesian coordinates for this purpose, though
-   future implementations may include alternate systems (polar coordinates, etc.). The term
-   "model" is borrowed from its use in the well-known TIFF image format.
-3. Geographic coordinates &#8211; Real-valued coordinates given in degrees, aways given in the order
-   latitude, longitude.
-
-## What we mean by "mappings"
-
-The GVRS API uses the term "map" for naming methods that transform coordinates from one system
-to another. The verb "map" is borrowed from mathematics, where it is often used as a
-synonym for a function &#40;see [Wikipedia, "Map (mathematics)"](https://en.wikipedia.org/wiki/Map_(mathematics))&#41;.
-Here's an example of one pair of mapping method:
-
-    double []gridPoint = spec.mapGeographicToGrid(latitude, longitude);
-    double []geoPoint  = spec.mapGridToGeographic(gridPoint[0], gridPoint[1];
-
-The array returned by this method gives coordinate in the order row as gridPoint[0] and column as gridPoint[1].
-Even though grid cells are accessed by integral row and column indices, the return value for this method
-uses real-value coordinates to support interpolation or similar operations.
-
-Incidentally, the design of the API cited above turned out to be a bit of a mistake. For one thing, using
-arrays is error prone. It's easy to get confused as to which array index refers to which coordinate.
-In the upcomping release, a new set of mappings will be added (the old style will be deprecated):
-
-    GvrsGridPoint gridPoint = spec.mapGeographicToGridPoint(latitude, longitude);
-    GvrsGeoPoint  geoPoint  = spec.mapGridToGeoPoint(gridPoint);
-    System.out.println("row:    "+gridPoint.row);
-    System.out.println("column: "+gridPoint.column);
-
-## Geographic coordinates and datums
-Datums are a specialized topic in cartography. Because it is so critical to GIS applications,
-I will address it here briefly. At this time, the Gridfour project has not integrated any explicit support
-for datums in our geographic coordinate implementation. The GVRS API leaves it to the application
-developer to ensure that all geographic coordinates passed to the code are in a consistent datum.
-For GIS specialists, GVRS does support the specification of Well-Known-Text (WKT) as part of
-a file specification. In fact, the ETOPO1_comp.gvrs file includes a WKT metadata block. 
-
-# The GvrsElement block-reading operations
+## The GvrsElement block-reading operations
 In the examples we've covered so far, data was read from the source raster one value at a time.
 Raster-based algorithms often require access to sets of adjacent data values.
 In such cases, processing can be streamlined by using the block-reading operations provided
@@ -325,6 +261,58 @@ depicted in shades of white and light gray to reflect the fact that they are per
 covered with ice. Further improvements to the depiction depend on additional data sources.
 Techniques for integrating additional data sources into a GVRS-based depiction will be the
 topic of a future article.
+
+# GVRS coordinate systems
+In previous the previous article, I discussed ways to perform look-up operations for named locations
+(Coachella, La Paz, Pontypridd) that were defined by latitude and longitude.
+The key to doing so was matching the geographic coordinates for the points-of-interest
+to row and column index values in the underlaying raster.
+In other words, the data query depended on the idea of transforming coordinates from one
+system into another.  Understanding how the GVRS API defines coordinate systems is essential
+to being able to perform successful data queries from GVRS products.
+
+At the present time, GVRS defines three separate coordinate systems:
+
+1. Grid coordinates &#8211; Grid cell indices, always given in the order row, column. 
+2. Model coordinates &#8211; Real-valued coodinates given in the coordinate system used by the
+   source data.  At this time, GVRS supports Cartesian coordinates for this purpose, though
+   future implementations may include alternate systems (polar coordinates, etc.). The term
+   "model" is borrowed from its use in the well-known TIFF image format.
+3. Geographic coordinates &#8211; Real-valued coordinates given in degrees, aways given in the order
+   latitude, longitude.
+
+## What we mean by "mappings"
+
+The GVRS API uses the term "map" for naming methods that transform coordinates from one system
+to another. The verb "map" is borrowed from mathematics, where it is often used as a
+synonym for a function &#40;see [Wikipedia, "Map (mathematics)"](https://en.wikipedia.org/wiki/Map_(mathematics))&#41;.
+Here's an example of one pair of mapping method:
+
+    double []gridPoint = spec.mapGeographicToGrid(latitude, longitude);
+    double []geoPoint  = spec.mapGridToGeographic(gridPoint[0], gridPoint[1];
+
+The array returned by this method gives coordinate in the order row as gridPoint[0] and column as gridPoint[1].
+Even though grid cells are accessed by integral row and column indices, the return value for this method
+uses real-value coordinates to support interpolation or similar operations.
+
+Incidentally, the design of the API cited above turned out to be a bit of a mistake. For one thing, using
+arrays is error prone. It's easy to get confused as to which array index refers to which coordinate.
+In the upcomping release, a new set of mappings will be added (the old style will be deprecated):
+
+    GvrsGridPoint gridPoint = spec.mapGeographicToGridPoint(latitude, longitude);
+    GvrsGeoPoint  geoPoint  = spec.mapGridToGeoPoint(gridPoint);
+    System.out.println("row:    "+gridPoint.row);
+    System.out.println("column: "+gridPoint.column);
+
+## Geographic coordinates and datums
+Datums are a specialized topic in cartography. Because it is so critical to GIS applications,
+I will address it here briefly. At this time, the Gridfour project has not integrated any explicit support
+for datums in our geographic coordinate implementation. The GVRS API leaves it to the application
+developer to ensure that all geographic coordinates passed to the code are in a consistent datum.
+For GIS specialists, GVRS does support the specification of Well-Known-Text (WKT) as part of
+a file specification. In fact, the ETOPO1_comp.gvrs file includes a WKT metadata block. 
+
+
 
 # Conclusion
 Having covered the techniques used for reading a GVRS raster data store, we are
