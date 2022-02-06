@@ -19,7 +19,6 @@ is to extract the specification information from the file and create a new insta
 of the GvrsFileSpecification class.
 
 
-
 The code snippet below opens the ETOPO1 GVRS file that was introduced in the
 previous article.  It extracts a safe copy of the file-specification
 object, and uses it to print some descriptive information about the file.
@@ -119,22 +118,23 @@ the content from the example.
        Unit of Measure: m
 
 A GVRS Element contains two identifying strings: names, and labels.  The content of the
-mandatory _name_ field provides a unique identifier that can be used by applicaiton code
+mandatory _name_ field provides a unique identifier that can be used by application code
 to access elements in a GVRS file. In effect, the
 name field serves the same role as a variable name in a conventional program or Python script.
 And like variable names, their syntex is rigidly defined. They follow the same general rules
 as identifiers in mainstream programming languages.
-On the other hand, the _label_ field is intended for human consumption. A label is
-essentially an identifier intended for human use. They are arbitrary strings that can
-be used for display in user interfaces or printed reports. In the example above, I set my label
+On the other hand, the _label_ field is an arbitrary identifier intended for human use.
+Labels are encoded using the UTF-8, multilingual text standard and can include any
+character set or syntax a data architect desires. developer Thus they are suited for
+display in user interfaces or inclusion in printed reports. In the example above, I set my label
 to a German-language string in order to show that it could include a broader syntax than the
 name field. The character set for labels, and descriptions, is based on the UTF-8 encoding.
 Thus, I was able to specify a label with a text string using lowercase ö with a umlaut.
 Other users might prefer non-Western character sets.
 
-GVRS supports three basic data types: 16 and 32 bit integers, and single-precision floating
+GVRS supports three basic data types: 16-bit integers, 32-bit integers, and single-precision floating
 point values. The range of global elevation and ocean depths given in meters is small
-enough to fit comfortably into a 16-bit "Short" integer. 
+enough to fit comfortably into a 16-bit "short" integer. 
 
 I will be covering GVRS elements in more detail in a future article.
 
@@ -224,13 +224,14 @@ developer to ensure that all geographic coordinates passed to the code are in a 
 For GIS specialists, GVRS does support the specification of Well-Known-Text (WKT) as part of
 a file specification. In fact, the ETOPO1_comp.gvrs file includes a WKT metadata block. 
 
-# The GvrsElement readBlock API
+# The GvrsElement block-reading operations
 In the examples we've covered so far, data was read from the source raster one value at a time.
 Raster-based algorithms often require access to sets of adjacent data values.
-In such cases, processing can be streamlined by using the block-read operations provided
+In such cases, processing can be streamlined by using the block-reading operations provided
 by the GvrsElement classes.
 
-The read-block methods reduce the overhead required by multiple calls to the readValue
+The blocking methods fetch several data values in a single operation and thus
+reduce the overhead required by multiple calls to the readValue()
 method. Because they are reading data a block at a time, they allow the API to make
 more efficient use of the underlying data caches. They also result in a small reduction
 in the number of indexing computations required for data access.
@@ -285,14 +286,18 @@ The resulting image is shown below.
 ![Color-relief image derived from down-sampled ETOPO1](images/GvrsConcepts/ETOPO1_ds1.png)
 
 The results are disappointing. The unattractive speckles that appear in the image are an artifact of
-the way color is assigned to averaged values.  An average is a linear combination of data values.
-But the mapping from an real-valued elevation to a color assignment is non-linear. The color-assignment
-is particularly non-linear at the transition from water to land. And that is exactly where the
-speckle effect is most prominent.
+the way color is assigned to averaged values. An average is a linear combination of data values.
+But the mapping from an real-valued elevation to a color assignment is non-linear. 
+For the etopo1.cpt palette, the change in color value is particularly abrupt at the transition
+from water to land. In the logic above, a pixel taken near the coast combines 900 data values.
+Some of them represent depth samples. Some represent land. But the overall average can only be
+one or the other. The change in pixel color from shades of green to shades of bluish white is instantaneous.
 
 ## Improving the rendering
-We can improve the rendering by performing the color assigment on each individual value and
-then averaging the resulting RGB color components as shown in the code fragment below.
+To improve the appearance of the image, we need to blend colors in a more gradual manner.
+So rather than mapping the average elevation to a color, we map each of the 900 sample values
+to a color and then average the resulting RGB values. That treatment, which is shown in the code
+below, eliminates the speckles and softens the _sawtooth_ effect near the shore. 
 
     float[] block = zElement.readBlock(iRow, iCol, 30, 30);
     int rSum = 0;

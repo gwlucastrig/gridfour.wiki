@@ -30,7 +30,7 @@ We thought of a few potential uses for GVRS. We hope that our users will find
 many more:
 
 1. GVRS efficient caching mechanism and fast performance makes
-   it suitable in service-side applications that analyze data
+   it suitable in server-side applications that analyze data
    and create raster data products.
    
 2. GVRS data compression allows it to compactly store large data sets
@@ -113,7 +113,7 @@ to maintain simplicity by focusing on a core set of requirements
 and streamlining its API. That being said, we do not mean to imply that there
 is anything wrong with the NetCDF implementation. The Java source code for
 NetCDF is solid and well executed. In fact, NetCDF set the bar pretty high
-for the GVRS implementation. We are doing our best to live up to their standard. 
+for the GVRS implementation. We are doing our best to live up to that standard. 
 
 
 # Is GVRS a GIS Tool?
