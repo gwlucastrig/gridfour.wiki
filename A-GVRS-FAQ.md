@@ -167,7 +167,7 @@ In English, you may find it convenient to pronounce GVRS as "givers". It will be
 to hear what speakers of other languages come up with. 
 
 # What was the Gem93 project?
-We mentioned Gem93 on our main page, and we though you might be wondering what it was all about.
+We mentioned Gem93 on our main page. You may be wondering what it was all about.
 Gem93 was a software project that anticipated many of the features that
 are incorporated into GVRS. It implemented predictor-based data compression,
 tile-indexing, dynamic file-space management, and a data caching mechanism
