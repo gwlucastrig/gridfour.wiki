@@ -47,7 +47,7 @@ many more:
 
 # Why did you write the GVRS API?
 We started the GVRS project because we needed a good test platform for
-investigating new ways of performing non-lossy data compression
+investigating new ways of performing lossless data compression
 on numerical raster products. Although there were lots of platforms
 for working with raster data, none of them provided straightforward
 ways to integrate new data compression logic with the existing code. 
@@ -61,7 +61,7 @@ identifying interesting enhancements.
 
 # How well does the GVRS data compression work?
 GVRS implements data compression for two kinds of data: integers and floating-point values.
-In both case, the compression is _non-lossy_. In other words, the extracted
+In both case, the compression is _lossless_. In other words, the extracted
 output is an exact match for the input. The compression
 is also implemented as an on-demand feature. Data is compressed
 and decompressed a piece-at-a-time, so that an application does
