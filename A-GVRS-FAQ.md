@@ -72,7 +72,7 @@ As to how well it works... Integer data tends to compress quite well.
 In our tests with data from the Shuttle Topographic
 Radar Mission (SRTM), the GVRS compression logic between 1.25 and 2.3 bits per sample
 depending on the local terrain for the area studied. For more detail, see
-[Lossless Compression for Raster Data Using Optimal Predictors](https://gwlucastrig.github.io/gridfour/notes/CompressionUsingOptimalPredictors.html).
+[Lossless Compression for Raster Data Using Optimal Predictors](https://gwlucastrig.github.io/GridfourDocs/notes/CompressionUsingOptimalPredictors.html).
 
 Floating-point data presents a challenge for most data compression implementations. Let's take a look
 at how GVRS compares to two other compressed data formats: NetCDF and TIFF. GEBCO_2019
@@ -89,13 +89,13 @@ compare:
 | San Jacinto (TIFF)  | 24.09                |    16.42         |
 
 As you can see, the GVRS approach offers an improvement over both TIFF and NetCDF.
-Our technique is documented at [Lossless Compression for Floating Point Data](https://gwlucastrig.github.io/gridfour/notes/LosslessCompressionForFloatingPointData.html).
+Our technique is documented at [Lossless Compression for Floating Point Data](https://gwlucastrig.github.io/GridfourDocs/notes/LosslessCompressionForFloatingPointData.html).
 Of course, NetCDF is an actively supported data format. So, it wouldn't surprise us if they
 were able to leverage our work to improve their own results in the near future.
 
 # Is GVRS fast?
 We like to think so. You can read about our test results at
-[GVRS Performance for Data Reading, Writing, and Compression](https://gwlucastrig.github.io/gridfour/notes/GVRS_Performance.html).
+[GVRS Performance for Data Reading, Writing, and Compression](https://gwlucastrig.github.io/GridfourDocs/notes/GVRS_Performance.html).
 
 # Is GVRS intended to compete with NetCDF?  
 Not even close... NetCDF is a well-established, widely used raster 

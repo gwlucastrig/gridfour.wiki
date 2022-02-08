@@ -181,12 +181,12 @@ The code below shows an example in which we use the elevation and bathymetry dat
 ETOPO1 to create a color-coded image 720 pixels wide and 360 pixels high. For each pixel,
 we compute the average value for a block of data values 30 rows by 30 columns in size.
 In order to obtain a palette for mapping elevation values to color, we use a
-Color Palette Table (CPT) file named etopo1.cpt. The Color Palette Table format is
-supported by a number of applications. I obtained the etopo1.cpt file from
+Color Palette Table (CPT) file named ETOPO1.cpt. The Color Palette Table format is
+supported by a number of applications. I obtained the ETOPO1.cpt file from
 the [Soliton cpt-city website)[http://soliton.vm.bytemark.co.uk/pub/cpt-city/].
 The Gridfour software library provides a utility API for handling CPT files.
 
-    File paletteFile = new File("etopo1.cpt");
+    File paletteFile = new File("ETOPO1.cpt");
     CptReader cptReader = new CptReader();
     ColorPaletteTable cpt = cptReader.read(paletteFile);
     File file = new File("ETOPO1_comp.gvrs");
@@ -228,7 +228,7 @@ The resulting image is shown below.
 The results are disappointing. The unattractive speckles that appear in the image are an artifact of
 the way color is assigned to averaged values. An average is a linear combination of data values.
 But the mapping from a real-valued elevation to a color assignment is non-linear. 
-For the etopo1.cpt palette, the change in color value is particularly abrupt at the transition
+For the ETOPO1.cpt palette, the change in color value is particularly abrupt at the transition
 from water to land. In the logic above, a pixel taken near the coast combines 900 data values.
 Some of them represent depth samples. Some represent land. But the overall average can be only
 one or the other. The change in pixel color from shades of green to shades of bluish white is instantaneous.
