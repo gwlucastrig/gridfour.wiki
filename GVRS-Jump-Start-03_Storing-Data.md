@@ -133,9 +133,15 @@ method provided by file specification.
 
         long fileSize = outputFileRef.length();
         double bitsPerSymbol = (8.0 * fileSize) / (nRows * nColumns);
-        System.out.println("Resulting file size: " + fileSize);
-        System.out.println("Bits per symbol: " + bitsPerSymbol);
+        System.out.println("Resulting file size: " + fileSize + " bytes");
+        System.out.println("Bits per symbol:     " + bitsPerSymbol);
     }
 
+When the program runs, it creates a raster containing 250 thousand rows and columns.
+The data is stored as four-byte floating-point values (single precision floats).
+In general, floating-point data does not compress as readily as integer values
+&#40; see [Lossless Compression for Floating-Point Data](https://gwlucastrig.github.io/GridfourDocs/notes/LosslessCompressionForFloatingPointData.html) &#41;.
+But, in this case, the Gridfour compression reduces the data size by about half:
 
-
+    Resulting file size: 475272 bytes
+    Bits per symbol:     15.208704
