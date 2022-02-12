@@ -96,6 +96,8 @@ to grid cell at row 0, column 0 (in GVRS, grid cells are numbered starting at ze
 It also assigns the coordinates (1,1) to the grid cell in the last row and column of the
 raster.
 
+## An example of the GVRS API at work
+
 The example defines a function called f() which converts Cartesian xy coordinates
 to a value z = f(x,y).
 
@@ -140,11 +142,36 @@ method provided by file specification.
 When the program runs, it creates a raster containing 250 thousand rows and columns.
 The data is stored as four-byte floating-point values (single precision floats).
 In general, floating-point data does not compress as readily as integer values
-&#40; see [Lossless Compression for Floating-Point Data](https://gwlucastrig.github.io/GridfourDocs/notes/LosslessCompressionForFloatingPointData.html) &#41;.
+&#40;see [Lossless Compression for Floating-Point Data](https://gwlucastrig.github.io/GridfourDocs/notes/LosslessCompressionForFloatingPointData.html)&#41;.
 But, in this case, the Gridfour compression reduces the data size by about half:
 
     Resulting file size: 475272 bytes
     Bits per symbol:     15.208704
+
+### Metadata for GVRS elements
+The GVRS API features a number of classes and methods for supporting the
+addition of metadata to a GVRS file. I will cover metadata in a future article.
+But for now, there are three metadata parameters that are directly related to
+the operation of a Gridfour Raster Data Store. These optional parameters
+may be supplied when the GvrsElementSpecification is constructed. 
+
+|    Parameter     |                     Description                          |
+| ---------------- | -------------------------------------------------------- |
+| Minimum Value    | The minimum value allowed for data storage               |
+| Maximum Value    | The maximum value allowed for data storage               |
+| Fill Value       | Value assigned to grid cells that haven't been populated |
+
+These parameters may be supplied when a GVRS element specification is created.
+For example, the function f(x,y) used in the code fragment above produces
+values in the range -1.0 to 1.0.  The associated element specification could
+be constructed as:
+
+    elementSpec = new GvrsElementSpecificationFloat("z", -1f, 1f, Float.NaN);
+
+The min/max bounds specification can be used to prevent an application from storing
+out-of-range data when building a file. But their real value is that they
+provide applications accessing a GVRS file with information about the possible
+range of values for its content.
 
 ## Creating a temporary file with automatic clean up
 The example above created a persistent data file called "Example1.gvrs". In many cases,
@@ -163,9 +190,19 @@ approach:
 
      try (GvrsFile gvrsFile = new GvrsFile(500, 500, GvrsElementType.FLOAT)) {
        GvrsElement element = gvrsFile.getElement(0);
-	   element.writeValue(0, 1, 2021);
+       element.writeValue(0, 1, 2021);
      }catch(IOException ioex){
        
      }
 
+#Conclusion
+This introduction to the data-storage elements for a GVRS file provides
+a starting place for developers using the API. A longer, more detailed
+discussion of a storing data with the GVRS is available in a related article
+[How to Package Data Using the GVRS Library](https://github.com/gwlucastrig/gridfour/wiki/How-to-Package-Data-Using-the-GVRS-Library).
+Additional concepts related to data storage are described in the Javadoc for
+the GVRS API.
+
+Future articles will discuss the use of metadata in GVRS files and
+will elaborate on the various data types supported by GvrsElements.
 
