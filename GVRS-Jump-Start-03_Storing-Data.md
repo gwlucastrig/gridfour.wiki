@@ -1,5 +1,3 @@
-**Under Construction: Additional content coming soon**
-
 # Introduction
 The previous two articles in this series discussed how to read data from GVRS files. This article will
 build on the concepts introduced in those articles and use them to explore how to write a GVRS file.
@@ -164,7 +162,8 @@ may be supplied when the GvrsElementSpecification is constructed.
 These parameters may be supplied when a GVRS element specification is created.
 For example, the function f(x,y) used in the code fragment above produces
 values in the range -1.0 to 1.0.  The associated element specification could
-be constructed as:
+be supplied using the following constructor which takes, in order, minumum
+value (-1), maximum value (1.0), and the fill value (the floating-point not-a-number).
 
     elementSpec = new GvrsElementSpecificationFloat("z", -1f, 1f, Float.NaN);
 
