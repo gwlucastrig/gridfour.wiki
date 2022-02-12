@@ -145,3 +145,27 @@ But, in this case, the Gridfour compression reduces the data size by about half:
 
     Resulting file size: 475272 bytes
     Bits per symbol:     15.208704
+
+## Creating a temporary file with automatic clean up
+The example above created a persistent data file called "Example1.gvrs". In many cases,
+an application doesn't need to keep the file once it finishes processing.
+If the only purpose for using the backing file is to manage memory, the GVRS API
+offers a shortcut constructor:
+
+    GvrsFile gvrsFile = new GvrsFile(fileSpec)
+
+When the alternate constructor is supplied, GVRS will delete the temporary file when it
+is closed.
+
+In some cases, an application might not even require the degree of control
+provided by the GvrsFileSpecification.  In that case, it can use the following
+approach:
+
+     try (GvrsFile gvrsFile = new GvrsFile(500, 500, GvrsElementType.FLOAT)) {
+       GvrsElement element = gvrsFile.getElement(0);
+	   element.writeValue(0, 1, 2021);
+     }catch(IOException ioex){
+       
+     }
+
+
