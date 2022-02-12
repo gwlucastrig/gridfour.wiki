@@ -33,7 +33,7 @@ In fact, GVRS files can even be shared across systems to provide data to differe
 So behind every Gridfour Virtual Raster Store, there is a file. Creating that file isn't a goal
 in of itself.  It's just the way GVRS gets the job done.
 
-# Create a Gridfour Virtual Raster Store
+# Creating a Gridfour Virtual Raster Store
 
 Writing a GVRS file-backed data store is a 3 step process:
 
@@ -146,7 +146,7 @@ But, in this case, the Gridfour compression reduces the data size by about half:
     Resulting file size: 475272 bytes
     Bits per symbol:     15.208704
 
-### Metadata for GVRS elements
+## Metadata for GVRS elements
 The GVRS API features a number of classes and methods for supporting the
 addition of metadata to a GVRS file. I will cover metadata in a future article.
 But for now, there are three metadata parameters that are directly related to
