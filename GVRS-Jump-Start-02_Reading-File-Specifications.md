@@ -290,23 +290,21 @@ At the present time, GVRS defines three separate coordinate systems:
 The GVRS API uses the term "map" for naming methods that transform coordinates from one system
 to another. The verb "map" is borrowed from mathematics, where it is often used as a
 synonym for a function &#40;see [Wikipedia, "Map (mathematics)"](https://en.wikipedia.org/wiki/Map_(mathematics))&#41;.
-Here's an example of one pair of mapping method:
-
-    double []gridPoint = spec.mapGeographicToGrid(latitude, longitude);
-    double []geoPoint  = spec.mapGridToGeographic(gridPoint[0], gridPoint[1];
-
-The array returned by this method gives coordinate in the order row as gridPoint[0] and column as gridPoint[1].
-Even though grid cells are accessed by integral row and column indices, the return value for this method
-uses real-value coordinates to support interpolation or similar operations.
-
-Incidentally, the design of the API cited above turned out to be a bit of a mistake. For one thing, using
-arrays is error prone. It's easy to get confused as to which array index refers to which coordinate.
-In the upcomping release, a new set of mappings will be added (the old style will be deprecated):
+Here's an example of one pair of mapping methods:
 
     GvrsGridPoint gridPoint = spec.mapGeographicToGridPoint(latitude, longitude);
-    GvrsGeoPoint  geoPoint  = spec.mapGridToGeoPoint(gridPoint);
-    System.out.println("row:    "+gridPoint.row);
-    System.out.println("column: "+gridPoint.column);
+    GvrsGeoPoint  geoPoint  = spec.mapGridToGeoPoint(gridPoint.getRow(), gridPoint.getColumn());
+
+Even though grid cells are accessed by integral row and column indices, the row and column values
+stored in the GvrsGridPoint instance use real-valued coordinates to support interpolation or similar operations.
+The GvrsGridPoint has variations for obtaining either real or integer values.
+
+    GvrsGridPoint gridPoint = spec.mapGeographicToGridPoint(latitude, longitude);
+    double row     = gridPoint.getRow();
+    double column  = gridPoint.getColumn();
+    int    iRow    = gridPoint.getIntegerRow();      // (int)(row+0.5)
+    int    iColumn = gridPoint.getIntegerColumn();   // (int)(column+0.5)
+
 
 ## Geographic coordinates and datums
 Datums are a specialized topic in cartography. Because it is so critical to GIS applications,

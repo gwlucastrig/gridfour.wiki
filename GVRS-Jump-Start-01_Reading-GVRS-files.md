@@ -126,20 +126,20 @@ coordinates (latitude and longitude).  To create some sample data, I populated
 a set of Place objects with some arbitrarily chosen locations:
 
     static Place[] places = {
-        new Place("Auckland, NZ",             -36.84,     174.74),
-        new Place("Coachella, US",             33.6811,  -116.1744),
-        new Place("Danbury, US",               41.386,    -73.482),
-        new Place("Denver, US",                39.7392,  -104.985),
-        new Place("La Ciudad de México, MX",   19.4450,   -99.1335),
-        new Place("La Paz, Bolivia",          -16.4945,   -68.1389),
-        new Place("Mauna Kea, US",             19.82093, -155.46814),
-        new Place("McMurdo Stn., Antarctica", -77.85033,  166.69187),
-        new Place("Nantes, France",            47.218,     -1.5528),
-        new Place("Pontypridd, Wales",         51.59406,   -3.32126),
-        new Place("Québec, QC, Canada",        46.81224,  -71.20520),
-        new Place("Sioux Falls, US",           43.56753,  -96.7245),
-        new Place("Suzhou, CN",                31.3347,   120.629),
-        new Place("Zürich, CH",                47.38,       8.543)
+        new Place("Auckland, NZ",                 -36.84,     174.74),
+        new Place("Coachella, California, US",     33.6811,  -116.1744),
+        new Place("Danbury, Connecticut, US",      41.386,    -73.482),
+        new Place("Denver, Colorado, US",          39.7392,  -104.985),
+        new Place("La Ciudad de México, MX",       19.4450,   -99.1335),
+        new Place("La Paz, Bolivia",              -16.4945,   -68.1389),
+        new Place("Mauna Kea, US",                 19.82093, -155.46814),
+        new Place("McMurdo Station., Antarctica", -77.85033,  166.69187),
+        new Place("Nantes, France",                47.218,     -1.5528),
+        new Place("Pontypridd, Wales",             51.59406,   -3.32126),
+        new Place("Québec, QC, Canada",            46.81224,  -71.20520),
+        new Place("Sioux Falls, South Dakota, US", 43.56753,  -96.7245),
+        new Place("Suzhou, CN",                    31.3347,   120.629),
+        new Place("Zürich, CH",                    47.38,       8.543)
     };
 
 GVRS is not a Geographic Information System (GIS), but GVRS is useful for processing geophysical
@@ -152,34 +152,34 @@ geographic coordinates in the order latitude followed by longitude.
 
     try (GvrsFile gvrs = new GvrsFile(file, "r")) {
         GvrsElement zElement = gvrs.getElement("z");
-        double[] grid;
+        GvrsGridPoint grid;
         for (Place place : places) {
-            grid = gvrs.mapGeographicToGrid(place.latitude, place.longitude);
-            int row = (int) (grid[0] + 0.5);
-            int column = (int) (grid[1] + 0.5);
-            float z = zElement.readValue(row, column);
-            System.out.format("%-25s %7.2f,  %7.2f, %12.1f%n",
+            grid       = gvrs.mapGeographicToGridPoint(place.latitude, place.longitude);
+            int row    = grid.getIntegerRow();
+            int column = grid.getIntegerColumn();
+            float z    = zElement.readValue(row, column);
+            System.out.format("%-30s %7.2f,  %7.2f, %12.1f%n",
               place.name, place.latitude, place.longitude, z);
         }
     }
 
 The results are shown below (and, yes, the the town of Coachella California really is below sea level). 
  
-    Name                          Lat         Lon       Elevation (m)
-    Auckland, NZ                -36.840,    174.740,         15.0
-    Coachella, US                33.681,   -116.174,        -22.0
-    Danbury, US                  41.386,    -73.482,        154.0
-    Denver, US                   39.739,   -104.985,       1602.0
-    La Ciudad de México, MX      19.445,    -99.134,       2240.0
-    La Paz, Bolivia             -16.495,    -68.139,       3749.0
-    Mauna Kea, US                19.821,   -155.468,       4044.0
-    McMurdo Stn., Antarctica    -77.850,    166.692,         31.0
-    Nantes, France               47.218,     -1.553,         22.0
-    Pontypridd, Wales            51.594,     -3.321,        129.0
-    Québec, QC, Canada           46.812,    -71.205,         28.0
-    Sioux Falls, US              43.568,    -96.725,        428.0
-    Suzhou, CN                   31.335,    120.629,          5.0
-    Zürich, CH                   47.380,      8.543,        435.0
+    Name                              Lat         Lon       Elevation (m)
+    Auckland, NZ                    -36.840,    174.740,         15.0
+    Coachella, California, US        33.681,   -116.174,        -22.0
+    Danbury, Connecticut, US         41.386,    -73.482,        154.0
+    Denver, Colorado, US             39.739,   -104.985,       1602.0
+    La Ciudad de México, MX          19.445,    -99.134,       2240.0
+    La Paz, Bolivia                 -16.495,    -68.139,       3749.0
+    Mauna Kea, US                    19.821,   -155.468,       4044.0
+    McMurdo Station, Antarctica     -77.850,    166.692,         31.0
+    Nantes, France                   47.218,     -1.553,         22.0
+    Pontypridd, Wales                51.594,     -3.321,        129.0
+    Québec, QC, Canada               46.812,    -71.205,         28.0
+    Sioux Falls, South Dakota, US    43.568,    -96.725,        428.0
+    Suzhou, CN                       31.335,    120.629,          5.0
+    Zürich, CH                       47.380,      8.543,        435.0
 
 
 ## Look-up operations using interpolation ##
@@ -199,12 +199,12 @@ and latitude (e.g. the y coordinate) second.
 
     GvrsElement zElement = gvrs.getElement("z");
     GvrsInterpolatorBSpline interpolator = new GvrsInterpolatorBSpline(zElement);
-    double[] grid;
+    GvrsGridPoint grid;
     for (Place place : places) {
         double zInterp = interpolator.z(place.longitude, place.latitude);
-        grid = gvrs.mapGeographicToGrid(place.latitude, place.longitude);
-        System.out.format("%-25s %9.2f,  %9.2f, %12.1f%n",
-          place.name, grid[0], grid[1], zInterp);
+        grid           = gvrs.mapGeographicToGridPoint(place.latitude, place.longitude);
+        System.out.format("%-30s %9.2f,  %9.2f, %12.1f%n",
+          place.name, grid.getRow(), grid.getColumn(), zInterp);
     }
 
 The table below shows the results. Rather than showing latitude and longitude
@@ -212,21 +212,21 @@ for the place names, it presents the computed grid coordinates.
 As we might expect, none of them are exact matches for row and column values.
  
 
-    Name                           Row      Column      Elevation (m)
-    Auckland, NZ                3189.10,   21283.90,         15.2
-    Coachella, US               7420.37,    3829.04,        -20.9
-    Danbury, US                 7882.66,    6390.58,        162.0
-    Denver, US                  7783.85,    4500.40,       1607.2
-    La Ciudad de México, MX     6566.20,    4851.49,       2238.9
-    La Paz, Bolivia             4409.83,    6711.17,       3762.1
-    Mauna Kea, US               6588.76,    1471.41,       3946.8
-    McMurdo Stn., Antarctica     728.48,   20801.01,         83.5
-    Nantes, France              8232.58,   10706.33,         15.4
-    Pontypridd, Wales           8495.14,   10600.22,        142.3
-    Québec, QC, Canada          8208.23,    6527.19,         23.9
-    Sioux Falls, US             8013.55,    4996.03,        428.3
-    Suzhou, CN                  7279.58,   18037.24,          6.1
-    Zürich, CH                  8242.30,   11312.08,        459.1
+    Name                              Row      Column      Elevation (m)
+    Auckland, NZ                     3189.10,   21283.90,         15.2
+    Coachella, California, US        7420.37,    3829.04,        -20.9
+    Danbury, Connecticut, US         7882.66,    6390.58,        162.0
+    Denver, Colorado, US             7783.85,    4500.40,       1607.2
+    La Ciudad de México, MX          6566.20,    4851.49,       2238.9
+    La Paz, Bolivia                  4409.83,    6711.17,       3762.1
+    Mauna Kea, US                    6588.76,    1471.41,       3946.8
+    McMurdo Station, Antarctica       728.48,   20801.01,         83.5
+    Nantes, France                   8232.58,   10706.33,         15.4
+    Pontypridd, Wales                8495.14,   10600.22,        142.3
+    Québec, QC, Canada               8208.23,    6527.19,         23.9
+    Sioux Falls, South Dakota, US    8013.55,    4996.03,        428.3
+    Suzhou, CN                       7279.58,   18037.24,          6.1
+    Zürich, CH                       8242.30,   11312.08,        459.1
 
 
 ## The value of interpolation ##
