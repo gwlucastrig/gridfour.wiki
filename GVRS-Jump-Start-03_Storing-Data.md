@@ -117,14 +117,14 @@ method provided by file specification.
 
         // establish the domain of the grid by assigning coordinates
         // to the first grid point (0, 0) and last grid point(nRow-1, nColumn-1)
-        fileSpec.setCartesianCoordinates(-1.0, -1.0, 1.0, 1.0);
+        fileSpec.setCartesianCoordinates(-1.0, -1.0, 1.0, 1.0); // sets model to Cartesian coordinates
         File outputFileRef = new File("Example1.gvrs");
         try (GvrsFile gvrsFile = new GvrsFile(outputFileRef, fileSpec)) {
           GvrsElement zElement = gvrsFile.getElement("z");
           for (int iRow = 0; iRow < nRows; iRow++) {
             for (int iCol = 0; iCol < nColumns; iCol++) {
-              double[] xy = fileSpec.mapGridToCartesian(iRow, iCol);
-              double z = f(xy[0], xy[1]);
+              GvrsModelPoint xy = fileSpec.mapGridToModelPoint(iRow, iCol);
+              double z = f(xy.getX(), xy.getY());
               zElement.writeValue(iRow, iCol, (float) z);
             }
           }
@@ -137,7 +137,7 @@ method provided by file specification.
         System.out.println("Bits per symbol:     " + bitsPerSymbol);
     }
 
-When the program runs, it creates a raster containing 250 thousand rows and columns.
+When the program runs, it creates a raster containing 250 thousand grid cells (500 rows, 500 columns).
 The data is stored as four-byte floating-point values (single precision floats).
 In general, floating-point data does not compress as readily as integer values
 &#40;see [Lossless Compression for Floating-Point Data](https://gwlucastrig.github.io/GridfourDocs/notes/LosslessCompressionForFloatingPointData.html)&#41;.
@@ -168,9 +168,10 @@ value (-1), maximum value (1.0), and the fill value (the floating-point not-a-nu
     elementSpec = new GvrsElementSpecificationFloat("z", -1f, 1f, Float.NaN);
 
 The min/max bounds specification can be used to prevent an application from storing
-out-of-range data when building a file. But their real value is that they
+out-of-range data when building a file. But their true usefulness is that they
 provide applications accessing a GVRS file with information about the possible
-range of values for its content.
+range of values for its content. That information can be used when setting up palettes,
+designing processing logic, etc.
 
 ## Creating a temporary file with automatic clean up
 The example above created a persistent data file called "Example1.gvrs". In many cases,
