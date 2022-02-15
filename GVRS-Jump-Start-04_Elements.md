@@ -1,0 +1,73 @@
+
+** Under construction:  more content coming soon **
+
+# Introduction
+
+The GvrsElement classes provide the primary accessess point for moving data in and out
+of a Gridfour Raster Data Store. In GVRS, the term _element_ is used to describe
+the collection of individual data values assigned to each cell in a raster grid.
+Each cell in the grid is essentially a tuple consisting of one or more elements.
+Although these tuples may contain a mix of data types, the structure of the tuple
+is defined consistently across all grid cells. This structure is established
+when a GVRS data store is created through the use of the GvrsFileSpecification
+class and the GvrsElementSpecification family of classes.
+
+Although the primary function of a GvrsElement instance is to transfer data
+between an application and the GVRS storage space, elements also provide
+a set of metadata properties. This metadata is intended to support operations
+related to the use, display, and interpretation of the elements they describe.
+
+In general, the GVRS API defines to categories of metadata:
+
+1. _Functional_ metadata provides information to support data-processing operations
+2. _Descriptive_ metadata provides information to support user-based operations
+   including documentation, display, and report generation.
+   
+The metadata properties provided by GvrsElement classes are given in the table below.
+
+| Property        |    Type          | Description                                                                      |
+|-----------------|------------------|----------------------------------------------------------------------------------|
+| Name            | String (ASCII)   | Functional: A unique identifier that allows software to find and access elements |
+| DataType        | GvrsElementType  | Functional: Indicates the kind of data stored in an element                      |
+| Min, Max Value  | Numeric          | Functional: Indicates the range of values for an element                         |
+| Fill Value      | Numeric          | Functional: The value assigned to data cells that are not otherwise populated    |
+| Label           | String (UTF-8)   | Descriptive: A unique identifier intended for user interfaces and reports        |
+| Description     | String (UTF-8)   | Descriptive: Free-form explanatory text                                          |
+| Unit of Measure | String (ASCII)   | Descriptive, potentially functional: Unit of measure for data element            |
+
+All the descriptive metadata properties listed in the table are optional. Minimum, maximum, and fill values are
+always available though some applications may allow the GVRS library to supply default values when elements are
+constructed.
+
+The numeric data types include signed short integers (16 bit integers), signed integers (32 bit integers), and
+single-precision floating-point values (32 bit, IEEE-754 standard floating point values).  An additional, hybrid
+type called the _integer-coded float_ is also available.
+
+## The element name
+
+The name property serves as a kind of identifying key for a GVRS element. The previous articles
+in this _Jump Start_ series showed examples of a name string being used to obtain a GvrsElement
+instance from a GvrsFile object. Because the name property is intended to be used by software,
+it uses a simple syntax based on a limited character set:
+
+1. Names begin with an ASCII letter (upper or lower case)
+2. Subsequent characters may be any combination of letters, digits, or underscores
+3. The maximum length of a name string is 32 characters.
+
+The syntax for the name property is similar to that of _identifiers_ used in most computer
+languages, though it is somewhat more restricted. This approach was taken to ensure portability
+across languages. For example, the underscore cannot be
+used as a leading character because languages such as Python may assign special meanings
+to variables that have names starting with underscores. Also, the maximum length of names
+is set to a specific value, 32, to facilitate their use as attributes (fields) in relational database tables.
+
+## The element label and description properties
+While the name property is intended for software, the label property is intended for human beings.
+Both are intended to be used as unique identifiers for data elements.
+But the text for a label can be whatever the products author chooses, in whatever language or character set
+he prefers.  For practical purposes, it is usually better to use short strings for labels.
+But the GVRS API does not enforce any limit on their length.
+
+The description property is intended to give somewhat longer explanatory text telling
+the user what the data in the associated element means or represents.
+
