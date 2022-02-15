@@ -37,7 +37,7 @@ The metadata properties provided by GvrsElement classes are given in the table b
 | Unit of Measure | String (ASCII)   | Descriptive, potentially functional: Unit of measure for data element            |
 
 All the descriptive metadata properties listed in the table are optional. Minimum, maximum, and fill values are
-always available though some applications may allow the GVRS library to supply default values when elements are
+always available. Some applications may depend on the default values supplied by the GVRS API when elements are
 constructed.
 
 The numeric data types include signed short integers (16 bit integers), signed integers (32 bit integers), and
