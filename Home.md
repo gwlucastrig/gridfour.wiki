@@ -26,9 +26,10 @@ even to articles that tell how to extract data from public information sources i
 GeoTIFF and NetCDF.
 
 ## Builds and Dependencies
-The Gridfour Core module has no external depencies beyond the Java API.  Gridfour binaries (Jar files)
-are now available from the Maven Central Repository of your choice.  Our latest version 1.0.1 is available
-as GridfourCore-1.0.1.jar. To include Gridfour as a dependency in a Maven pom.xml, you may use the following specification:
+The Gridfour Core module is built under Java 8 and has no external depencies beyond the Java standard API.
+Gridfour binaries (Jar files) are now available from the Maven Central Repository of your choice.
+Our latest version, 1.0.1, is available as GridfourCore-1.0.1.jar. To include Gridfour as a dependency
+in a Maven pom.xml, you may use the following specification:
 
     <!-- https://mvnrepository.com/artifact/org.gridfour/GridfourCore -->
     <dependency>
