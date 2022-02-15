@@ -1,9 +1,9 @@
 
-** Under construction:  more content coming soon **
+** Under construction: Corrections and more content coming soon **
 
 # Introduction
 
-The GvrsElement classes provide the primary accessess point for moving data in and out
+The GvrsElement classes provide the primary access point for moving data in and out
 of a Gridfour Raster Data Store. In GVRS, the term _element_ is used to describe
 the collection of individual data values assigned to each cell in a raster grid.
 Each cell in the grid is essentially a tuple consisting of one or more elements.
@@ -13,9 +13,10 @@ when a GVRS data store is created through the use of the GvrsFileSpecification
 class and the GvrsElementSpecification family of classes.
 
 Although the primary function of a GvrsElement instance is to transfer data
-between an application and the GVRS storage space, elements also provide
+between an application and the GVRS storage space, GvrsElement also provides
 a set of metadata properties. This metadata is intended to support operations
-related to the use, display, and interpretation of the elements they describe.
+related to the use, display, and interpretation of the elements
+with which they are associated.
 
 In general, the GVRS API defines to categories of metadata:
 
