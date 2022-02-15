@@ -27,8 +27,8 @@ GeoTIFF and NetCDF.
 
 ## Builds and Dependencies
 The Gridfour Core module has no external depencies beyond the Java API.  Gridfour binaries (Jar files)
-are now available from the Maven Central Repository of your choice.  To include Gridfour
-in a maven build, you may use the following specification:
+are now available from the Maven Central Repository of your choice.  Our latest version 1.0.1 is available
+as GridfourCore-1.0.1.jar. To include Gridfour as a dependency in a Maven pom.xml, you may use the following specification:
 
     <!-- https://mvnrepository.com/artifact/org.gridfour/GridfourCore -->
     <dependency>
@@ -36,4 +36,3 @@ in a maven build, you may use the following specification:
         <artifactId>GridfourCore</artifactId>
         <version>1.0.1</version>
     </dependency>
-
