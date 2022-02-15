@@ -24,3 +24,16 @@ Users Notes page that assists you in working with raster data.  Our notes pages 
 everything from data-compression algorithms for raster products, to rendering techniques, and
 even to articles that tell how to extract data from public information sources in formats such as
 GeoTIFF and NetCDF.
+
+## Builds and Dependencies
+The Gridfour Core module has no external depencies beyond the Java API.  Gridfour binaries (Jar files)
+are now available from the Maven Central Repository of your choice.  To include Gridfour
+in a maven build, you may use the following specification:
+
+    &#60;!-- https://mvnrepository.com/artifact/org.gridfour/GridfourCore --&#62;
+    &#60;dependency&#62;
+        &#60;groupId&#62;org.gridfour&#60;/groupId&#62;
+        &#60;artifactId&#62;GridfourCore&#60;/artifactId&#62;
+        &#60;version&#62;1.0.1&#60;/version&#62;
+    &#60;/dependency&#62;
+
