@@ -78,10 +78,12 @@ it uses a simple syntax based on a limited character set:
 
 The syntax for the name property is similar to that of _identifiers_ used in most computer
 languages, though it is somewhat more restricted. This approach was taken to ensure portability
-across languages. For example, the underscore cannot be
+across languages. For example, even though languages such as Java and C# permit the use of the
+underscore as the first character in a variable name, GVRS does not. The underscore cannot be
 used as a leading character because languages such as Python may assign special meanings
-to variables that have names starting with underscores. Also, the maximum length of names
-is set to a specific value, 32, to facilitate their use as attributes (fields) in relational database tables.
+to variables that have names starting with underscores. So, to support portability across
+languages, GVRS implements the rule that names begin with a letter.  GVRS also sets the maximum length of names
+to a specific size, 32, to facilitate their use as attributes (fields) in relational database tables.
 
 ## The element label and description properties
 While the name property is intended for software, the label property is intended for human beings.
