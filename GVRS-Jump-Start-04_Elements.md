@@ -1,5 +1,5 @@
 
-** Under construction: Corrections and more content coming soon **
+**Under construction: Corrections and more content coming soon**
 
 # Introduction
 
