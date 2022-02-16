@@ -12,6 +12,27 @@ is defined consistently across all grid cells. This structure is established
 when a GVRS data store is created through the use of the GvrsFileSpecification
 class and the GvrsElementSpecification family of classes.
 
+The previous article in this series showed how to create a GvrsFile containing
+a single element.  The following code fragment provides an example of how
+we might create a GVRS specification containing three elements.  The first,
+named "elevation", would give elevation above mean sea level. The second element,
+"accuracy", would give an estimated accuracy for each associated elevation value. And the third,
+"source", would give an integer value indicating a data source or processing method for the associated
+elevation value.
+
+    GvrsElementSpecification zElv = new GvrsElementSpecificationFloat("elevation");
+    GvrsElementSpecification zAcc = new GvrsElementSpecificationFloat("accuracy";
+    GvrsElementSpecification zSrc = new GvrsElementSpecificationInt(  "source");
+
+    GvrsFileSpecification fileSpec = new GvrsFileSpecification(1000, 1000);
+    fileSpec.addElementSpecification(zElv);
+    fileSpec.addElementSpecification(zAcc);
+    fileSpec.addElementSpecification(zSrc);
+
+    File fileRef      = new File("Example.gvrs");
+    GvrsFile testFile = new GvrsFile(fileRef, fileSpec);
+
+# Metadata for elements
 Although the primary function of a GvrsElement instance is to transfer data
 between an application and the GVRS storage space, GvrsElement also provides
 a set of metadata properties. This metadata is intended to support operations
@@ -71,4 +92,40 @@ But the GVRS API does not enforce any limit on their length.
 
 The description property is intended to give somewhat longer explanatory text telling
 the user what the data in the associated element means or represents.
+
+## An expanded example
+
+Let's expand the code example from above to include additional metadata elements,
+The GVRS API implements default values for the range-of-value and fill-value parameters,
+but they can also be established when a GvrsElementSpecification is constructed.
+In the example below, we will treat the element named "elevation" as giving elevation
+above mean sea level in meters. Elevations can range from nearly 11000 meters in the
+Challenger Deep to 8848 at the peak of Mount Everest. The fill value for elevation
+is set to "not a number" to indicate no-data values for non-populated raster cells.
+The element labels and descriptions are specified in Portuguese rather than English just
+to reinforce the idea that element names and labels are distinct parameters.
+
+    GvrsElementSpecification zElv, zAcc, zSrc;
+
+    zElv = new GvrsElementSpecificationFloat("elevation", -11000F, 8848F, Float.NaN);
+    zAcc = new GvrsElementSpecificationFloat("accuracy",     -10F,   10F, Float.NaN);
+    zSrc = new GvrsElementSpecificationInt(  "source",         0,     5,  Integer.MIN_VALUE);
+
+    zElv.setUnitOfMeasure("m"); // metres
+    zAcc.setUnitOfMeasure("m"); // metres
+    zSrc.setUnitOfMeasure("");  // unitless
+    
+    zElv.setLabel("Elevação");
+    zElv.setDescription("Elevação em metros sobre o nível médio do mar");
+    
+    zAcc.setLabel("Exatidão");
+    zSrc.setLabel("Origem ou método");
+    
+    GvrsFileSpecification fileSpec = new GvrsFileSpecification(1000, 1000);
+    fileSpec.addElementSpecification(zElv);
+    fileSpec.addElementSpecification(zAcc);
+    fileSpec.addElementSpecification(zSrc);
+
+    File fileRef = new File("Example.gvrs");
+    GvrsFile testFile = new GvrsFile(fileRef, fileSpec);
 
