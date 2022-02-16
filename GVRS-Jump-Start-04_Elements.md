@@ -100,19 +100,19 @@ The GVRS API implements default values for the range-of-value and fill-value par
 but they can also be established when a GvrsElementSpecification is constructed.
 In the example below, we will treat the element named "elevation" as giving elevation
 above mean sea level in meters. Elevations can range from nearly 11000 meters in the
-Challenger Deep to 8848 at the peak of Mount Everest. The fill value for elevation
+Challenger Deep to 8848.86 meters at the peak of Mount Everest. The fill value for elevation
 is set to "not a number" to indicate no-data values for non-populated raster cells.
 The element labels and descriptions are specified in Portuguese rather than English just
 to reinforce the idea that element names and labels are distinct parameters.
 
     GvrsElementSpecification zElv, zAcc, zSrc;
 
-    zElv = new GvrsElementSpecificationFloat("elevation", -11000F, 8848F, Float.NaN);
-    zAcc = new GvrsElementSpecificationFloat("accuracy",     -10F,   10F, Float.NaN);
-    zSrc = new GvrsElementSpecificationInt(  "source",         0,     5,  Integer.MIN_VALUE);
+    zElv = new GvrsElementSpecificationFloat("elevation", -11000F, 8848.86F, Float.NaN);
+    zAcc = new GvrsElementSpecificationFloat("accuracy",     -10F,   10F,    Float.NaN);
+    zSrc = new GvrsElementSpecificationInt(  "source",         0,     5,     Integer.MIN_VALUE);
 
-    zElv.setUnitOfMeasure("m"); // metres
-    zAcc.setUnitOfMeasure("m"); // metres
+    zElv.setUnitOfMeasure("m"); // meters
+    zAcc.setUnitOfMeasure("m"); // meters
     zSrc.setUnitOfMeasure("");  // unitless
     
     zElv.setLabel("Elevação");
@@ -129,3 +129,33 @@ to reinforce the idea that element names and labels are distinct parameters.
     File fileRef = new File("Example.gvrs");
     GvrsFile testFile = new GvrsFile(fileRef, fileSpec);
 
+## What the "fill" value means
+
+In practice, you may think of the fill value as playing two roles. Some applications
+may treat it as a "no-data" value. That was basically the implication in the example above.
+Other applications may treat it as a "default" value or something meaningful.  For example,
+consider a raster data set that gives terrestrial elevation but treats all ocean locations
+as having "zero elevation".  In such a case, a grid cell with a value of zero is not
+merely a default or no-data value. It actually provides information about the surface
+at the associated point.
+
+Here's an example constructor for a terrestrial elevation data set
+
+    zTerrain = new GvrsElementSpecificationShort("terrestrial_elevation",  0, 8848F, 0);  
+
+## Future work on the unit of measure specification
+At present, the GVRS API does not enforce any particular syntax for unit of measure
+specifications. In order to ensure the greatest potential usefulness and protability of your data,
+you would do well to always specify units of measure in internationally accepted standards.
+The ideal way to do this would be through a dedicated API such as the 
+[Java Units of Measurement API &#40;JSR 385&#41;](https://unitsofmeasurement.github.io/unit-api/).
+
+One of the guiding principles in the implementation of the Gridfour Core library (of which GVRS is a part)
+is that it does not introduce 3rd party software dependencies beyond the standard Java API.
+However, in future work on the Gridfour Demo library, we may include examples that apply the Units of Measure API
+to illustrate its use.
+
+# Conclusion
+In application code, GvrsElements do double duty. They provide a way of accessing data,
+and they provide a way of indicating how that data can be used. Additional details on the
+use of elements is available through the Javadoc included with the Gridfour source code.
