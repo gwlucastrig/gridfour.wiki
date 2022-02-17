@@ -20,6 +20,7 @@ named "elevation", would give elevation above mean sea level. The second element
 "source", would give an integer value indicating a data source or processing method for the associated
 elevation value.
 
+```
     GvrsElementSpecification zElv = new GvrsElementSpecificationFloat("elevation");
     GvrsElementSpecification zAcc = new GvrsElementSpecificationFloat("accuracy";
     GvrsElementSpecification zSrc = new GvrsElementSpecificationInt(  "source");
@@ -31,6 +32,7 @@ elevation value.
 
     File fileRef      = new File("Example.gvrs");
     GvrsFile testFile = new GvrsFile(fileRef, fileSpec);
+```
 
 # Metadata for elements
 Although the primary function of a GvrsElement instance is to transfer data
@@ -106,6 +108,7 @@ Challenger Deep to 8848.86 meters at the peak of Mount Everest. The fill value f
 is set to "not a number" to indicate no-data values for non-populated raster cells.
 The element labels and descriptions are specified in Portuguese rather than English just
 to reinforce the idea that element names and labels are distinct parameters.
+```
 
     GvrsElementSpecification zElv, zAcc, zSrc;
 
@@ -130,6 +133,7 @@ to reinforce the idea that element names and labels are distinct parameters.
 
     File fileRef = new File("Example.gvrs");
     GvrsFile testFile = new GvrsFile(fileRef, fileSpec);
+```
 
 ## What the "fill" value means
 
@@ -141,9 +145,9 @@ as having "zero elevation".  In such a case, a grid cell with a value of zero is
 merely a default or no-data value. It actually provides information about the surface
 at the associated point.
 
-Here's an example constructor for a terrestrial elevation data set
+Here's an example constructor for a terrestrial elevation data set:
 
-    zTerrain = new GvrsElementSpecificationShort("terrestrial_elevation",  0, 8848F, 0);  
+    zTerrain = new GvrsElementSpecificationShort("terrestrial_elevation",  0, 8848, 0);  
 
 ## Future work on the unit of measure specification
 At present, the GVRS API does not enforce any particular syntax for unit of measure
