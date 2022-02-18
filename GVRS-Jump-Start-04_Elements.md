@@ -169,8 +169,8 @@ Here's an example constructor for a terrestrial elevation data set:
 
     zTerrain = new GvrsElementSpecificationShort("terrestrial_elevation",  0, 8848, 0);  
 
-At present, GVRS does not implement specific indicator as to how the data author intends the
-fill value to be used. In practice, I find that if the fill value falls within the
+At present, the GVRS API does not implement a specific feature to indicate how a product's author
+intends the fill value to be used. In practice, I find that if the fill value falls within the
 range of values (minimum and maximum values), it is intended to be a meaningful value.
 If the fill value is out of the valid range, it is intended to indicate a "no-data" point.
 
