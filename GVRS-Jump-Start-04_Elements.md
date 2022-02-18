@@ -48,12 +48,12 @@ elevation value.
     fileSpec.addElementSpecification(zAcc);
     fileSpec.addElementSpecification(zSrc);
 
-    File fileRef      = new File("Example.gvrs");
-    GvrsFile exampleFile = new GvrsFile(fileRef, fileSpec);
+    File javaFileReference = new File("Example.gvrs");
+    GvrsFile gvrsFile      = new GvrsFile(javaFileReference, fileSpec);
 
-    GvrsElement eElv = exampleFile.getElement("elevation");
-    GvrsElement eAcc = exampleFile.getElement("accuracy");
-    GvrsElement eSrc = exampleFile.getElement("source");
+    GvrsElement eElv = gvrsFile.getElement("elevation");
+    GvrsElement eAcc = gvrsFile.getElement("accuracy");
+    GvrsElement eSrc = gvrsFile.getElement("source");
 
 ```
 
@@ -61,8 +61,7 @@ elevation value.
 Although the primary function of a GvrsElement instance is to transfer data
 between an application and the GVRS storage space, GvrsElement also provides
 a set of metadata properties. This metadata is intended to support operations
-related to the use, display, and interpretation of the elements
-with which they are associated.
+related to the use, display, and interpretation of the elements with which they are associated.
 
 In general, the GVRS API defines to categories of metadata:
 
@@ -152,8 +151,8 @@ to reinforce the idea that element names and labels are distinct parameters.
     fileSpec.addElementSpecification(zAcc);
     fileSpec.addElementSpecification(zSrc);
 
-    File fileRef = new File("Example.gvrs");
-    GvrsFile testFile = new GvrsFile(fileRef, fileSpec);
+    File javaFileReference = new File("Example.gvrs");
+    GvrsFile gvrsFile      = new GvrsFile(javaFileReference, fileSpec);
 ```
 
 ## What the "fill" value means
@@ -169,6 +168,11 @@ at the associated point.
 Here's an example constructor for a terrestrial elevation data set:
 
     zTerrain = new GvrsElementSpecificationShort("terrestrial_elevation",  0, 8848, 0);  
+
+At present, GVRS does not implement specific indicator as to how the data author intends the
+fill value to be used. In practice, I find that if the fill value falls within the
+range of values (minimum and maximum values), it is intended to be a meaningful value.
+If the fill value is out of the valid range, it is intended to indicate a "no-data" point.
 
 ## Future work on the unit of measure specification
 At present, the GVRS API does not enforce any particular syntax for unit of measure
