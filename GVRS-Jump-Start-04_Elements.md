@@ -8,13 +8,31 @@ of a Gridfour Raster Data Store. In GVRS, the term _element_ is used to describe
 the collection of individual data values assigned to each cell in a raster grid.
 Each cell in the grid is essentially a tuple consisting of one or more elements.
 Although these tuples may contain a mix of data types, the structure of the tuple
-is defined consistently across all grid cells. This structure is established
-when a GVRS data store is created through the use of the GvrsFileSpecification
-class and the GvrsElementSpecification family of classes.
+is defined consistently across all grid cells. 
 
+The element-tupple structure is established when a GVRS data store is created.
+GVRS includes a family of element-specification classes that are used to define
+what elements are added to the data store (e.g. the GvrsFile object). When the
+GvrsFile is constructed, a related family of element-access classes is used
+to permit application code to read and write the data in the data store.
+
+Currently, the GVRS raster elements support four data types:
+1. Signed short integers (16-bit integers in two's complement form)
+2. Signed integers (32-bit integers in two's complement form)
+3. Single-precision floating-point values (32-bit IEEE-754 standard)
+4. A hybrid integer-coded float type (floats scaled to integer values).
+
+There is both a specification and an access class for each type. The structure of the
+two families of element classes is shown below. Note that each if the type-specific
+classes derives from a base class: GvrsElementSpecification for specifications
+and GvrsElement for access operations.
+
+![GVRS element hierarchy](images/GvrsConcepts/GvrsElementClasses2.png)
+
+## Creating a multi-element data store
 The previous article in this series showed how to create a GvrsFile containing
 a single element.  The following code fragment provides an example of how
-we might create a GVRS specification containing three elements.  The first,
+we might create a GVRS specification containing three elements. The first,
 named "elevation", would give elevation above mean sea level. The second element,
 "accuracy", would give an estimated accuracy for each associated elevation value. And the third,
 "source", would give an integer value indicating a data source or processing method for the associated
@@ -31,7 +49,12 @@ elevation value.
     fileSpec.addElementSpecification(zSrc);
 
     File fileRef      = new File("Example.gvrs");
-    GvrsFile testFile = new GvrsFile(fileRef, fileSpec);
+    GvrsFile exampleFile = new GvrsFile(fileRef, fileSpec);
+
+    GvrsElement eElv = exampleFile.getElement("elevation");
+    GvrsElement eAcc = exampleFile.getElement("accuracy");
+    GvrsElement eSrc = exampleFile.getElement("source");
+
 ```
 
 # Metadata for elements
@@ -63,12 +86,11 @@ All the descriptive metadata properties listed in the table are optional. Minimu
 always available. Some applications may depend on the default values supplied by the GVRS API when elements are
 constructed.
 
-The numeric data types include signed short integers (16 bit integers), signed integers (32 bit integers), and
+As noted above, the numeric data types include signed short integers (16 bit integers), signed integers (32 bit integers), and
 single-precision floating-point values (32 bit, IEEE-754 standard floating point values).  An additional, hybrid
 type called the _integer-coded float_ is also available.
 
 ## The element name
-
 The name property serves as a kind of identifying key for a GVRS element. The previous articles
 in this _Jump Start_ series showed examples of a name string being used to obtain a GvrsElement
 instance from a GvrsFile object. Because the name property is intended to be used by software,
@@ -98,7 +120,6 @@ The description property is intended to give somewhat longer explanatory text te
 the user what the data in the associated element means or represents.
 
 ## An expanded example
-
 Let's expand the code example from above to include additional metadata elements,
 The GVRS API implements default values for the range-of-value and fill-value parameters,
 but they can also be established when a GvrsElementSpecification is constructed.
