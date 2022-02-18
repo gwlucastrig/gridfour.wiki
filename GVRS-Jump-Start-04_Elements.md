@@ -167,7 +167,7 @@ at the associated point.
 
 Here's an example constructor for a terrestrial elevation data set:
 
-    zTerrain = new GvrsElementSpecificationShort("terrestrial_elevation",  0, 8848, 0);  
+    zTerrain = new GvrsElementSpecificationShort("terrestrial_elevation",  0, 8848, 0); // min, max, fill
 
 At present, the GVRS API does not implement a specific feature to indicate how a product's author
 intends the fill value to be used. In practice, I find that if the fill value falls within the
