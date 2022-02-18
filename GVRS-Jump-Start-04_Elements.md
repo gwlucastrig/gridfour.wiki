@@ -30,7 +30,7 @@ and GvrsElement for access operations.
 ![GVRS element hierarchy](images/GvrsConcepts/GvrsElementClasses2.png)
 
 ## Creating a multi-element data store
-The previous article in this series showed how to create a GvrsFile containing
+The [previous article](https://github.com/gwlucastrig/gridfour/wiki/GVRS-Jump-Start-03_Storing-Data) in this series showed how to create a GvrsFile containing
 a single element.  The following code fragment provides an example of how
 we might create a GVRS specification containing three elements. The first,
 named "elevation", would give elevation above mean sea level. The second element,
