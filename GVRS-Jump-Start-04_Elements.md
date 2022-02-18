@@ -10,7 +10,7 @@ Each cell in the grid is essentially a tuple consisting of one or more elements.
 Although these tuples may contain a mix of data types, the structure of the tuple
 is defined consistently across all grid cells. 
 
-The element-tupple structure is established when a GVRS data store is created.
+The element-tuple structure is established when a GVRS data store is created.
 GVRS includes a family of element-specification classes that are used to define
 what elements are added to the data store (e.g. the GvrsFile object). When the
 GvrsFile is constructed, a related family of element-access classes is used
