@@ -256,7 +256,7 @@ below, produces a blended color value for each pixel.
     argb[pixelIndex++] = 0xff000000 | (r << 16) | (g << 8) | b;
 
 
-Averaging color values rather than elevations, speckles and softens the _sawtooth_ effect near the shore.
+Averaging color values rather than elevations, eliminates speckles and softens the _sawtooth_ effect near the shore.
 The resulting image is shown below.
  
 ![Color-relief image derived from down-sampled ETOPO1](images/GvrsConcepts/ETOPO1_ds2.png)
