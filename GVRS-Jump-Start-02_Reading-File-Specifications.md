@@ -262,7 +262,7 @@ The resulting image is shown below.
 ![Color-relief image derived from down-sampled ETOPO1](images/GvrsConcepts/ETOPO1_ds2.png)
 
 Although the overall appearance of the image is better, it is not completely
-satifactory. Most of us are accustomed to seeing Greenland, Antarctica, and the high Himalayas
+satisfactory. Most of us are accustomed to seeing Greenland, Antarctica, and the high Himalayas
 depicted in shades of white and light gray to reflect the fact that they are permanently
 covered with ice. Further improvements to the depiction depend on additional data sources.
 Techniques for integrating additional data sources into a GVRS-based depiction will be the
