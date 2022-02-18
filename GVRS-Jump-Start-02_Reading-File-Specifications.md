@@ -235,9 +235,10 @@ one or the other. The change in pixel color from shades of green to shades of bl
 
 ## Improving the rendering
 To improve the appearance of the image, we need to blend colors in a more gradual manner.
-So rather than mapping the average elevation to a color, we map each of the 900 sample values
-to a color and then average the resulting RGB values. That treatment, which is shown in the code
-below, eliminates the speckles and softens the _sawtooth_ effect near the shore. 
+So we do not map the overall average of the elevations to a color. Instead, we compute individual
+colors for each of the 900 sample elevations and perform an average on the resulting
+set of colors rather than on the set of elevations. That treatment, which is shown in the code
+below, produces a blended color value for each pixel. 
 
     float[] block = zElement.readBlock(iRow, iCol, 30, 30);
     int rSum = 0;
@@ -255,12 +256,13 @@ below, eliminates the speckles and softens the _sawtooth_ effect near the shore.
     argb[pixelIndex++] = 0xff000000 | (r << 16) | (g << 8) | b;
 
 
-By averaging color values rather than elevation, we obtain the following result.
+Averaging color values rather than elevations, speckles and softens the _sawtooth_ effect near the shore.
+The resulting image is shown below.
  
 ![Color-relief image derived from down-sampled ETOPO1](images/GvrsConcepts/ETOPO1_ds2.png)
 
 Although the overall appearance of the image is better, it is not completely
-satifactory. Most of us are accustomed to seeing Greenland, Antarctica, and the high Himalays
+satifactory. Most of us are accustomed to seeing Greenland, Antarctica, and the high Himalayas
 depicted in shades of white and light gray to reflect the fact that they are permanently
 covered with ice. Further improvements to the depiction depend on additional data sources.
 Techniques for integrating additional data sources into a GVRS-based depiction will be the
