@@ -23,5 +23,5 @@ For now, the image provides an introduction to the idea that metadata is
 useful not just for documentation purposes, but can also serve in a functional
 capability in data-processing workflows.
 
-![GVRS element hierarchy](images/GvrsConcepts/Nantes_DEM.jpg)
+![Shaded-relief image over Nantes, France](images/GvrsConcepts/Nantes_DEM.jpg)
  
