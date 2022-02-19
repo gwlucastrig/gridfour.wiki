@@ -1,5 +1,5 @@
 
-**Under construction: Corrections and more content coming soon**
+**Under construction: More content coming soon**
 
 # Introduction
 
@@ -20,8 +20,8 @@ could be shown in a Google Earth display. In the figure below, the base
 image from Google Earth is overlaid by a color-coded, shaded-relief elevation product.
 I will have more to say about how this depiction was produced later on in this article.
 For now, the image provides an introduction to the idea that metadata is
-useful not just for documentation purposes, but can also serve in a functional
-capability in data-processing workflows.
+useful not just for documentation purposes, but can also serve a functional
+role in data-processing workflows.
 
 ![Shaded-relief image over Nantes, France](images/GvrsConcepts/Nantes_DEM.jpg)
  
