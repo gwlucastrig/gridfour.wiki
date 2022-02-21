@@ -24,4 +24,80 @@ useful not just for documentation purposes, but can also serve a functional
 role in data-processing workflows.
 
 ![Shaded-relief image over Nantes, France](images/GvrsConcepts/Nantes_DEM.jpg)
- 
+
+# Basic metadata
+The GvrsFile class includes methods that access the basic metadata related to the file organization
+and overall content. This information includes the items listed in the table below:
+
+| Property           |    Type               | Description                                                                      |
+|--------------------|-----------------------|----------------------------------------------------------------------------------|
+| UUID               | Java UUID             | Universally Unique Identification                                                |
+| Label              | String (UTF-8)        | An arbitrary, application-defined, human-oriented identifier                     |
+| Date/Time Created  | long                  | Internal record of creation date/time, in milliseconds epoch Jan 1, 1970         |
+| Data/Time Modified | long                  | Internal record of last modification data/time, milliseconds epoch Jan 1, 1970   |
+| GVRS specification | GvrsFileSpecification | Safe copy of file specification used to create original GVRS file                |
+
+The UUID is a randomly generated 128-bit label used to uniquely identify a GVRS file. While it is possible that two GVRS
+file instances could have the same UUID, the probabilty of that happening is "close enough to zero to be negligible"
+&#40;[Wikipedia, "UUID"](https://en.wikipedia.org/wiki/Universally_unique_identifier)&#41;. The UUID returned by
+the Java version of the GVRS API follows widely accepted standards and can be formatted into a 36 character string
+for use in user interfaces and printed reports.
+
+# General-purpose metadata using the GvrsMetadata class
+The GvrsMetadata class provides a container for exchanging metadata between a GvrsFile instance
+and an application. It is intended to serve as a general-purpose mechanism for handling
+metadata.
+
+The design of the GvrsMetadata class was inspired in part by the Variable-Length Record concept
+used in the Lidar LAS format and also the TIFF tags used in TIFF files. The GvrsMetadata class 
+contains the following fields:
+
+| Property        |    Type          | Description                                                                      |
+|-----------------|------------------|----------------------------------------------------------------------------------|
+| Name            | String (ASCII)   | A string that identifies the category of metadata (32 character maximum length)  |
+| RecordID        | Integer          | A integer code used to uniquely identify entities within a category              |
+| DataType        | GvrsMetadataType | Indicates the kind of data stored in an element                                  |
+| Content         | byte array       | A binary representation of the metadata (defined based on data type)             |
+| Description     | String (UTF-8)   | Descriptive: Free-form explanatory text                                          |
+
+The combination of the name and record-ID fields serves to uniquely identify a metadata entity. The name, by itself,
+is not sufficient to uniquely identify an entity. Instead, the name refers to a category of metadata types.
+A GVRS file may contain multiple metadata entities having the same name, but separate record-ID values.
+
+The use of the record ID property is somewhat specialized. In many cases it is irrelevant to applications
+that use GVRS. Therefore, the GVRS API provides methods that handle record ID internally and
+allow applications to work with metadata using only the name attribute. To keep things simple, we will
+begin our code examples using those methods and defer our discussion of record ID until later in this article.
+
+## An example using just the name property
+The code fragment shown below constructs a GvrsMetadata object, writes it to a GVRS data store, and
+then reads back a safe copy of the information in the metadata.
+
+```
+   try (GvrsFile gvrs = new GvrsFile(spec)) {
+       GvrsMetadata productCopyright = new GvrsMetadata("Copyright", GvrsMetadataType.STRING);
+       productCopyright.setString("This data product is in the public domain");
+       gvrs.writeMetadata(productCopyright);
+       
+       List<GvrsMetadata> metadata = gvrs.readMetadata("Copyright");
+       GvrsMetadata resultCopyright = metadata.get(0);
+       System.out.println(resultCopyright.getString());
+    }
+```
+
+The return value from the readMetadata() method is a List of GvrsMetadata objects. Each item
+in the list is a safe copy of information stored within the GvrsFile. The version
+of the readMetadata() method used above did not specify a record ID. So, had multiple copyright
+been written to the file, all of them would have been valid results for the query operation.
+
+### A convenience method for string-based metadata
+GVRS metadata instances can be assigned a number of data types including both numeric and string types.
+Because the use of string-based metadata is so common, GVRS implements a convenience method for
+storing metadata strings.   An example is shown below:
+
+```
+    gvrs.writeMetadata("Copyright", "This data product is in the public domain.");
+```
+
+
+

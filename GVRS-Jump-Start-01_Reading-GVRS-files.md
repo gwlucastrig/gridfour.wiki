@@ -129,6 +129,8 @@ a set of Place objects with some arbitrarily chosen locations:
         new Place("Auckland, NZ",                 -36.84,     174.74),
         new Place("Coachella, California, US",     33.6811,  -116.1744),
         new Place("Danbury, Connecticut, US",      41.386,    -73.482),
+        new Place("Dayton, Ohio, US",              39.784,    -84.110),
+        new Place("Deming, New Mexico, US",        32.268,   -107.757),
         new Place("Denver, Colorado, US",          39.7392,  -104.985),
         new Place("La Ciudad de México, MX",       19.4450,   -99.1335),
         new Place("La Paz, Bolivia",              -16.4945,   -68.1389),
@@ -169,6 +171,8 @@ The results are shown below (and, yes, the the town of Coachella California real
     Auckland, NZ                    -36.840,    174.740,         15.0
     Coachella, California, US        33.681,   -116.174,        -22.0
     Danbury, Connecticut, US         41.386,    -73.482,        154.0
+    Dayton, Ohio, US                 39.784,    -84.110,        238.0
+    Deming, New Mexico, US           32.268,   -107.757,       1324.0
     Denver, Colorado, US             39.739,   -104.985,       1602.0
     La Ciudad de México, MX          19.445,    -99.134,       2240.0
     La Paz, Bolivia                 -16.495,    -68.139,       3749.0
@@ -216,6 +220,8 @@ As we might expect, none of them are exact matches for row and column values.
     Auckland, NZ                     3189.10,   21283.90,         15.2
     Coachella, California, US        7420.37,    3829.04,        -20.9
     Danbury, Connecticut, US         7882.66,    6390.58,        162.0
+    Dayton, Ohio, US                 7786.54,    5752.90,        242.5
+    Deming, New Mexico, US           7335.56,    4334.08,       1322.1
     Denver, Colorado, US             7783.85,    4500.40,       1607.2
     La Ciudad de México, MX          6566.20,    4851.49,       2238.9
     La Paz, Bolivia                  4409.83,    6711.17,       3762.1
