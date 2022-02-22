@@ -43,6 +43,17 @@ file instances could have the same UUID, the probabilty of that happening is "cl
 the Java version of the GVRS API follows widely accepted standards and can be formatted into a 36 character string
 for use in user interfaces and printed reports.
 
+If you are using GVRS in conjunction with a relational database (in a content management system or other application),
+the string value obtained from the UUID instance is suitable as a database key. If you wish, you could also use the label
+property to represent an inventory control number or other purpose.  GVRS does not impose any restrictions on
+the content of a label.
+
+The basic metadata for a GvrsFile is a little different than some of the other classes in the GVRS API in that it
+does not include a _name_ property. The semantics of the name property, as used elsewhere in the API, just doesn't
+fit with the design of GvrsFile. In particular, the name is defined to be always non-null, always unique,
+and always based on a restricted character set (the ASCII identifier characters). In the development of GvrsFile,
+we were unable to find a suitable way of supporting these attributes through the API.
+
 # General-purpose metadata using the GvrsMetadata class
 The GvrsMetadata class provides a container for exchanging metadata between a GvrsFile instance
 and an application. It is intended to serve as a general-purpose mechanism for handling
@@ -85,7 +96,7 @@ then reads back a safe copy of the information in the metadata.
     }
 ```
 
-The return value from the readMetadata() method is a List of GvrsMetadata objects. Each item
+The return value from the readMetadata() method is a list of GvrsMetadata objects. Each item
 in the list is a safe copy of information stored within the GvrsFile. The version
 of the readMetadata() method used above did not specify a record ID. So, had multiple copyright
 been written to the file, all of them would have been valid results for the query operation.
@@ -93,11 +104,41 @@ been written to the file, all of them would have been valid results for the quer
 ### A convenience method for string-based metadata
 GVRS metadata instances can be assigned a number of data types including both numeric and string types.
 Because the use of string-based metadata is so common, GVRS implements a convenience method for
-storing metadata strings.   An example is shown below:
+storing metadata strings. An example is shown below:
 
 ```
     gvrs.writeMetadata("Copyright", "This data product is in the public domain.");
 ```
 
+### Automatic assignment for a record ID
+Earlier, I mentioned that if the record ID is not specified, the GVRS API handles it internally.
+In the absense of an explicit specification, the API simply assigns an ID sequentially.
+Let's consider a case where we wish to add two copyright notices to a file:
+
+```
+    gvrs.writeMetadata("Copyright", "This data product is in the public domain.");
+    gvrs.writeMetadata("Copyright", "Este produto de dados é de domínio público");
+
+    List<GvrsMetadata> metadata = gvrs.readMetadata("Copyright")
+    for(GvrsMetadata m: metadata){
+         System.out.format("%2d.  %s%n", m.getRecordID(), m.getString());
+    }
+```
+
+The result would be:
+
+```
+ ID  Content
+ 1.  This data product is in the public domain
+ 2.  Este produto de dados é de domínio público
+``` 
+
+An an application could fetch a specific metadata element by specifying both the name and record ID
+as shown below. In this case, the return value is a single instance rather than a list.
+
+```
+    GvrsMetadata copyrightInEnglish    = gvrs.readMetadata("Copyright", 1);
+    GvrsMetadata copyrightInPortuguese = gvrs.readMetadata("Copyright", 2);
+```
 
 
