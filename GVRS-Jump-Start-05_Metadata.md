@@ -144,7 +144,7 @@ as shown below. In this case, the return value is a single instance rather than 
 ## Data type and content
 So far, the metadata we have used in our examples have all been of type String.
 But the GvrsMetadata class supports a number of numerical data types. It also provides
-an option for storing an array of bytes that can be used in what ever manner
+an option for storing an array of bytes that can be used in whatever manner
 an application requires. 
 
 The metadata API design follows a strong-typing model. The data type for a GvrsMetadata instance
