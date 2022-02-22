@@ -45,7 +45,8 @@ for use in user interfaces and printed reports.
 
 If you are using GVRS in conjunction with a relational database (in a content management system or other application),
 the string value obtained from the UUID instance is suitable as a database key. If you wish, you could also use the label
-property to represent an inventory control number or other purpose.  GVRS does not impose any restrictions on
+property to represent an inventory control number. Or, of course, you could just use it to label a product so
+that other users would know what it contains. GVRS does not impose any restrictions on
 the content of a label.
 
 The basic metadata for a GvrsFile is a little different than some of the other classes in the GVRS API in that it
@@ -117,7 +118,7 @@ Let's consider a case where we wish to add two copyright notices to a file:
 
 ```
     gvrs.writeMetadata("Copyright", "This data product is in the public domain.");
-    gvrs.writeMetadata("Copyright", "Este produto de dados é de domínio público");
+    gvrs.writeMetadata("Copyright", "Este produto de dados é de domínio público.");
 
     List<GvrsMetadata> metadata = gvrs.readMetadata("Copyright")
     for(GvrsMetadata m: metadata){
@@ -129,8 +130,8 @@ The result would be:
 
 ```
  ID  Content
- 1.  This data product is in the public domain
- 2.  Este produto de dados é de domínio público
+ 1.  This data product is in the public domain.
+ 2.  Este produto de dados é de domínio público.
 ``` 
 
 An an application could fetch a specific metadata element by specifying both the name and record ID
