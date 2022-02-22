@@ -141,5 +141,18 @@ as shown below. In this case, the return value is a single instance rather than 
     GvrsMetadata copyrightInEnglish    = gvrs.readMetadata("Copyright", 1);
     GvrsMetadata copyrightInPortuguese = gvrs.readMetadata("Copyright", 2);
 ```
+## Data type and content
+So far, the metadata we have used in our examples have all been of type String.
+But the GvrsMetadata class supports a number of numerical data types. It also provides
+an option for storing an array of bytes that can be used in what ever manner
+an application requires. 
 
+The metadata API design follows a strong-typing model. The data type for a GvrsMetadata instance
+is specified when it is constructed. Data type is specified using the GvrsMetadataType enumeration.
+
+Once a GvrsMetadata object is initialized, it will only accept data of the kind specified
+in the constructor. A few of the GvrsMetadata accessor methods provide the capability to cast data
+type. These are supplied when there is a well-defined mapping from one type to the other.
+
+The GVRS Javadoc gives more information about metadata-related data types and operations.  
 
