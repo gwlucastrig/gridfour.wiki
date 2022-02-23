@@ -250,6 +250,12 @@ To create the picture shown above, we used a four-step process:
 The above example is, admittedly, a bit contrived. But it illustrates how metadata can be
 used to integrate GVRS products into other data systems.
 
+Incidentally, the algorithms we used for illuminating our shaded-relief image are described in detail in
+a two-part article at [Elevation Data from Cloud-Optimized GeoTIFFs](https://gwlucastrig.github.io/GridfourDocs/notes/ElevationGeoTiff1.html).
+The article also provides a lot of information about how GeoTIFF tags are specified and
+can be interpreted.
+
+
     Note: The code that was used to process the data is not yet ready for distribution.
     When it is complete, we will provide it as part of the Gridfour "Demo" module.
 
