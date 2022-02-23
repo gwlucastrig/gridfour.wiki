@@ -156,3 +156,75 @@ type. These are supplied when there is a well-defined mapping from one type to t
 
 The GVRS Javadoc gives more information about metadata-related data types and operations.  
 
+# Standardizing metadata names
+When working with the GvrsMetadata class, application developers should be careful about how
+names are specified. Because GVRS allows developers to name metadata in any way that they choose,
+it is easy for typographic errors to result in a mistmatch between applications.  For example, consider
+the following code fragment:
+
+```
+    gvrs.writeMetadata("ExampleName", "Test");
+    List<GvrsMetadata>emptyList = gvrs.readMetadata("exampleName");
+```
+
+Because names are case-sensitive, the read operation will not match the metadata
+for "ExampleName".
+
+In practice, mistakes like this one are easy to make.  To reduce the likelihood of errors
+and incompatibilites between different applications, the GVRS API includes an enumerated
+type that defines a handful of common metadata names. The enumerated type is named GvrsMnc
+for "Metadata Naming Convention". It provides a name string and data-type definition
+for each enumerated value. It also includes a small set of of convenience methods
+for creating new instances of GvrsMetadata objects from enumeration values.
+Examples are shown below:
+
+```
+    // Use the enumeration to look up the name to be used for copyrights
+    String copyrightNameString = GvrsMnc.Copyright.name();
+
+    // Write the copyright using either the name string or the enumeration vallue
+    gvrs.writeMetadata(copyrightNameString, "Public domain.");
+    gvrs.writeMetadata(GvrsMnc.Copyright,   "Public domain.");
+
+    // Use the enumeration value to create a new instance of a metadata object.
+    GvrsMetadata copyrightMetadata = GvrsMnc.Copyright.newInstance();
+    copyrightMetadata.setString("This data product is in the public domain.");
+    gvrs.writeMetadata(copyrightMetadata);
+```
+
+Finally, here's an example of some code that loops through the various values defined by
+the GvrsMnc enumeration and prints their content.
+
+```
+    for(GvrsMnc mncValue :  GvrsMnc.values()){
+      System.out.format("%-25s %-15s %s%n",
+        mncValue.name(),
+        mncValue.getDataType(),
+        mncValue.getDescription());
+    }
+ ```
+
+And here are the results:
+
+```
+    Name                      Type            Description 
+    Author                    STRING          The person or organization that created a data product.
+    Copyright                 STRING          
+    TermsOfUse                STRING          
+    Disclaimer                STRING          
+    TIFF                      UNSPECIFIED     Tagged Image File Format (Tag specification)
+    WKT                       STRING          Well-Known Text (map specification)
+    GvrsJavaCodecs            ASCII           Classpaths for codecs (Java only)
+    GvrsCompressionCodecs     ASCII           Identification key for compression codecs (all programming languages)
+```
+
+## Future work on standardization
+At this time, the set of standardized metadata names is quite small. It is easy to envision
+a larger set of specifications. However, creating a good standard really requires the
+participation of a well-informed community of users. So work on standarization
+will have to wait until such time as the GVRS user base grows to the point where it is
+feasible to do so.
+
+# Using metadata to create a geo-referenced image
+
+**Under construction: More content coming soon**
