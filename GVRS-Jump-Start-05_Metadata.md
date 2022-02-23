@@ -14,7 +14,7 @@ and offers practical examples on how they may be used.
 
 ## Metadata at work
 Here's an example of metadata at work. Although Google Earth does not support
-the GVRS format (at least not yet), I was able to use the geo-referencing
+the GVRS format (at least not yet), I was able to use the georeferencing
 metadata in a GVRS elevation data set to create a GeoTIFF image that
 could be shown in a Google Earth display. In the figure below, the base
 image from Google Earth is overlaid by a color-coded, shaded-relief elevation product.
@@ -225,17 +225,18 @@ participation of a well-informed community of users. So work on standarization
 will have to wait until such time as the GVRS user base grows to the point where it is
 feasible to do so.
 
-# Using metadata to create a geo-referenced image
+# Using metadata to create a georeferenced image
 Having covered the GVRS metadata classes and methods, we are now ready to discuss
-how GVRS' support of metadata allowed us to create the Google Earth image at the start of this article.
+how GVRS' support of metadata allowed us to create the Google Earth image that we
+showed at the beginning of this article.
 
-To create the image, we started with a geo-referenced TIFF file (a GeoTIFF) that provided
+To create the image, we started with a georeferenced TIFF file (a GeoTIFF) that provided
 elevation data over the area shown in the picture. The Tagged Image File Format (TIFF)
 is an older image format that continues to see wide use in computerized mapping applications
-because it provides excellent support for geo-spatial metadata. In fact, we borrowed some
+because it provides excellent support for geospatial metadata. In fact, we borrowed some
 of the ideas for our own metadata implementation from the TIFF standard. A TIFF file
 consists of a number of entities called "tags" that are closely related to GvrsMetadata.
-We extracted data from these tags to obtain geo-spatial metadata to our GVRS data file.
+We extracted data from these tags to obtain geospatial metadata to our GVRS data file.
 
 To create the picture shown above, we used a four-step process:
 
@@ -243,10 +244,14 @@ To create the picture shown above, we used a four-step process:
 2. Use the GVRS InterpolatorBSpline and ColorPaletteTable classes to perform shaded-relief
    rendering of the elevation data.
 3. Use the results from the shaded-relief rendering to create a new TIFF file.  Transcribe
-   the metadata from the GVRS file to populate the geo-spatial metadata in the TIFF file.
+   the metadata from the GVRS file to populate the geospatial metadata in the TIFF file.
 4. Import the resulting TIFF file into Google Earth for plotting.
 
 The above example is, admittedly, a bit contrived. But it illustrates how metadata can be
 used to integrate GVRS products into other data systems.
+
+    Note: The code that was used to process the data is not yet ready for distribution.
+    When it is complete, we will provide it as part of the Gridfour "Demo" module.
+
 
 **Under construction: More content coming soon**
