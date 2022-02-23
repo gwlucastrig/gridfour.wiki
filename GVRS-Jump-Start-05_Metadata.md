@@ -227,7 +227,7 @@ feasible to do so.
 
 # Using metadata to create a geo-referenced image
 Having covered the GVRS metadata classes and methods, we are now ready to discuss
-the operations required to create the Google Earth image at the start of this article.
+how GVRS' support of metadata allowed us to create the Google Earth image at the start of this article.
 
 To create the image, we started with a geo-referenced TIFF file (a GeoTIFF) that provided
 elevation data over the area shown in the picture. The Tagged Image File Format (TIFF)
