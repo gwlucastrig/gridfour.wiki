@@ -232,8 +232,12 @@ the operations required to create the Google Earth image at the start of this ar
 To create the image, we started with a geo-referenced TIFF file (a GeoTIFF) that provided
 elevation data over the area shown in the picture. The Tagged Image File Format (TIFF)
 is an older image format that continues to see wide use in computerized mapping applications
-because it provides excellent support for geo-spatial metadata. In this case, we used
-a four-step process:
+because it provides excellent support for geo-spatial metadata. In fact, we borrowed some
+of the ideas for our own metadata implementation from the TIFF standard. A TIFF file
+consists of a number of entities called "tags" that are closely related to GvrsMetadata.
+We extracted data from these tags to obtain geo-spatial metadata to our GVRS data file.
+
+To create the picture shown above, we used a four-step process:
 
 1. Create a GVRS file using the elevation data _and the geospatial metadata_ from the source TIFF file
 2. Use the GVRS InterpolatorBSpline and ColorPaletteTable classes to perform shaded-relief
