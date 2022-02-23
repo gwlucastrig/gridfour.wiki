@@ -167,8 +167,8 @@ the following code fragment:
     List<GvrsMetadata>emptyList = gvrs.readMetadata("exampleName");
 ```
 
-Because names are case-sensitive, the read operation will not match the metadata
-for "ExampleName".
+Because names are case-sensitive, the GVRS API will not match the metadata
+for "ExampleName". The read operation will return an empty list.
 
 In practice, mistakes like this one are easy to make.  To reduce the likelihood of errors
 and incompatibilites between different applications, the GVRS API includes an enumerated
@@ -226,5 +226,23 @@ will have to wait until such time as the GVRS user base grows to the point where
 feasible to do so.
 
 # Using metadata to create a geo-referenced image
+Having covered the GVRS metadata classes and methods, we are now ready to discuss
+the operations required to create the Google Earth image at the start of this article.
+
+To create the image, we started with a geo-referenced TIFF file (a GeoTIFF) that provided
+elevation data over the area shown in the picture. The Tagged Image File Format (TIFF)
+is an older image format that continues to see wide use in computerized mapping applications
+because it provides excellent support for geo-spatial metadata. In this case, we used
+a four-step process:
+
+1. Create a GVRS file using the elevation data _and the geospatial metadata_ from the source TIFF file
+2. Use the GVRS InterpolatorBSpline and ColorPaletteTable classes to perform shaded-relief
+   rendering of the elevation data.
+3. Use the results from the shaded-relief rendering to create a new TIFF file.  Transcribe
+   the metadata from the GVRS file to populate the geo-spatial metadata in the TIFF file.
+4. Import the resulting TIFF file into Google Earth for plotting.
+
+The above example is, admittedly, a bit contrived. But it illustrates how metadata can be
+used to integrate GVRS products into other data systems.
 
 **Under construction: More content coming soon**
