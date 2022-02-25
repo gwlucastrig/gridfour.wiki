@@ -1,4 +1,3 @@
- 
 
 # Introduction
 
@@ -52,7 +51,7 @@ The basic metadata for a GvrsFile is a little different than some of the other c
 does not include a _name_ property. The semantics of the name property, as used elsewhere in the API, just doesn't
 fit with the design of GvrsFile. In particular, the name is defined to be always non-null, always unique,
 and always based on a restricted character set (the ASCII identifier characters). In the development of GvrsFile,
-we were unable to find a suitable way of supporting these attributes through the API.
+I was unable to find a suitable way of supporting these attributes through the API.
 
 # General-purpose metadata using the GvrsMetadata class
 The GvrsMetadata class provides a container for exchanging metadata between a GvrsFile instance
@@ -141,7 +140,7 @@ as shown below. In this case, the return value is a single instance rather than 
     GvrsMetadata copyrightInPortuguese = gvrs.readMetadata("Copyright", 2);
 ```
 ## Data type and content
-So far, the metadata we have used in our examples have all been of type String.
+So far, the metadata objects that I have used in the examples have all been of type String.
 But the GvrsMetadata class supports a number of numerical data types. It also provides
 an option for storing an array of bytes that can be used in whatever manner
 an application requires. 
@@ -247,27 +246,28 @@ feasible to do so.
 
 # Using metadata to create a georeferenced image
 Having covered the GVRS metadata classes and methods, we are now ready to discuss
-how GVRS' support of metadata allowed us to create the Google Earth image that we
+how GVRS' support of metadata allowed us to create the Google Earth image that I
 showed at the beginning of this article. While Google Earth does not support GVRS data products,
 it does support georeferenced [TIFF](https://en.wikipedia.org/wiki/TIFF) formatted images.
-So we used GVRS as a tool to produce a [GeoTIFF](https://en.wikipedia.org/wiki/GeoTIFF) that could be displayed in Google Earth.
+So I used GVRS and modules from the _Apache Commons Imaging_ software libary to produce
+a [GeoTIFF](https://en.wikipedia.org/wiki/GeoTIFF) that could be displayed in Google Earth.
 
 The Tagged Image File Format (TIFF) is an older image format that continues
 to see wide use in computerized mapping applications
 because it provides excellent support for geospatial metadata. In fact, we borrowed some
 of the ideas for our own metadata implementation from the TIFF standard. A TIFF file
 consists of a number of metadata-related entities called "tags" that are closely related to GvrsMetadata.
-We extracted data from these tags to obtain geospatial metadata to our GVRS data file.
+I extracted data from these tags to obtain geospatial metadata to a GVRS data file.
 
-For this example, we started with a GeoTIFF that provided a raster grid of elevation
+For this example, I started with a GeoTIFF that provided a raster grid of elevation
 data over the area of Nantes, France. The file contained georeferenced metadata that would have
 allowed it to be displayed on Google Earth, except that Google Earth does not
-implement logic for mapping raw elevations to colors. So what we needed was a way
+implement logic for mapping raw elevations to colors. So what I needed was a way
 to assign color and shading to the source data to produce a georeferenced image.
-To do so, we took advantage of tools included in the Gridfour software library
+To do so, I took advantage of tools included in the Gridfour software library
 and the GVRS API.
 
-To produce the image, we used a four-step process:
+To produce the image, I used a four-step process:
 
 1. Create a GVRS file using the elevation data and, most importantly, the _geospatial metadata_ from the source TIFF file
 2. Create a [shaded relief](https://en.wikipedia.org/wiki/Shaded_Relief#Shaded_relief) image.
