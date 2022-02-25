@@ -241,8 +241,8 @@ And here are the results:
 ## Future work on standardization
 At this time, the set of standardized metadata names is quite small. It is easy to envision
 a larger set of specifications. However, creating a good standard really requires the
-participation of a well-informed community of users. So work on standarization
-will have to wait until such time as the GVRS user base grows to the point where it is
+participation of a well-informed community of users. So the expansion of the standarized
+name set will have to wait until such time as the GVRS user base grows to the point where it is
 feasible to do so.
 
 # Using metadata to create a georeferenced image
