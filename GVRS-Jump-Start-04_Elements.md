@@ -1,6 +1,3 @@
-
-**Under construction: Corrections and more content coming soon**
-
 # Introduction
 
 The GvrsElement classes provide the primary access point for moving data in and out
