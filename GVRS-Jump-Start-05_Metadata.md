@@ -1,5 +1,4 @@
-
-**Under construction: More content coming soon**
+ 
 
 # Introduction
 
@@ -149,17 +148,36 @@ an application requires.
 
 The metadata API design follows a strong-typing model. The data type for a GvrsMetadata instance
 is specified when it is constructed. Data type is specified using the GvrsMetadataType enumeration.
-
+A family of accessor methods are provided for each supported data type.
 Once a GvrsMetadata object is initialized, it will only accept data of the kind specified
 in the constructor. A few of the GvrsMetadata accessor methods provide the capability to cast data
 type. These are supplied when there is a well-defined mapping from one type to the other.
+
+Here's a code example that shows how to move data of a particular type in and out
+of metadata objects.
+
+```
+    GvrsMetadata example1 = new GvrsMetadata("IntExample1", GvrsMetadataType.INTEGER);
+    GvrsMetadata example2 = new GvrsMetadata("IntExample2", GvrsMetadataType.INTEGER);
+    int []iArray = new int[]{1,2,3};
+    example1.setInteger(8675309);
+    example2.setIntegers(iArray);
+
+    int []result1 = example1.getIntegers(); // returns array of length 1
+    int []result2 = example2.getIntegers(); // returns array of length 3
+    int result1a = example1.getInteger();    // returns integer value 8675309
+    int result2a = example2.getInteger();   // returns integer value 1.
+   
+    gvrs.writeMetadata(example1);
+    gvrs.writeMetadata(example2);
+```
 
 The GVRS Javadoc gives more information about metadata-related data types and operations.  
 
 # Standardizing metadata names
 When working with the GvrsMetadata class, application developers should be careful about how
 names are specified. Because GVRS allows developers to name metadata in any way that they choose,
-it is easy for typographic errors to result in a mistmatch between applications.  For example, consider
+it is easy for typographic errors to result in a mismatch between applications.  For example, consider
 the following code fragment:
 
 ```
@@ -193,7 +211,8 @@ Examples are shown below:
 ```
 
 Finally, here's an example of some code that loops through the various values defined by
-the GvrsMnc enumeration and prints their content.
+the GvrsMnc enumeration and prints their content. Some of the pre-defined enumeration
+values provide descriptions, though that feature is optional.
 
 ```
     for(GvrsMnc mncValue :  GvrsMnc.values()){
@@ -208,6 +227,7 @@ And here are the results:
 
 ```
     Name                      Type            Description 
+    ---------------------     ----------      ------------------------------------------------------
     Author                    STRING          The person or organization that created a data product.
     Copyright                 STRING          
     TermsOfUse                STRING          
@@ -228,27 +248,77 @@ feasible to do so.
 # Using metadata to create a georeferenced image
 Having covered the GVRS metadata classes and methods, we are now ready to discuss
 how GVRS' support of metadata allowed us to create the Google Earth image that we
-showed at the beginning of this article.
+showed at the beginning of this article. While Google Earth does not support GVRS images,
+it does support georeferenced [TIFF] (https://en.wikipedia.org/wiki/TIFF) formatted images.
+So we used GVRS to produce a [GeoTIFF](https://en.wikipedia.org/wiki/GeoTIFF) that could be displayed in Google Earth.
 
-To create the image, we started with a georeferenced TIFF file (a GeoTIFF) that provided
-elevation data over the area shown in the picture. The Tagged Image File Format (TIFF)
-is an older image format that continues to see wide use in computerized mapping applications
+The Tagged Image File Format (TIFF) is an older image format that continues
+to see wide use in computerized mapping applications
 because it provides excellent support for geospatial metadata. In fact, we borrowed some
 of the ideas for our own metadata implementation from the TIFF standard. A TIFF file
-consists of a number of entities called "tags" that are closely related to GvrsMetadata.
+consists of a number of metadata-related entities called "tags" that are closely related to GvrsMetadata.
 We extracted data from these tags to obtain geospatial metadata to our GVRS data file.
 
-To create the picture shown above, we used a four-step process:
+For this example, we started with a GeoTIFF that provided a raster grid of elevation
+data over the area of Nantes, France. The file contained georeferenced metadata that would have
+allowed it to be displayed on Google Earth except that Google Earth does not
+implement logic for mapping raw elevations to colors. So what we needed was a way
+to assign color and shading to the source data to produce a georeferenced image.
+To do so, we took advantage of tools included in the Gridfour software library
+and the GVRS API.
 
-1. Create a GVRS file using the elevation data _and the geospatial metadata_ from the source TIFF file
-2. Use the GVRS InterpolatorBSpline and ColorPaletteTable classes to perform shaded-relief
-   rendering of the elevation data.
+To produce the image, we used a four-step process:
+
+1. Create a GVRS file using the elevation data and, most importantly, the _geospatial metadata_ from the source TIFF file
+2. Create a [shaded relief](https://en.wikipedia.org/wiki/Shaded_Relief#Shaded_relief) image.
+   Use the GvrsInterpolatorBSpline to compute elevations and surface normals (illumination angles)
+   across the data raster.  Use the ColorPaletteTable classes to assign color by elevation.
 3. Use the results from the shaded-relief rendering to create a new TIFF file.  Transcribe
    the metadata from the GVRS file to populate the geospatial metadata in the TIFF file.
 4. Import the resulting TIFF file into Google Earth for plotting.
 
 The above example is, admittedly, a bit contrived. But it illustrates how metadata can be
 used to integrate GVRS products into other data systems.
+
+And, finally, the shaded-relief example also gives us an opportunity to look
+at how we can use the record-ID element of the GvrsMetadata class.
+While GvrsMetadata objects are identified by name, TIFF tag use a numeric ID. The TIFF specification includes
+quite a few tag definitions, but for this article we will limit ourselves to just one.
+TIFF tag number 33922, the “Model Tiepoint Tag”, gives a set of floating-point parameters
+for tying pixels to real-valued Cartesian coordinates. To transcribe the Model Tiepoint Tag
+to a GvrsMetadata element, we simply declare a GvrsMetadata object with the
+name “TIFF” and the record ID 33922.
+
+```
+    GvrsMetadata modelTiePoint = new GvrsMetadata(“TIFF”, 33922, GvrsMetadataType.DOUBLE);
+    modelTiePoint.setDescription("TIFF Tag 33922: Model tie point");
+```
+
+This variation of the constructor for GvrsMetadata takes a record ID as its second argument.
+We supply the TIFF tag ID as the record ID. Later, when we wish to produce an output
+GeoTIFF file from our GVRS product, we can use the record ID from the metadata to
+specify a tag ID for the TIFF file.
+
+The TIFF Model Tiepoint Tag takes six floating-point parameters. These give the
+pixel coordinates for an arbitrary reference point (the "tie point") on the
+image and a set of real-valued "model" coordinates associated with that reference point.
+The model coordinates can be either geographic coordinates or, as in this case,
+map projection coordinates. So we had:
+
+1.   Pixel coordinates (0, 0, 0) for a "tie point" at the upper-left corner of the source image.
+2.   Map projection coordinates (273987.5, 2291012.5, 0) for the tie point.
+
+
+We added the parameters to the metadata using the following:
+
+```
+     Double []mtp = new double[]{0, 0, 0, 273987.5, 2291012.5, 0};
+     modelTiePoint.setDoubles(mtp);
+```
+
+Completing the georeferencing operation did require a few more metadata elements.
+But the Model Tie Point example will suffice to illustrate the idea of how GVRS
+metadata can be specified to preserve georefrencing information.
 
 Incidentally, the algorithms we used for illuminating our shaded-relief image are described in detail in
 a two-part article at [Elevation Data from Cloud-Optimized GeoTIFFs](https://gwlucastrig.github.io/GridfourDocs/notes/ElevationGeoTiff1.html).
@@ -259,5 +329,15 @@ can be interpreted.
     Note: The code that was used to process the data is not yet ready for distribution.
     When it is complete, we will provide it as part of the Gridfour "Demo" module.
 
+# Conclusion
+This article concludes our five-part "Jump Start" series describing GVRS concepts.
+Future articles will delve into algorithms and software coding techniques that
+may be useful to developers working with the Gridfour library in general and
+the GVRS API in particular.
 
-**Under construction: More content coming soon**
+I finish this article with a reminder that it is not always easy knowing what
+developers need to know to use an API. So your feedback and questions will
+go a long way toward letting us know what the best way to document our software.
+If you wish, feel free to post comments our our [Gridfour Discussions Page](https://github.com/gwlucastrig/gridfour/discussions)
+or contact us directly.
+ 
