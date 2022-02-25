@@ -250,7 +250,7 @@ Having covered the GVRS metadata classes and methods, we are now ready to discus
 how GVRS' support of metadata allowed us to create the Google Earth image that we
 showed at the beginning of this article. While Google Earth does not support GVRS data products,
 it does support georeferenced [TIFF](https://en.wikipedia.org/wiki/TIFF) formatted images.
-So we used GVRS to produce a [GeoTIFF](https://en.wikipedia.org/wiki/GeoTIFF) that could be displayed in Google Earth.
+So we used GVRS as a tool to produce a [GeoTIFF](https://en.wikipedia.org/wiki/GeoTIFF) that could be displayed in Google Earth.
 
 The Tagged Image File Format (TIFF) is an older image format that continues
 to see wide use in computerized mapping applications
@@ -261,7 +261,7 @@ We extracted data from these tags to obtain geospatial metadata to our GVRS data
 
 For this example, we started with a GeoTIFF that provided a raster grid of elevation
 data over the area of Nantes, France. The file contained georeferenced metadata that would have
-allowed it to be displayed on Google Earth except that Google Earth does not
+allowed it to be displayed on Google Earth, except that Google Earth does not
 implement logic for mapping raw elevations to colors. So what we needed was a way
 to assign color and shading to the source data to produce a georeferenced image.
 To do so, we took advantage of tools included in the Gridfour software library
