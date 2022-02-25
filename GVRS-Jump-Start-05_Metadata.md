@@ -248,7 +248,7 @@ feasible to do so.
 # Using metadata to create a georeferenced image
 Having covered the GVRS metadata classes and methods, we are now ready to discuss
 how GVRS' support of metadata allowed us to create the Google Earth image that we
-showed at the beginning of this article. While Google Earth does not support GVRS images,
+showed at the beginning of this article. While Google Earth does not support GVRS data products,
 it does support georeferenced [TIFF](https://en.wikipedia.org/wiki/TIFF) formatted images.
 So we used GVRS to produce a [GeoTIFF](https://en.wikipedia.org/wiki/GeoTIFF) that could be displayed in Google Earth.
 
