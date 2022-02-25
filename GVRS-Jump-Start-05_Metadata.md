@@ -165,8 +165,8 @@ of metadata objects.
 
     int []result1 = example1.getIntegers(); // returns array of length 1
     int []result2 = example2.getIntegers(); // returns array of length 3
-    int result1a = example1.getInteger();    // returns integer value 8675309
-    int result2a = example2.getInteger();   // returns integer value 1.
+    int result1a  = example1.getInteger();    // returns integer value 8675309
+    int result2a  = example2.getInteger();   // returns integer value 1.
    
     gvrs.writeMetadata(example1);
     gvrs.writeMetadata(example2);
@@ -282,10 +282,10 @@ used to integrate GVRS products into other data systems.
 
 And, finally, the shaded-relief example also gives us an opportunity to look
 at how we can use the record-ID element of the GvrsMetadata class.
-While GvrsMetadata objects are identified by name, TIFF tag use a numeric ID. The TIFF specification includes
-quite a few tag definitions, but for this article we will limit ourselves to just one.
-TIFF tag number 33922, the “Model Tiepoint Tag”, gives a set of floating-point parameters
-for tying pixels to real-valued Cartesian coordinates. To transcribe the Model Tiepoint Tag
+While GvrsMetadata objects are identified by name and a numeric ID, TIFF tags use just a numeric ID.
+The TIFF specification includes quite a few tag definitions, but for this article we will limit ourselves
+to just one: TIFF tag number 33922, the “Model Tie Point" tag.  Tag 33922 gives a set of floating-point parameters
+for tying pixels to real-valued Cartesian coordinates. To transcribe the Model Tie Point tag
 to a GvrsMetadata element, we simply declare a GvrsMetadata object with the
 name “TIFF” and the record ID 33922.
 
