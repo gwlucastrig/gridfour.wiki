@@ -157,8 +157,8 @@ geographic coordinates in the order latitude followed by longitude.
         GridPoint grid;
         for (Place place : places) {
             grid       = gvrs.mapGeographicToGridPoint(place.latitude, place.longitude);
-            int row    = grid.getIntegerRow();
-            int column = grid.getIntegerColumn();
+            int row    = grid.getRowInt();
+            int column = grid.getColumnInt();
             float z    = zElement.readValue(row, column);
             System.out.format("%-30s %7.2f,  %7.2f, %12.1f%n",
               place.name, place.latitude, place.longitude, z);
