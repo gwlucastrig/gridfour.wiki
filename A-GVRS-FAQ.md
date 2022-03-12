@@ -98,7 +98,7 @@ We like to think so. You can read about our test results at
 [GVRS Performance for Data Reading, Writing, and Compression](https://gwlucastrig.github.io/GridfourDocs/notes/GVRS_Performance.html).
 
 # Is GVRS intended to compete with NetCDF?  
-Not even close... NetCDF is a well-established, widely used raster 
+No. Not even close... NetCDF is a well-established, widely used raster 
 data-exchange format that is well-funded and has a large user base
 and developer community. GVRS is a new project with a tiny user base
 and a small group of volunteer developers. More importantly, the two products
