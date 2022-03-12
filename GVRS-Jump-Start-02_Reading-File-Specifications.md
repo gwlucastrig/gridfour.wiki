@@ -304,8 +304,8 @@ The GridPoint has variations for obtaining either real or integer values.
     GridPoint gridPoint = spec.mapGeographicToGridPoint(latitude, longitude);
     double row     = gridPoint.getRow();
     double column  = gridPoint.getColumn();
-    int    iRow    = gridPoint.getIntegerRow();      // (int)(row+0.5)
-    int    iColumn = gridPoint.getIntegerColumn();   // (int)(column+0.5)
+    int    iRow    = gridPoint.getRowInt();      // (int)(row+0.5)
+    int    iColumn = gridPoint.getColumnInt();   // (int)(column+0.5)
 
 
 ## Geographic coordinates and datums
