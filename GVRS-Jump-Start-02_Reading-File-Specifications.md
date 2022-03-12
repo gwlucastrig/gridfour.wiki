@@ -294,14 +294,14 @@ to another. The verb "map" is borrowed from mathematics, where it is often used 
 synonym for a function &#40;see [Wikipedia, "Map (mathematics)"](https://en.wikipedia.org/wiki/Map_(mathematics))&#41;.
 Here's an example of one pair of mapping methods:
 
-    GvrsGridPoint gridPoint = spec.mapGeographicToGridPoint(latitude, longitude);
-    GvrsGeoPoint  geoPoint  = spec.mapGridToGeoPoint(gridPoint.getRow(), gridPoint.getColumn());
+    GridPoint gridPoint = spec.mapGeographicToGridPoint(latitude, longitude);
+    GeoPoint  geoPoint  = spec.mapGridToGeoPoint(gridPoint.getRow(), gridPoint.getColumn());
 
 Even though grid cells are accessed by integral row and column indices, the row and column values
-stored in the GvrsGridPoint instance use real-valued coordinates to support interpolation or similar operations.
-The GvrsGridPoint has variations for obtaining either real or integer values.
+stored in the GridPoint instance use real-valued coordinates to support interpolation or similar operations.
+The GridPoint has variations for obtaining either real or integer values.
 
-    GvrsGridPoint gridPoint = spec.mapGeographicToGridPoint(latitude, longitude);
+    GridPoint gridPoint = spec.mapGeographicToGridPoint(latitude, longitude);
     double row     = gridPoint.getRow();
     double column  = gridPoint.getColumn();
     int    iRow    = gridPoint.getIntegerRow();      // (int)(row+0.5)

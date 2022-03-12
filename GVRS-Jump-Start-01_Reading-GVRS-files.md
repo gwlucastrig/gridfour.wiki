@@ -154,7 +154,7 @@ geographic coordinates in the order latitude followed by longitude.
 
     try (GvrsFile gvrs = new GvrsFile(file, "r")) {
         GvrsElement zElement = gvrs.getElement("z");
-        GvrsGridPoint grid;
+        GridPoint grid;
         for (Place place : places) {
             grid       = gvrs.mapGeographicToGridPoint(place.latitude, place.longitude);
             int row    = grid.getIntegerRow();
@@ -203,7 +203,7 @@ and latitude (e.g. the y coordinate) second.
 
     GvrsElement zElement = gvrs.getElement("z");
     GvrsInterpolatorBSpline interpolator = new GvrsInterpolatorBSpline(zElement);
-    GvrsGridPoint grid;
+    GridPoint grid;
     for (Place place : places) {
         double zInterp = interpolator.z(place.longitude, place.latitude);
         grid           = gvrs.mapGeographicToGridPoint(place.latitude, place.longitude);
