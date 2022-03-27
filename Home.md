@@ -18,7 +18,7 @@ list of articles in the panel on the right side of this page.
   the Gridfour Software Project. 
    
 ## Articles on General Topics
-In addition to Gridfour-focused subject matter, our [Gridfour Project Documentation page](https://gwlucastrig.github.io/GridfourDocs/notes/index.html) also
+In addition to Gridfour-focused subject matter, our [Gridfour Application Notes page](https://gwlucastrig.github.io/GridfourDocs/notes/index.html) also
 covers related topics. Even if you are not using Gridfour, you may find information on our
 Users Notes page that assists you in working with raster data.  Our notes pages cover
 everything from data-compression algorithms for raster products, to rendering techniques, and
