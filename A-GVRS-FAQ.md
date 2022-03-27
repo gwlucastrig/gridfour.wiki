@@ -103,8 +103,7 @@ data-exchange format that is well-funded and has a large user base
 and developer community. GVRS is a new project with a tiny user base
 and a small group of volunteer developers. More importantly, the two products
 tackle much different problems. NetCDF is primarily intended as a tool
-for distributing data. GVRS is primary intended as an API for processing
-data products.
+for distributing data. GVRS is primary intended to assist in its production.
 
 The other difference between the two software products is complexity.
 NetCDF implements a broad set of requirements. But providing so many
