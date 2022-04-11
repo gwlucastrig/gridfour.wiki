@@ -67,4 +67,50 @@ ran in parallel, the two faster compressors (Huffman and Deflate) would finish
 before LSOP, but the compression process could not complete until all three finished.
 Thus, the total time to process was driven by the time required
 for the longest-duration processor.
+
+As noted above, the main compressor module needs to wait for all three compressors to finish
+their work before it can move forward with its own processing. Thus the compression
+module implements a kind of "barrier" point where it pauses until the individual compressors
+are finished.  The Java standard API features two classes &#8211; CyclicBarrier and Phaser &#8211;
+that provide execution barriers. Either would have worked for our compression threads. But,
+for GVRS, we also wanted to take advantage of the capabilities of a Java thread pool.
+In particular, we wanted to be able to reuse our compression threads and avoid
+the overhead of creating and terminating a large number of threads.  So the Gridfour project
+implemented a class called TaskGroupExecutor that extends the Java ThreadPoolExecutor and
+adds logic for waiting for a group of tasks to complete.  
+
+The use of the TaskGroupExecutor  is illustrated in the code fragment below:
+ ```
+     System.out.println("Begin Test");
+	 
+     TaskGroupExecutor exec = new TaskGroupExecutor(4);
+     exec.groupExecute(new TestRunnable("alpha  ", 13)); // The test Runnable prints start message
+     exec.groupExecute(new TestRunnable("beta   ", 5));  // including its name and its thread identifier,
+     exec.groupExecute(new TestRunnable("gamma  ", 3));  // then sleeps the designated time, and
+     exec.groupExecute(new TestRunnable("delta  ", 2));  // finally prints an end message.
+     exec.groupWaitUntilDone();
+	 
+     System.out.println("Completion of Test");
+     exec.shutdown();
+```
+The call to groupExecute() indicates that the Runnable being executed is to be treated
+as part of a group of tasks.  The groupWaitUntiDone() method simply waits until all
+tasks in the group have completed.  The TaskGroupExecutor also implements logic
+for exception handling and determining the status of a processing operation.
+Like the Java ThreadPoolExecutor, the TaskGroupExecutor can be used and reused
+many times until it is shutdown when no longer needed.
+ 
+The code shown above prints the following text:
+```
+     Begin Test
+     Start alpha   pool-1-thread-1
+     Start delta   pool-1-thread-4
+     Start gamma   pool-1-thread-3
+     Start beta    pool-1-thread-2
+     End   delta
+     End   gamma
+     End   beta
+     End   alpha
+     Completion of Test
+``` 
  
