@@ -101,9 +101,10 @@ as part of a group of tasks.  The groupWaitUntiDone() method simply waits until 
 tasks in the group have completed.  The TaskGroupExecutor also implements logic
 for exception handling and determining the status of a processing operation.
 Like the Java ThreadPoolExecutor, the TaskGroupExecutor can be used and reused
-many times until it is shutdown when no longer needed.
+many times until it is no longer needed. When an application is done using the
+executor, it can dispose of it through a call to shutdown().
  
-The code shown above prints the following text:
+The example code shown above prints the following text:
 ```
      Begin Test
      Start alpha   pool-1-thread-1
