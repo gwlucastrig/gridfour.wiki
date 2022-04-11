@@ -28,8 +28,8 @@ Using the optional multi-threaded approach, the GVRS API attempts to reduce
 the time required to compress data by running the three compressors
 in parallel.  The table below gives times-to-compress results from tests conducted
 using the PackageData.java application which is included in the Gridfour software distribution.
-The tests were run on a medium-powered laptop computer with a fast Solid-State Disk drive (SSD)
-and multiple CPU's. Both the ETOPO1 and GEBCO 2020 products give world-wide surface elevation and ocean bathymetry
+The tests were run on a medium-powered laptop computer with a fast Solid-State Drive (SSD)
+and multiple CPU's. Both the ETOPO1 and GEBCO 2020 products give worldwide surface elevation and ocean bathymetry
 data. GEBCO 2020 has a higher resolution and contains a substantially larger number
 of grid cells than ETOPO1, thus it requires more processing time.
 
@@ -63,7 +63,7 @@ we recorded the following times for processing ETOPO1:
 When both ETOPO1 and GEBCO 2020 were processed in single-thread mode, the overall
 contribution of data compression to the total time required to process the data
 was the sum of the individual times for processing.  When the three compressors
-ran in parallel, the two faster compressors (Huffman and Deflate) would finished
+ran in parallel, the two faster compressors (Huffman and Deflate) would finish
 before LSOP, but the compression process could not complete until all three finished.
 Thus, the total time to process was driven by the time required
 for the longest-duration processor.
