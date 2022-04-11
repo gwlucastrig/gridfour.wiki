@@ -114,4 +114,6 @@ The code shown above prints the following text:
      End   alpha
      Completion of Test
 ``` 
- 
+The TaskGroupExecutor class is part of the public API in the Gridfour software library and can be used by
+any application that requires its functions. You may view the source code for the class at
+[TaskGroupExecutor.java](https://github.com/gwlucastrig/gridfour/blob/master/core/src/main/java/org/gridfour/util/concurrent/TaskGroupExecutor.java) 
