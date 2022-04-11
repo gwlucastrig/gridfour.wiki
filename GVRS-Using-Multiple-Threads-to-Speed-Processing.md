@@ -68,6 +68,7 @@ before LSOP, but the compression process could not complete until all three fini
 Thus, the total time to process was driven by the time required
 for the longest-duration processor.
 
+## Coordinating a group of threads
 As noted above, the main compressor module needs to wait for all three compressors to finish
 their work before it can move forward with its own processing. Thus the compression
 module implements a kind of "barrier" point where it pauses until the individual compressors
