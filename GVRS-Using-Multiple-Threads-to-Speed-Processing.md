@@ -84,11 +84,13 @@ The use of the TaskGroupExecutor  is illustrated in the code fragment below:
  ```
      System.out.println("Begin Test");
 	 
-     TaskGroupExecutor exec = new TaskGroupExecutor(4);
+     TaskGroupExecutor exec = new TaskGroupExecutor(4);  // Allocates 4 threads
+
      exec.groupExecute(new TestRunnable("alpha  ", 13)); // The test Runnable prints start message
      exec.groupExecute(new TestRunnable("beta   ", 5));  // including its name and its thread identifier,
      exec.groupExecute(new TestRunnable("gamma  ", 3));  // then sleeps the designated time, and
      exec.groupExecute(new TestRunnable("delta  ", 2));  // finally prints an end message.
+
      exec.groupWaitUntilDone();
 	 
      System.out.println("Completion of Test");
