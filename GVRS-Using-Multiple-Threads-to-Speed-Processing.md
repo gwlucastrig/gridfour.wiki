@@ -116,4 +116,15 @@ The code shown above prints the following text:
 ``` 
 The TaskGroupExecutor class is part of the public API in the Gridfour software library and can be used by
 any application that requires its functions. You may view the source code for the class at
-[TaskGroupExecutor.java](https://github.com/gwlucastrig/gridfour/blob/master/core/src/main/java/org/gridfour/util/concurrent/TaskGroupExecutor.java) 
+[TaskGroupExecutor.java](https://github.com/gwlucastrig/gridfour/blob/master/core/src/main/java/org/gridfour/util/concurrent/TaskGroupExecutor.java).
+
+# Future Work
+The time required to compress data is driven by the longest of the three compressor procedures, the LSOP implementation.
+The first step in LSOP compression is an analysis operation that processes a grid to compute prediction
+parameters. As with many grid-based operations, the analysis is easily divided into operations over a set of smaller grids
+that could be processed using parallel threads. This analysis is followed by a pair of conventional compression
+operations (Huffman and Deflate) that could also be conducted in parallel.  So it is feasible to further reduce the time
+required by the LSOP compressor, and thus the overall time to process a GVRS data set. This idea will be the topic
+of future investigations.  
+
+To learn more about the LSOP compressor, see our Application Note [Loss Compression for Raster Data using Optimal Predictors](https://gwlucastrig.github.io/GridfourDocs/notes/CompressionUsingOptimalPredictors.html)
