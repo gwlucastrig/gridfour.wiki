@@ -1,8 +1,8 @@
  
 # Introduction
-
 Recently, the Gridfour project implemented a multi-threaded approach to performing
 data compression when writing raster products to files using the GVRS API.
+
 The Gridfour library implements three separate compressors:
  
 1. Huffman coding
@@ -48,7 +48,7 @@ by nearly 50 percent.
 The Gridfour compressors tend to be CPU-intensive processes. In fact, when we tested
 the time to store the ETOPO1 data in uncompressed format running on the 
 same machine that produced the results above, the data set required only 7.5 seconds
-for processing. So fully almost 94 percent of the run time for ETOPO1 was spent
+for processing. So almost 94 percent of the run time for ETOPO1 was spent
 compressing the data.
 
 Running the compressors through a profiler (from the Netbeans IDE),
