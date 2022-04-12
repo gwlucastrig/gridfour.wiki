@@ -72,11 +72,11 @@ for the longest-duration processor.
 As noted above, the main compressor module needs to wait for all three compressors to finish
 their work before it can move forward with its own processing. Thus the compression
 module implements a kind of "barrier" point where it pauses until the individual compressors
-are finished.  The Java standard API features two classes &#8211; CyclicBarrier and Phaser &#8211;
-that provide execution barriers. Either would have worked for our compression threads. But,
-for GVRS, we also wanted to take advantage of the capabilities of a Java thread pool.
+are finished.  The Java standard API features two classes that provide execution barriers: 
+CyclicBarrier, and Phaser. Either class would have worked for our compression threads. But,
+for the Gridfour software library, we also wanted to take advantage of the capabilities of a Java thread pool.
 In particular, we wanted to be able to reuse our compression threads and avoid
-the overhead of creating and terminating a large number of threads.  So the Gridfour project
+the overhead of creating and terminating a large number of threads.  So we
 implemented a class called TaskGroupExecutor that extends the Java ThreadPoolExecutor and
 adds logic for waiting for a group of tasks to complete.  
 
@@ -105,6 +105,7 @@ many times until it is no longer needed. When an application is done using the
 executor, it can dispose of it through a call to shutdown().
  
 The example code shown above prints the following text:
+
 ```
      Begin Test
      Start alpha   pool-1-thread-1
