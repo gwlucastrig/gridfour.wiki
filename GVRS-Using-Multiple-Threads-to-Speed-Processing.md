@@ -131,4 +131,5 @@ operations (Huffman and Deflate) that could also be conducted in parallel.  So i
 required by the LSOP compressor, and thus the overall time to process a GVRS data set. This idea will be the topic
 of future investigations.  
 
-To learn more about the LSOP compressor, see our Application Note [Lossless Compression for Raster Data using Optimal Predictors](https://gwlucastrig.github.io/GridfourDocs/notes/CompressionUsingOptimalPredictors.html)
+To learn more about the Lewis-Smith Optimal Predictor (LSOP) compression technique,
+see our Application Note [Lossless Compression for Raster Data using Optimal Predictors](https://gwlucastrig.github.io/GridfourDocs/notes/CompressionUsingOptimalPredictors.html)
