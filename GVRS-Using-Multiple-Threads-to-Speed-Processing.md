@@ -42,6 +42,14 @@ by nearly 50 percent.
 | GEBCO 2020 | 43200 x 86400 |   1985 seconds     |  1056 seconds   |
 
 
+## Activating the multi-threading option
+By default, the multi-threaded compression option is not enabled.  To activate it, an application
+simply switches on the option after a GvrsFile is constructed. An example is shown in the code fragment below:
+
+```
+    GvrsFile gvrsFile = new GvrsFile(outputFile,  gvrsFileSpecification);
+    gvrsFile.setMultiThreadingEnabled(true); 
+```
 
 ## How different compressors affect time-to-process
 
