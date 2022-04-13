@@ -150,3 +150,24 @@ of future investigations.
 
 To learn more about the Lewis-Smith Optimal Predictor (LSOP) compression technique,
 see our Application Note [Lossless Compression for Raster Data using Optimal Predictors](https://gwlucastrig.github.io/GridfourDocs/notes/CompressionUsingOptimalPredictors.html)
+
+## Using multiple threads for reading data
+While the overhead for decompressing data is much lower than it is for compression data, it is not negligible.
+Using multiple threads for reading compressed data may help to expedite decompression.
+
+Right now, reading the entire contents of the uncompressed version of the ETOPO1 data set requires 0.29 seconds. Reading the
+standard compressed version requires 3.33 seconds.  If LSOP is added to the compression, the read operation
+requires 8.16 seconds.
+
+These timing values show that when a GVRS file is compressed, most of the time accessing it is spent
+decompressing data. 
+
+The GVRS API reads raster data from a source file one tile at a time. And, currently, the decompression
+for those tiles also operates one tile at a time. So the time spent for decompression becomes a performance bottleneck.
+
+We are investigating an approach where multiple tiles can be decompressed simultaneously using multiple threads.
+In the proposed scheme, the GVRS API observes which tile an application is reading and tries to anticipate
+which one it will read next. It then uses an additional thread to decompress the anticipated tile
+at the same time the most recently requested tile is being decompressed. Provided that the anticipation
+logic has a high probability of making an accurate prediction, this approach could reduce the read times
+for compressed data by as much as 30 percent.
