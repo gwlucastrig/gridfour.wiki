@@ -159,13 +159,11 @@ Right now, our test computer can read the entire contents of the uncompressed ve
 in 0.29 seconds. Reading the standard compressed version requires 3.33 seconds.  And, if LSOP is added to the compression,
 the read operation requires 8.16 seconds.
 
-These timing values show that when a GVRS file is compressed, most of the time accessing it is spent
-decompressing data. 
+These statistics show that most of the time required to read a GVRS file is spent decompressing data. 
 
 The GVRS API reads raster data from a source file one tile at a time. And, currently, the decompression
 for those tiles also operates one tile at a time. So the time spent for decompression becomes a performance bottleneck.
-
-We are investigating an approach where multiple tiles can be decompressed simultaneously using multiple threads.
+To avoid that bottleneck, we are investigating an approach where multiple tiles can be decompressed simultaneously using multiple threads.
 In the proposed scheme, the GVRS API observes which tile an application is reading and tries to predict
 which one it will read next. It then uses an additional thread to decompress the anticipated tile
 at the same time the most recently requested tile is being decompressed. Provided that the predictions
