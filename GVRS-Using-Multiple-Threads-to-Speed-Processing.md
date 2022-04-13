@@ -130,6 +130,15 @@ The TaskGroupExecutor class is part of the public API in the Gridfour software l
 any application that requires its functions. You may view the source code for the class at
 [TaskGroupExecutor.java](https://github.com/gwlucastrig/gridfour/blob/master/core/src/main/java/org/gridfour/util/concurrent/TaskGroupExecutor.java).
 
+## GVRS compressor classes are not required to be thread-safe.
+
+When a GVRS file is opened for writing compressed data, a single instance of each compressor is created
+for internal use. If the application performs multiple write operations over the lifespan of a GVRS file object,
+the internal compressor instances are used over and over again. No new compressor objects are
+be constructed.  But even though compressor objects can be used multiple times, GVRS
+never accesses the same compressor object simultaneously in different threads. So there is no requirement
+for GVRS data compressors to be thread-safe.
+ 
 # Future Work
 The time required to compress data is driven by the longest of the three compressor procedures, the LSOP implementation.
 The first step in LSOP compression is an analysis operation that processes a grid to compute prediction
