@@ -45,6 +45,12 @@ many more:
 4. The GVRS open-architecture can assist you in developing and testing
    your own data compression algorithms.
 
+# What's the best way to get started with GVRS?
+We've written a series of "jump start" articles that show how to
+use the GVRS library.  The [Jump Start articles](https://github.com/gwlucastrig/gridfour/wiki/GVRS-Jump-Start-01_Reading-GVRS-files)
+cover the basics of using our software and provide details to help you get the best performance
+when integrating GVRS in your own applications.
+
 # Why did you write the GVRS API?
 We started the GVRS project because we needed a good test platform for
 investigating new ways of performing lossless data compression
