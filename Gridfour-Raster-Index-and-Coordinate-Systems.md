@@ -17,7 +17,8 @@ transmission between applications.
 ![Integer indices for raster data](images/CoordinateGrids/IntegerIndexing.png)
 
 # Real-valued coordinates for spatial data
-Many applications apply a spatial interpretation to raster data sets. In such cases, we extend the variables <i>i</i> and <i>j</i> to real-valued counterparts, <i>i&prime;</i> and <i>j&prime;</i>.  Cells are assigned as uniform width, <i>w</i>, and height, <i>h</i>.  The figure below shows an example of the assignments of coordinates to a raster product with a spatial basis.
+Many applications apply a spatial interpretation to raster data sets. In such cases, we extend the variables <i>i</i> and <i>j</i> to real-valued counterparts, <i>i&prime;</i> and <i>j&prime;</i>.  An "anchor point" designated <i>(x<sub>0</sub>, y<sub>0</sub>)</i> is attached to the center of the cell in the first row and first column of the grid. Cells are assigned as uniform width, <i>w</i>, and height, <i>h</i>.
+The figure below shows an example of the assignments of coordinates to a raster product with a spatial basis.
 
 ![Attaching real-valued coordinates to a grid](images/CoordinateGrids/RealValuedCoordinates.png)
 
@@ -28,4 +29,11 @@ located at the center of each grid cell. These points are assigned integral coor
 assigned non-integral coordinates.
 
 The center-point interpretation of data values is useful for interpolation, data-smoothing, digital filtering,
-and other applications that perform operations over a continuous surface.    
+and other applications that perform operations over a continuous surface.
+
+## Real-valued coordinate systems used in the GVRS API
+The Gridfour Virtual Raster Store (GVRS) API supports 3 real-valued coordinate systems:
+* <b>Grid Coordinates:</b> define a grid with an anchor point at (0,0) and cell of unit width and height. Grid coordinates
+are used to perform lookup operations on raster data sets.
+* <b>Cartesian Coordinates:</b> Text to follow
+* <b>Geographic Coordinates:</b> Text to follow 
