@@ -13,5 +13,18 @@ organized in row-major order. The small numbers to in the upper-left corner of e
 order of elements within the raster grid. This ordering scheme is also used when data is serialized for storage or
 transmission between applications.
 
+
+![Integer indices for raster data](images/CoordinateGrids/IntegerIndexing.png)
+
 # Real-valued coordinates for spatial data
-TBD
+Many applications apply a spatial interpretation to raster data sets. In such cases, we extend the variables <i>i</i> and <i>j</i> to real-valued counterparts, <i>i&prime;</i> and <i>j&prime;</i>.  Cells are assigned as uniform width, <i>w</i>, and height, <i>h</i>.  The figure below shows an example of the assignments of coordinates to a raster product with a spatial basis.
+
+![Attaching real-valued coordinates to a grid](images/CoordinateGrids/RealValuedCoordinates.png)
+
+## The center-point sample interpretation of data values
+The figure above shows points at the center of each raster cell. The Gridfour software library often (but not always) assumes that the data
+in a raster product with a spatial basis represents a continuous surface. The data values are treated as being tied to points
+located at the center of each grid cell. These points are assigned integral coordinates. 
+
+The center-point interpretation of data values is useful for interpolation, data-smoothing, digital filtering,
+and other applications that perform operations over a continuous surface.    
