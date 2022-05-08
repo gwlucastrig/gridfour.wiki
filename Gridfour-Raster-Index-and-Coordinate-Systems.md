@@ -32,8 +32,19 @@ The center-point interpretation of data values is useful for interpolation, data
 and other applications that perform operations over a continuous surface.
 
 ## Real-valued coordinate systems used in the GVRS API
-The Gridfour Virtual Raster Store (GVRS) API supports 3 real-valued coordinate systems:
-* <b>Grid Coordinates:</b> define a grid with an anchor point at (0,0) and cell of unit width and height. Grid coordinates
-are used to perform lookup operations on raster data sets.
-* <b>Cartesian Coordinates:</b> Text to follow
-* <b>Geographic Coordinates:</b> Text to follow 
+The Gridfour Virtual Raster Store (GVRS) API supports two broad categories of real-valued coordinate systems:
+* <b>Grid Coordinates:</b> are the row and column specifications <i>i&prime;</i> and <i>j&prime;</i> that were described above.
+Grid coordinates are used to perform lookup operations on raster data sets, and are also applied to interpolation operations. 
+* <b>Model Coordinates:</b> Are real-valued coordinates computed using information about the cell-size and anchor position
+described above. Currently, Gridfour defines specific kinds of model coordinates: Cartesian <i>(x, y)</i> and geographic coordinates
+(<i>latitude</i> and <i>longitude</i>).
+
+Internally, the GVRS API uses specifications about the anchor point and cell sizes to establish <i>affine transforms</i> for mapping model coordinates to grid coordinates.  The API also allows applications to specify custom affine transforms to support operations such as rotations, skewed axes, or reflections.
+
+## Raster data queries
+As an example of the way a raster-query operation might occur, consider the following steps:
+1. The application specifies a pair of model coordinates, <i>(x, y)</i>.
+2. An API transforms the model coordinates to grid coordinates <i>(i&prime;, j&prime;)</i> using an appropriate affine transform.
+3. The API performs a round-off operation to convert the grid coordinates to integer row and column indices <i>(i, j)</i>.
+4. If the data is stored in a one-dimensional array, the array index is computed as <i>index = i*nColumnsInGrid+j</i>. 
+ 
