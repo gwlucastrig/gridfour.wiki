@@ -24,7 +24,8 @@ Many applications apply a spatial interpretation to raster data sets. In such ca
 ## The center-point sample interpretation of data values
 The figure above shows points at the center of each raster cell. The Gridfour software library often (but not always) assumes that the data
 in a raster product with a spatial basis represents a continuous surface. The data values are treated as being tied to points
-located at the center of each grid cell. These points are assigned integral coordinates. 
+located at the center of each grid cell. These points are assigned integral coordinates. Points falling between data samples are
+assigned non-integral coordinates.
 
 The center-point interpretation of data values is useful for interpolation, data-smoothing, digital filtering,
 and other applications that perform operations over a continuous surface.    
