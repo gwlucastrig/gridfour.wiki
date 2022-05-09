@@ -4,20 +4,21 @@
 This wiki page describes the integer indexing and real-valued coordinate systems used in the Gridfour software library.
 
 # Integer indices for non-spatial data operations
-For applications that do not require a geometry-based operations, a raster data set can be viewed as a simple two-dimensional
+For applications that do not require geometry-based operations, a raster data set can be viewed as a simple two-dimensional
 array. In such cases, the data contained in the raster product can be accessed using integer indices. The figure below
 illustrates a typical layout of a non-spatial data grid. The the variable <i>i</i>
 is used to indicate row and <i>j</i> to indicate column.  Variables <i>z<sub>i,j</sub></i> give the values for each data cell.
 For reasons of software efficiency, the Gridfour library often uses arrays of one-dimension rather than two. In such cases the data is
-organized in row-major order. The small numbers to in the upper-left corner of each data cell in the figure represent the
-order of elements within the raster grid. This ordering scheme is also used when data is serialized for storage or
+organized in row-major order. The small numbers in the upper-left corner of each data cell in the figure represent the
+order of elements within the raster grid. They also correspond to the integer indices for array elements when the
+grid is stored in a one-dimensional array. This ordering scheme is also used when data is serialized for storage or
 transmission between applications.
 
 
 ![Integer indices for raster data](images/CoordinateGrids/IntegerIndexing.png)
 
 # Real-valued coordinates for spatial data
-Many applications apply a spatial interpretation to raster data sets. In such cases, we extend the variables <i>i</i> and <i>j</i> to real-valued counterparts, <i>i&prime;</i> and <i>j&prime;</i>.  An "anchor point" designated <i>(x<sub>0</sub>, y<sub>0</sub>)</i> is attached to the center of the cell in the first row and first column of the grid. Cells are assigned as uniform width, <i>w</i>, and height, <i>h</i>.
+Many applications apply a spatial interpretation to raster data sets. In such cases, we extend the variables <i>i</i> and <i>j</i> to real-valued counterparts, <i>i&prime;</i> and <i>j&prime;</i>.  An "anchor point" designated <i>(x<sub>0</sub>, y<sub>0</sub>)</i> is attached to the center of the cell in the first row and first column of the grid. Cells are treated as having a uniform width, <i>w</i>, and height, <i>h</i>.
 The figure below shows an example of the assignments of coordinates to a raster product with a spatial basis.
 
 ![Attaching real-valued coordinates to a grid](images/CoordinateGrids/RealValuedCoordinates.png)
@@ -33,11 +34,12 @@ and other applications that perform operations over a continuous surface.
 
 ## Real-valued coordinate systems used in the GVRS API
 The Gridfour Virtual Raster Store (GVRS) API supports two broad categories of real-valued coordinate systems:
-* <b>Grid Coordinates:</b> are the row and column specifications <i>i&prime;</i> and <i>j&prime;</i> that were described above.
+* <b>Grid Coordinates</b> are the row and column specifications <i>i&prime;</i> and <i>j&prime;</i> that were described above.
 Grid coordinates are used to perform lookup operations on raster data sets, and are also applied to interpolation operations. 
-* <b>Model Coordinates:</b> Are real-valued coordinates computed using information about the cell-size and anchor position
-described above. Currently, Gridfour defines specific kinds of model coordinates: Cartesian <i>(x, y)</i> and geographic coordinates
-(<i>latitude</i> and <i>longitude</i>).
+* <b>Model Coordinates</b> are real-valued coordinates computed using information about the cell-size and anchor position
+described above. Currently, Gridfour supports two subcategories for model coordinates: Cartesian <i>(x, y)</i> and geographic coordinates
+(<i>latitude</i> and <i>longitude</i>). Additional kinds of model coordinates (including polar and complex coordinates)
+may be considered in the future.
 
 Internally, the GVRS API uses specifications about the anchor point and cell sizes to establish <i>affine transforms</i> for mapping model coordinates to grid coordinates.  The API also allows applications to specify custom affine transforms to support operations such as rotations, skewed axes, or reflections.
 
