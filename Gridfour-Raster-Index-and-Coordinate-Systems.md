@@ -8,9 +8,9 @@ For applications that do not require geometry-based operations, a raster data se
 array. In such cases, the data contained in the raster product can be accessed using integer indices. The figure below
 illustrates a typical layout of a non-spatial data grid. The the variable <i>i</i>
 is used to indicate row and <i>j</i> to indicate column.  Variables <i>z<sub>i,j</sub></i> give the values for each data cell.
-For reasons of software efficiency, the Gridfour library often uses arrays of one-dimension rather than two. In such cases the data is
-organized in row-major order. The small numbers in the upper-left corner of each data cell in the figure represent the
-order of elements within the raster grid. They also correspond to the integer indices for array elements when the
+For reasons of software efficiency, the Gridfour library often uses arrays of one-dimension rather than two. In one-dimensional arrays,
+the data is organized in row-major order. The small numbers in the upper-left corner of each data cell in the figure represent the
+order of elements within the raster grid. They correspond to the integer indices for array elements when the
 grid is stored in a one-dimensional array. This ordering scheme is also used when data is serialized for storage or
 transmission between applications.
 
