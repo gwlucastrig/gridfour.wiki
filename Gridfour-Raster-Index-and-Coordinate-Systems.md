@@ -43,10 +43,24 @@ may be considered in the future.
 
 Internally, the GVRS API uses specifications about the anchor point and cell sizes to establish <i>affine transforms</i> for mapping model coordinates to grid coordinates.  The API also allows applications to specify custom affine transforms to support operations such as rotations, skewed axes, or reflections.
 
-## Raster data queries
+### Example 1: Raster data queries
 As an example of the way a raster-query operation might occur, consider the following steps:
 1. The application specifies a pair of model coordinates, <i>(x, y)</i>.
 2. An API transforms the model coordinates to grid coordinates <i>(i&prime;, j&prime;)</i> using an appropriate affine transform.
 3. The API performs a round-off operation to convert the grid coordinates to integer row and column indices <i>(i, j)</i>.
 4. If the data is stored in a one-dimensional array, the array index is computed as <i>index = i*nColumnsInGrid+j</i>. 
- 
+
+From the discussion above, we can express model coordinates in terms of <i>i&prime;</i> and <i>j&prime;</i> using the
+following
+
+![equations for x and y](images/CoordinateGrids/Image001.png)
+
+Solving for <i>i&prime;</i> and <i>j&prime;</i>, we find grid coordinates
+
+![equations for grid coordinates](images/CoordinateGrids/Image002.png)
+
+And finding the integer indices for row and column is simply a matter of round-off.
+
+![equations for row and column indices](images/CoordinateGrids/Image003.png)
+
+
