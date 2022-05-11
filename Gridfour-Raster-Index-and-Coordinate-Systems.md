@@ -63,4 +63,13 @@ And finding the integer indices for row and column is simply a matter of round-o
 
 ![equations for row and column indices](images/CoordinateGrids/image003.png)
 
+This computation is straightforward, but it has one complication. We wish to define our grid so that
+the corner points, <i>(x<sub>0</sub>, y<sub>0</sub>)</i> and <i>(x<sub>1</sub>, y<sub>1</sub>)</i>,
+are both in the domain of the raster.  But the coordinates for <i>(x<sub>1</sub>, y<sub>1</sub>)</i>
+will both round up to be outside the range of the integer indices (recall that we take integer
+indices starting at zero).
 
+To compensate for this behavior at the fringes of the data set, the Gridfour coordinate-to-index
+conversion methods (the "mapping" methods) apply logic to truncate values lying on the
+edges of the raster.
+ 
