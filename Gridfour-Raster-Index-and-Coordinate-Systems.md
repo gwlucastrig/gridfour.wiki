@@ -53,14 +53,14 @@ As an example of the way a raster-query operation might occur, consider the foll
 From the discussion above, we can express model coordinates in terms of <i>i&prime;</i> and <i>j&prime;</i> using the
 following
 
-![equations for x and y](images/CoordinateGrids/Image001.png)
+![equations for x and y](images/CoordinateGrids/image001.png)
 
 Solving for <i>i&prime;</i> and <i>j&prime;</i>, we find grid coordinates
 
-![equations for grid coordinates](images/CoordinateGrids/Image002.png)
+![equations for grid coordinates](images/CoordinateGrids/image002.png)
 
 And finding the integer indices for row and column is simply a matter of round-off.
 
-![equations for row and column indices](images/CoordinateGrids/Image003.png)
+![equations for row and column indices](images/CoordinateGrids/image003.png)
 
 
