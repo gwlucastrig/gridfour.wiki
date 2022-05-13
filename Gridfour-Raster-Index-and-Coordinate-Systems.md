@@ -64,7 +64,7 @@ And finding the integer indices for row and column is simply a matter of round-o
 ![equations for row and column indices](images/CoordinateGrids/image003.png)
 
 This computation is straightforward, but it has one complication.  In the 4-by-4
-grid shown in the figures above, the coordinates <i>(i&prime;, j&prime;)</i> for the point in the lower-left
+grid shown in the figures above, the coordinates <i>(i&prime;, j&prime;)</i> for the point in the lower-right
 corner are (3.5, 3.5). When we convert them to integer indices, their values round up to 4.
 Since Gridfour starts the indices for rows and columns at zero, the computed indices for the corner point
 would be out-of-range. As shown in the picture above, there is no value <i>z<sub>4,4</sub></i>.
