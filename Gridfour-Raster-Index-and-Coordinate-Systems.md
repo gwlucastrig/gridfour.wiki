@@ -77,8 +77,10 @@ edges of the raster.
 One of the motivations for treating the values in a raster as <i>point samples</i> is to support interpolation.
 The example below shows an example of a simple bilinear interpolation operating over the grid coordinate system.
 
-We wish to interpolate a value for point positioned somewhere between four sample points on the grid. The geometry
-for the interpolation is illustrated below.
+We wish to interpolate a value for point positioned somewhere between four sample points on the grid. The result
+will be a linear combination of the values <i>z<sub>i,j</sub></i>,  <i>z<sub>i,j+1</sub></i>, <i>z<sub>i+1,j+1</sub></i>,
+and <i>z<sub>i+1,j+1</sub></i>.  The geometry for the interpolation is illustrated below.
+
 ![interpolation geometry](images/CoordinateGrids/Interpolation.png) 
 
 
@@ -87,3 +89,11 @@ For interpolation, we do not round off the grid coordinates, but instead truncat
 in a set of 4 points taken from the overall raster.
 
 ![row and column indices for first interpolation point](images/CoordinateGrids/image004.png)
+
+We can find two parameters <i>s</i> and <i>t</i> in the range zero to one using
+
+![parameter computation](images/CoordinateGrids/image005.png)
+
+And the interpolated value can be computed using those parameters as shown
+
+![interpolation calculations](images/CoordinateGrids/image006.png)
