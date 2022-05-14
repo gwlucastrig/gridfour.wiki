@@ -53,7 +53,7 @@ As an example of the way a raster-query operation might occur, consider the foll
 3. The API performs a round-off operation to convert the grid coordinates to integer row and column indices <i>(i, j)</i>.
 4. If the data is stored in a one-dimensional array, the array index is computed as <i>index = i*nColumnsInGrid+j</i>. 
 
-From the discussion above, we can express model coordinates in terms of <i>i&prime;</i> and <i>j&prime;</i> using the
+From the discussion above, we can express model coordinates <i>(x, y)</i> in terms of <i>i&prime;</i> and <i>j&prime;</i> using the
 following
 
 ![equations for x and y](images/CoordinateGrids/image001.png)
