@@ -43,6 +43,9 @@ may be considered in the future.
 
 Internally, the GVRS API uses specifications about the anchor point and cell sizes to establish <i>affine transforms</i> for mapping model coordinates to grid coordinates.  The API also allows applications to specify custom affine transforms to support operations such as rotations, skewed axes, or reflections.
 
+## Examples
+The following examples illustrate the way the Gridfour API uses integer indices and real-valued grid and model coordinates.
+
 ### Example 1: Raster data look-up operation
 As an example of the way a raster-query operation might occur, consider the following steps:
 1. The application specifies a pair of model coordinates, <i>(x, y)</i>.
