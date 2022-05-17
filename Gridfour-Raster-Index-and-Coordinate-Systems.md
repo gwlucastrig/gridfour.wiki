@@ -1,5 +1,3 @@
-**Under Construction: New content coming soon**
-
 # Introduction
 This wiki page describes the integer indexing and real-valued coordinate systems used in the Gridfour software library.
 
@@ -88,8 +86,7 @@ position of the interpolation point is given by the grid coordinates <i>(i&prime
 will be a linear combination of the values <i>z<sub>i,j</sub></i>,  <i>z<sub>i,j+1</sub></i>, <i>z<sub>i+1,j</sub></i>,
 and <i>z<sub>i+1,j+1</sub></i>.  The geometry for the interpolation is illustrated below.
 
-![interpolation geometry](images/CoordinateGrids/Interpolation.png) 
-
+![interpolation geometry](images/CoordinateGrids/Interpolation.png)
 
 The indexing of points for interpolation is different from that used for the raster look-up operation.
 For interpolation, we do not round off the grid coordinates, but instead truncate their values to find the first corner
@@ -104,3 +101,23 @@ We can find two parameters <i>s</i> and <i>t</i> in the range zero to one using
 And the interpolated value can be computed using those parameters as shown
 
 ![interpolation calculations](images/CoordinateGrids/image006.png)
+
+### The limits of interpolation
+Interpolation techniques are only effective in regions that are bracketed by sample data values. As shown in
+the figure below, one consequence of the way Gridfour defines its coordinate systems is that the interpolated
+region is limited to a sub-domain of the overall raster bounds. In cases where an application requires
+values for points in the "fringe area" (shown in gray), the Gridfour API generally constrains the out-of-bounds
+coordinates to the limits of the interpolation region. Even if a point lies in a row that is in fringe area,
+it might still be possible to interpolate values based on colummn... and vice versa. However, in cases where
+a coordinate of interest lies entirely outside the domain of the raster (i.e. it is beyond the fringe),
+the Gridfour interpolators generally treat the value as undefined (typicaly as a floating point not-a-number value).
+
+![interpolation limits](images/CoordinateGrids/CoordinateGridFringe.png)
+
+# Conclusion
+There are other ways of specifying coordinate systems for rasters. For simplicity, Gridfour sticks to the
+system described above. In most cases, it is possible to specify a model coordinate system for Gridfour raster
+that is compatible with other data products.
+
+In designing the Gridfour API's we have tried to follow a consistent and predictable approach. The information
+supplied in this wiki article should help clarify that goal. 
