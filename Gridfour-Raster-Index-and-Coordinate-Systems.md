@@ -1,5 +1,7 @@
 # Introduction
 This wiki page describes the integer indexing and real-valued coordinate systems used in the Gridfour software library.
+The approach described below is used both for the Gridfour Virtual Raster Store (GVRS) API and for
+all other modules in the Gridfour system.
 
 # Integer indices for non-spatial data operations
 For applications that do not require geometry-based operations, a raster data set can be viewed as a simple two-dimensional
