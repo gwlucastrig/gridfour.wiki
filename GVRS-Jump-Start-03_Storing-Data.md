@@ -118,6 +118,7 @@ method provided by file specification.
         // establish the domain of the grid by assigning coordinates
         // to the first grid point (0, 0) and last grid point(nRow-1, nColumn-1)
         fileSpec.setCartesianCoordinates(-1.0, -1.0, 1.0, 1.0); // sets model to Cartesian coordinates
+
         File outputFileRef = new File("Example1.gvrs");
         try (GvrsFile gvrsFile = new GvrsFile(outputFileRef, fileSpec)) {
           GvrsElement zElement = gvrsFile.getElement("z");
