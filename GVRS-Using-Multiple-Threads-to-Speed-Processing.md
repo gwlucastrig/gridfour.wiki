@@ -180,6 +180,9 @@ seconds. So about 90 percent of the run time for accessing the ETOPO1 GVRS file 
 its content. But, by using a multi-threaded approach, we were able to reduce the time to access the entire ETOPO1 data
 to an average of 1.88 seconds.
 
+These timing results show that multi-threaded processing shaved 40 percent of the run time
+from a file-read operation when processing a representative data set.
+
 ## How multi-threaded reading works
 A GVRS file is organized in tiles. When an application performs a large number of read operations from
 a GVRS file, it accesses multiple tiles.  Ordinarily, the time needed to read those tiles is a sequential combination
@@ -199,6 +202,29 @@ accesses the grid in random order or across multiple scattered locations, predic
 The GVRS API is designed so that the cost of unsuccessful predictions is small.  Also, practical considerations
 currently require that all I/O operations for file-read access be performed in the primary GVRS thread (the
 thread from which the API is invoked). Even so, the multi-threaded approach is often worth consideration.
+
+# A caveat
+When using the multi-threaded options, it is imperative that the data files be closed through a proper call
+to the GvrsFile class's close() method.  This practice is always advised when working with file-based API's
+because it disposes of any system resources (such as open file handles) that may be associated with the
+class instance. But when working with the GVRS multi-threaded options, it is additionally important because the
+GvrsFile class uses the close() method to terminate the background threads and ensure that they are
+not left running after the file is no longer needed.
+
+In practice, we like to use the Java try-with-resources construct to ensure proper file closing.
+
+```
+    try(GvrsFile gvrsFile = new GvrsFile(outputFile,  gvrsFileSpecification))
+    {
+        gvrsFile.setMultiThreadingEnabled(true);
+        // Other operations as defined by application
+    }catch(IOException ioex){
+        // Action as required by application
+    } 
+``` 
+The GVRS API guarantees that background threads will be terminated even when I/O based operations
+terminate improperly due to an unexpected I/O exception.
+
 
 # Notes
 &#91;1&#93; Times for data reading operations are based on the "Tile Load" operation described in
