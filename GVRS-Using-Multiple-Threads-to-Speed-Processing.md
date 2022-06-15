@@ -171,7 +171,7 @@ by a substantial margin.
 
 For example, when the GVRS API reads data from a file, there are two cost factors:
 
-1. Access times for reading data from file.
+1. Access times for reading data from the file.
 2. Processing times for decompressing the data
 
 In our test operations reading the raw, uncompressed, version of the ETOPO1 global-scale
@@ -222,8 +222,8 @@ In practice, we like to use the Java try-with-resources construct to ensure prop
         // Action as required by application
     } 
 ``` 
-The GVRS API guarantees that background threads will be terminated even when I/O based operations
-terminate improperly due to an unexpected I/O exception.
+When used in a try-with-resources block, the GVRS API guarantees that background threads will be terminated even
+if I/O based operations terminate improperly due to an unexpected I/O exception.
 
 
 # Notes
