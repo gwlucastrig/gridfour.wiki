@@ -6,6 +6,10 @@ the project is introducing the use of multiple threads to expedite the reading o
 data from compressed GVRS files. The 1.0.3-SNAPSHOT version of the software is now available
 on Github.
 
+These notes describe the multi-threaded techniques that the Gridfour API uses for writing
+and reading data to and from GVRS files. They include code examples and enough background
+information to permit an application developer to use the multi-threaded options effectively.
+
 # Writing data using multiple threads
 
 When writing data to a GVRS file, the largest contributor
@@ -171,7 +175,7 @@ For example, when the GVRS API reads data from a file, there are two cost factor
 2. Processing times for decompressing the data
 
 In our test operations reading the raw, uncompressed, version of the ETOPO1 global-scale
-elevation data set (233 million points) required an average of 0.28 seconds <sup>&#91;1&#93;</sub>.  The compressed version required 3.09
+elevation data set (233 million points) required an average of 0.28 seconds <sup>&#91;1&#93;</sup>.  The compressed version required 3.09
 seconds. So about 90 percent of the run time for accessing the ETOPO1 GVRS file was the overhead for decompressing
 its content. But, by using a multi-threaded approach, we were able to reduce the time to access the entire ETOPO1 data
 to an average of 1.88 seconds.
