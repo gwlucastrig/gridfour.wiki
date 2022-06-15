@@ -4,7 +4,7 @@ For release 1.0.2, the Gridfour project implemented a multi-threaded approach to
 data compression when writing raster products to files using the GVRS API. Now, for Release 1.0.3,
 the project is introducing the use of multiple threads to expedite the reading of
 data from compressed GVRS files. The 1.0.3-SNAPSHOT version of the software is now available
-on Github.
+on Github.  The full 1.0.3 release is planned for late summer, 2022.
 
 These notes describe the multi-threaded techniques that the Gridfour API uses for writing
 and reading data to and from GVRS files. They include code examples and enough background
