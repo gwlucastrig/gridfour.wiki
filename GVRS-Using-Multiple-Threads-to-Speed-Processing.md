@@ -1,7 +1,17 @@
  
 # Introduction
-Recently, the Gridfour project implemented a multi-threaded approach to performing
-data compression when writing raster products to files using the GVRS API.
+For release 1.0.2, the Gridfour project implemented a multi-threaded approach to performing
+data compression when writing raster products to files using the GVRS API. Now, for Release 1.0.3,
+the project is introducing the use of multiple threads to expedite the reading of
+data from compressed GVRS files. The 1.0.3-SNAPSHOT version of the software is now available
+on Github.
+
+# Writing data using multiple threads
+
+When writing data to a GVRS file, the largest contributor
+to the overall time to process the data is the compression functions.
+This time can reduced by using multiple threads to conduct different processing
+operations in parallel.
 
 The Gridfour library implements three separate compressors:
  
@@ -139,7 +149,7 @@ be constructed.  But even though compressor objects can be used multiple times, 
 never accesses the same compressor object simultaneously in different threads. So there is no requirement
 for GVRS data compressors to be thread-safe.
  
-# Future Work
+## Future work for data compression
 The time required to compress data is driven by the longest of the three compressor procedures, the LSOP implementation.
 The first step in LSOP compression is an analysis operation that processes a grid to compute prediction
 parameters. As with many grid-based operations, the analysis is easily divided into operations over a set of smaller grids
@@ -151,20 +161,42 @@ of future investigations.
 To learn more about the Lewis-Smith Optimal Predictor (LSOP) compression technique,
 see our Application Note [Lossless Compression for Raster Data using Optimal Predictors](https://gwlucastrig.github.io/GridfourDocs/notes/CompressionUsingOptimalPredictors.html)
 
-## Using multiple threads for reading data
+# Reading data using multiple threads
+The recently implemented multi-threaded read operation can reduce time-to-access for GVRS files
+by a substantial margin.  
 
-Using multiple threads for reading compressed data may help to expedite file access.
+For example, when the GVRS API reads data from a file, there are two cost factors:
 
-Right now, our test computer can read the entire contents of the uncompressed version of the GVRS-formatted ETOPO1 data
-in 0.29 seconds. Reading the standard compressed version requires 3.33 seconds.  And, if LSOP is added to the compression,
-the read operation requires 8.16 seconds.
+1. Access times for reading data from file.
+2. Processing times for decompressing the data
 
-These statistics show that most of the time required to read a GVRS file is spent decompressing data. 
+In our test operations reading the raw, uncompressed, version of the ETOPO1 global-scale
+elevation data set (233 million points) required an average of 0.28 seconds <sup>&#91;1&#93;</sub>.  The compressed version required 3.09
+seconds. So about 90 percent of the run time for accessing the ETOPO1 GVRS file was the overhead for decompressing
+its content. But, by using a multi-threaded approach, we were able to reduce the time to access the entire ETOPO1 data
+to an average of 1.88 seconds.
 
-The GVRS API reads raster data from a source file one tile at a time. And, currently, the decompression
-for those tiles also operates one tile at a time. So the time spent for decompression becomes a performance bottleneck.
-To avoid that bottleneck, we are investigating an approach where multiple tiles can be decompressed simultaneously using multiple threads.
-In the proposed scheme, the GVRS API observes which tile an application is reading and tries to predict
-which one it will read next. It then uses an additional thread to decompress the anticipated tile
-at the same time the most recently requested tile is being decompressed. Provided that the predictions
-are accurate, this approach could reduce the read times for compressed data by as much as 30 percent.
+## How multi-threaded reading works
+A GVRS file is organized in tiles. When an application performs a large number of read operations from
+a GVRS file, it accesses multiple tiles.  Ordinarily, the time needed to read those tiles is a sequential combination
+of file access and decompression. But, if the application accesses tiles in a predictable order,
+the GVRS library can anticipate the next tile that the application will require. Using that prediction,
+it decompressed the content of the next tile in parallel with its main processing operations. Since the
+decompression happens in a parallel thread, it does not contribute to the overall time required
+to read the data.
+
+In practice, predictions are not always perfect. But the process only requires that the predicted tile added
+to the GVRS tile cache and be available for use in the near future. Fortunately, this condition applies
+to many situations.
+
+### Limitations
+There are, of course, situations in which future requires for tiles cannot be predicted. If an application
+accesses the grid in random order or across multiple scattered locations, predictions do not help.
+The GVRS API is designed so that the cost of unsuccessful predictions is small.  Also, practical considerations
+currently require that all I/O operations for file-read access be performed in the primary GVRS thread (the
+thread from which the API is invoked). Even so, the multi-threaded approach is often worth consideration.
+
+# Notes
+&#91;1&#93; Times for data reading operations are based on the "Tile Load" operation described in
+[GVRS Performance for Data Reading, Writing, and Compression](https://gwlucastrig.github.io/GridfourDocs/notes/GVRS_Performance.html) ).
+  
