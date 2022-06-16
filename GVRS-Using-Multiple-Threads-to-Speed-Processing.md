@@ -188,7 +188,7 @@ A GVRS file is organized in tiles. When an application performs a large number o
 a GVRS file, it accesses multiple tiles.  Ordinarily, the time needed to read those tiles is a sequential combination
 of file access and decompression. But, if the application accesses tiles in a predictable order,
 the GVRS library can anticipate the next tile that the application will require. Using that prediction,
-it decompressed the content of the next tile in parallel with its main processing operations. Since the
+it decompresses the content of the next tile in parallel with its main processing operations. Since the
 decompression happens in a parallel thread, it does not contribute to the overall time required
 to read the data.
 
@@ -198,7 +198,7 @@ there is a reasonably high probability that it will be accessed before it ages
 out of the cache, having it available represents a net gain in performance.
  
 ### Limitations
-There are, of course, situations in which future requires for tiles cannot be predicted. If an application
+There are, of course, situations in which future requirementss for tiles cannot be predicted. If an application
 accesses the grid in random order or across multiple scattered locations, predictions do not help.
 The GVRS API is designed so that the cost of unsuccessful predictions is small.  Also, practical considerations
 currently require that all I/O operations for file-read access be performed in the primary GVRS thread (the
