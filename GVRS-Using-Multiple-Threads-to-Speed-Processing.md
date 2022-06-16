@@ -1,10 +1,10 @@
  
 # Introduction
 For release 1.0.2, the Gridfour project implemented a multi-threaded approach to performing
-data compression when writing raster products to files using the GVRS API. Now, for Release 1.0.3,
+data compression when writing raster products to files using the GVRS API. Now, for release 1.0.3,
 the project is introducing the use of multiple threads to expedite the reading of
 data from compressed GVRS files. The 1.0.3-SNAPSHOT version of the software is now available
-on Github.  The full 1.0.3 release is planned for late summer, 2022.
+on Github.  The full 1.0.3 release is planned for late summer 2022.
 
 These notes describe the multi-threaded techniques that the Gridfour API uses for writing
 and reading data to and from GVRS files. They include code examples and enough background
@@ -192,10 +192,11 @@ it decompressed the content of the next tile in parallel with its main processin
 decompression happens in a parallel thread, it does not contribute to the overall time required
 to read the data.
 
-In practice, predictions are not always perfect. But the process only requires that the predicted tile added
-to the GVRS tile cache and be available for use in the near future. Fortunately, this condition applies
-to many situations.
-
+In practice, predictions are not always perfect. But, even if a predicted tile is not used
+immediately, it will be added to the GVRS cache and available for future use. As long as
+there is a reasonably high probability that it will be accessed before it ages
+out of the cache, having it available represents a net gain in performance.
+ 
 ### Limitations
 There are, of course, situations in which future requires for tiles cannot be predicted. If an application
 accesses the grid in random order or across multiple scattered locations, predictions do not help.
