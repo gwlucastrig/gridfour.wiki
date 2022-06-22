@@ -198,7 +198,7 @@ there is a reasonably high probability that it will be accessed before it ages
 out of the cache, having it available represents a net gain in performance.
  
 ### Limitations
-There are, of course, situations in which future requirementss for tiles cannot be predicted. If an application
+There are, of course, situations in which future requirements for tiles cannot be predicted. If an application
 accesses the grid in random order or across multiple scattered locations, predictions do not help.
 The GVRS API is designed so that the cost of unsuccessful predictions is small.  Also, practical considerations
 currently require that all I/O operations for file-read access be performed in the primary GVRS thread (the
