@@ -28,7 +28,7 @@ ETOPO1 file in just 1.88 seconds. <a href="#note1">&#91;1&#93;</a>
 
 ## How multi-threaded reading works
 A GVRS file is organized into tiles. When processing large raster data sets, the overall grid is divided into
-smaller sections, or "tiles", which can be read from a data set independently. The figure below shows one such partitioning
+smaller sections, or "tiles", which can be read from a data set independently. The figure below shows one such tiling
 scheme. <a href="#note2">&#91;2&#93;</a> 
 
 ![ten-degree tile scheme](images/PackingData/TileScheme.png)
