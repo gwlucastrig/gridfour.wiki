@@ -48,6 +48,11 @@ the content of the anticipated tile in parallel with its main processing operati
 happens in a parallel thread, it does not contribute to the overall time required to read the data.
 The anticipated tile is stored in the tile cache and kept ready until needed.
 
+In practice, predictions are not always perfect. But, even if a predicted tile is not used
+immediately, it will be added to the GVRS cache and available for future use. As long as
+there is a reasonably high probability that it will be accessed before it ages
+out of the cache, having it available represents a net gain in performance.
+
 The following code snippet shows an example of how an application could open a GVRS file
 for reading and enable multi-threaded processing:
 
@@ -62,11 +67,6 @@ for reading and enable multi-threaded processing:
     } 
 ``` 
 
-In practice, predictions are not always perfect. But, even if a predicted tile is not used
-immediately, it will be added to the GVRS cache and available for future use. As long as
-there is a reasonably high probability that it will be accessed before it ages
-out of the cache, having it available represents a net gain in performance.
- 
 ### Limitations
 There are, of course, situations in which future requirements for tiles cannot be predicted. If an application
 accesses the grid in random order or across multiple scattered locations, predictions do not help.
