@@ -257,7 +257,7 @@ if I/O based operations terminate improperly due to an unexpected I/O exception.
 # Notes
 <a name="note1"></a>&#91;1&#93; Times for data reading operations are based on the "Tile Load" operation described in
 [GVRS Performance for Data Reading, Writing, and Compression](https://gwlucastrig.github.io/GridfourDocs/notes/GVRS_Performance.html) ).
-Timing data was collected on a mig-range laptop computer with a Solid State Drive (SSD) storage device.
+Timing data was collected on a mid-range laptop computer with a Solid State Drive (SSD) storage device.
 
 <a name="note2"></a>&#91;2&#93; Although the picture shows a 10 degree tiling scheme, the actual ETOPO1 implementation uses a smaller tile size.
 The larger size was used for purposes of illustration.
