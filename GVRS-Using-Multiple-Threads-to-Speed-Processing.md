@@ -20,7 +20,7 @@ uncompressed version of ETOPO1 in  0.28 seconds. Reading the compressed version 
 So 90 percent of the time required to read the compressed version of the data is due
 to the extra processing required to decompress it.
 
-Clearly, we’d like to speed that up. Multi-threading offers a way to do just that.
+Clearly, we’d like to speed up file read operations. Multi-threading offers a way to do just that.
 By sharing the decompression operations across multiple concurrent processes, multi-threading
 techniques significantly reduce the amount of time required to access data.
 In fact, the Gridfour multi-threaded implementation allows us to read the compressed
