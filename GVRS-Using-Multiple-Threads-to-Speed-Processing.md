@@ -240,7 +240,7 @@ not left running after the file is no longer needed.
 In practice, we like to use the Java try-with-resources construct to ensure proper file closing.
 
 ```
-    try(GvrsFile gvrsFile = new GvrsFile(inputFile,  "rw"))
+    try(GvrsFile gvrsFile = new GvrsFile(inputFile,  "r"))
     {
         gvrsFile.setMultiThreadingEnabled(true);
         // Other operations as defined by application
