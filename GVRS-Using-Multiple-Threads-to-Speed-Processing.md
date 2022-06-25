@@ -4,7 +4,7 @@ For release 1.0.2, the Gridfour project implemented a multi-threaded approach to
 data compression when writing raster products to files using the GVRS API. Now, for release 1.0.3,
 the project is introducing the use of multiple threads to expedite the reading of
 data from compressed GVRS files. The 1.0.3-SNAPSHOT version of the software is now available
-on Github.  The full 1.0.3 release is planned for late summer 2022.
+on Github. The full 1.0.3 release is planned for late summer 2022.
 
 These notes describe the multi-threaded techniques that the Gridfour API uses for writing
 and reading data to and from GVRS files. They include code examples and enough background
@@ -13,8 +13,8 @@ information to permit an application developer to use the multi-threaded options
 # Reading data using multiple threads
 Throughout these wiki pages, we use the ETOPO1 global elevation and ocean depth data set as an
 example product for describing the Gridfour API. ETOPO1 consists of a grid of 233 million data points.
-When stored in the Gridfour Virtual Raster Store (GVRS) file format, it requires 456 megabytes of storage.
-When stored in the GVRS compressed format, it requires 106 megabytes. But, that reduction is storage space
+When stored witout compression in the Gridfour Virtual Raster Store (GVRS) file format, it requires 456 megabytes of storage.
+When stored with compression, the ETOPO1 data set requires only 106 megabytes. But that reduction in storage space
 comes with a cost. The Gridfour API can read the entire uncompressed version of ETOPO1 in  0.28 seconds.
 Reading the compressed version requires 3.09 seconds. So 90 percent of the time required to read
 the compressed version of the data is due to the extra processing required to decompress it.
@@ -33,7 +33,7 @@ smaller sections, or "tiles", which can be read from a data set independently. T
 
 When an application needs a single data value, the Gridfour API identifies the tile that contains
 the point of interest and reads it from the file. For a large number of read operations,
-multiple tiles may be required.  And naturally, each tile read operation carries two cost factors:
+multiple tiles may be required. And naturally, each tile read operation carries two cost factors:
 the time needs to read the encoded information from its data file, and the time needed to decompress
 that information so that it can be used. To avoid reading the same tile multiple times, the Gridfour API
 maintains an in-memory cache of decompressed tiles that are retained when needed and discarded
@@ -68,7 +68,7 @@ out of the cache, having it available represents a net gain in performance.
 ### Limitations
 There are, of course, situations in which future requirements for tiles cannot be predicted. If an application
 accesses the grid in random order or across multiple scattered locations, predictions do not help.
-The GVRS API is designed so that the cost of unsuccessful predictions is small.  Also, practical considerations
+The GVRS API is designed so that the cost of unsuccessful predictions is small. Also, practical considerations
 currently require that all I/O operations for file-read access be performed in the primary GVRS thread (the
 thread from which the API is invoked). Even so, the multi-threaded approach is often worth consideration.
 
@@ -103,7 +103,7 @@ of all three compressors.
 
 Using the optional multi-threaded approach, the GVRS API attempts to reduce
 the time required to compress data by running the three compressors
-in parallel.  The table below gives times-to-compress results from tests conducted
+in parallel. The table below gives times-to-compress results from tests conducted
 using the PackageData.java application which is included in the Gridfour software distribution.
 The tests were run on a medium-powered laptop computer with a fast Solid-State Drive (SSD)
 and multiple CPU's. Both the ETOPO1 and GEBCO 2020 products give worldwide surface elevation and ocean bathymetry
@@ -120,7 +120,7 @@ by nearly 50 percent.
 
 
 ## Activating the multi-threading option
-By default, the multi-threaded compression option is not enabled.  To activate it, an application
+By default, the multi-threaded compression option is not enabled. To activate it, an application
 simply switches on the option after a GvrsFile is constructed. An example is shown in the code fragment below:
 
 ```
@@ -147,7 +147,7 @@ we recorded the following times for processing ETOPO1:
 
 When both ETOPO1 and GEBCO 2020 were processed in single-thread mode, the overall
 contribution of data compression to the total time required to process the data
-was the sum of the individual times for processing.  When the three compressors
+was the sum of the individual times for processing. When the three compressors
 ran in parallel, the two faster compressors (Huffman and Deflate) would finish
 before LSOP, but the compression process could not complete until all three finished.
 Thus, the total time to process was driven by the time required
@@ -157,13 +157,13 @@ for the longest-duration processor.
 As noted above, the main compressor module needs to wait for all three compressors to finish
 their work before it can move forward with its own processing. Thus the compression
 module implements a kind of "barrier" point where it pauses until the individual compressors
-are finished.  The Java standard API features two classes that provide execution barriers: 
+are finished. The Java standard API features two classes that provide execution barriers: 
 CyclicBarrier, and Phaser. Either class would have worked for our compression threads. But,
 for the Gridfour software library, we also wanted to take advantage of the capabilities of a Java thread pool.
 In particular, we wanted to be able to reuse our compression threads and avoid
-the overhead of creating and terminating a large number of threads.  So we
+the overhead of creating and terminating a large number of threads. So we
 implemented a class called TaskGroupExecutor that extends the Java ThreadPoolExecutor and
-adds logic for waiting for a group of tasks to complete.  
+adds logic for waiting for a group of tasks to complete. 
 
 The use of the TaskGroupExecutor  is illustrated in the code fragment below:
  ```
@@ -182,8 +182,8 @@ The use of the TaskGroupExecutor  is illustrated in the code fragment below:
      exec.shutdown();
 ```
 The call to groupExecute() indicates that the Runnable being executed is to be treated
-as part of a group of tasks.  The groupWaitUntiDone() method simply waits until all
-tasks in the group have completed.  The TaskGroupExecutor also implements logic
+as part of a group of tasks. The groupWaitUntiDone() method simply waits until all
+tasks in the group have completed. The TaskGroupExecutor also implements logic
 for exception handling and determining the status of a processing operation.
 Like the Java ThreadPoolExecutor, the TaskGroupExecutor can be used and reused
 many times until it is no longer needed. When an application is done using the
@@ -212,7 +212,7 @@ any application that requires its functions. You may view the source code for th
 When a GVRS file is opened for writing compressed data, a single instance of each compressor is created
 for internal use. If the application performs multiple write operations over the lifespan of a GVRS file object,
 the internal compressor instances are used over and over again. No new compressor objects are
-be constructed.  But even though compressor objects can be used multiple times, GVRS
+be constructed. But even though compressor objects can be used multiple times, GVRS
 never accesses the same compressor object simultaneously in different threads. So there is no requirement
 for GVRS data compressors to be thread-safe.
  
@@ -221,9 +221,9 @@ The time required to compress data is driven by the longest of the three compres
 The first step in LSOP compression is an analysis operation that processes a grid to compute prediction
 parameters. As with many grid-based operations, the analysis is easily divided into operations over a set of smaller grids
 that could be processed using parallel threads. This analysis is followed by a pair of conventional compression
-operations (Huffman and Deflate) that could also be conducted in parallel.  So it is feasible to further reduce the time
+operations (Huffman and Deflate) that could also be conducted in parallel. So it is feasible to further reduce the time
 required by the LSOP compressor, and thus the overall time to process a GVRS data set. This idea will be the topic
-of future investigations.  
+of future investigations. 
 
 To learn more about the Lewis-Smith Optimal Predictor (LSOP) compression technique,
 see our Application Note [Lossless Compression for Raster Data using Optimal Predictors](https://gwlucastrig.github.io/GridfourDocs/notes/CompressionUsingOptimalPredictors.html)
@@ -231,7 +231,7 @@ see our Application Note [Lossless Compression for Raster Data using Optimal Pre
 
 # A caveat
 When using the multi-threaded options, it is imperative that the data files be closed through a proper call
-to the GvrsFile class's close() method.  This practice is always advised when working with file-based API's
+to the GvrsFile class's close() method. This practice is always advised when working with file-based API's
 because it disposes of any system resources (such as open file handles) that may be associated with the
 class instance. But when working with the GVRS multi-threaded options, it is additionally important because the
 GvrsFile class uses the close() method to terminate the background threads and ensure that they are
