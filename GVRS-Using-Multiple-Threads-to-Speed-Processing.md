@@ -10,6 +10,69 @@ These notes describe the multi-threaded techniques that the Gridfour API uses fo
 and reading data to and from GVRS files. They include code examples and enough background
 information to permit an application developer to use the multi-threaded options effectively.
 
+# Reading data using multiple threads
+Throughout these wiki pages, we use the ETOPO1 global elevation and ocean depth data set as an
+example product for describing the Gridfour API. ETOPO1 consists of a grid of 233 million data points.
+When stored in the Gridfour Virtual Raster Store (GVRS) file format, it requires 456 megabytes of storage.
+When stored in the GVRS compressed format, it requires 106 megabytes. But, that reduction is storage space
+comes with a cost. The Gridfour API can read the entire uncompressed version of ETOPO1 in  0.28 seconds.
+Reading the compressed version requires 3.09 seconds. So 90 percent of the time required to read
+the compressed version of the data is due to the extra processing required to decompress it.
+
+Clearly, we’d like to speed that up. Multi-threading offers a way to do just that.
+By sharing the decompression operations across multiple concurrent processes, multi-threading
+techniques significantly reduce the amount of time required to access data.
+In fact, the Gridfour multi-threaded implementation allows us to read the compressed
+ETOPO1 file in just 1.88 seconds. <sup>&#91;1&#93;</sup>
+
+## How multi-threaded reading works
+A GVRS file is organized into tiles. When processing large raster data sets, the overall grid is divided into
+smaller sections, or "tiles", which can be read from a data set independently. The figure below shows one such partitioning scheme. <sup>&#91;2&#93;</sup> 
+
+![ten-degree tile scheme](images/PackingData/TileScheme.png)
+
+When an application needs a single data value, the Gridfour API identifies the tile that contains
+the point of interest and reads it from the file. For a large number of read operations,
+multiple tiles may be required.  And naturally, each tile read operation carries two cost factors:
+the time needs to read the encoded information from its data file, and the time needed to decompress
+that information so that it can be used. To avoid reading the same tile multiple times, the Gridfour API
+maintains an in-memory cache of decompressed tiles that are retained when needed and discarded
+when no longer required.
+
+Ordinarily, the time needed to read those tiles is a sequential combination of file access 
+and decompression. But, if the application accesses tiles in a predictable order, the GVRS library
+can anticipate the next tile that the application will require. Using that prediction, it decompresses
+the content of the anticipated tile in parallel with its main processing operations. Since the decompression
+happens in a parallel thread, it does not contribute to the overall time required to read the data.
+The anticipated tile is stored in the tile cache and kept ready until needed.
+
+The following code snippet shows an example of how an application could open a GVRS file
+for reading and enable multi-threaded processing:
+
+```
+    File inputFile = new File("ExampleFileWithCompression.gvrs");
+    try(GvrsFile gvrsFile = new GvrsFile(inputFile,  "r"))
+    {
+        gvrsFile.setMultiThreadingEnabled(true);
+        // Other operations as defined by application
+    }catch(IOException ioex){
+        // Action as required by application
+    } 
+``` 
+
+In practice, predictions are not always perfect. But, even if a predicted tile is not used
+immediately, it will be added to the GVRS cache and available for future use. As long as
+there is a reasonably high probability that it will be accessed before it ages
+out of the cache, having it available represents a net gain in performance.
+ 
+### Limitations
+There are, of course, situations in which future requirements for tiles cannot be predicted. If an application
+accesses the grid in random order or across multiple scattered locations, predictions do not help.
+The GVRS API is designed so that the cost of unsuccessful predictions is small.  Also, practical considerations
+currently require that all I/O operations for file-read access be performed in the primary GVRS thread (the
+thread from which the API is invoked). Even so, the multi-threaded approach is often worth consideration.
+
+
 # Writing data using multiple threads
 
 When writing data to a GVRS file, the largest contributor
@@ -165,44 +228,6 @@ of future investigations.
 To learn more about the Lewis-Smith Optimal Predictor (LSOP) compression technique,
 see our Application Note [Lossless Compression for Raster Data using Optimal Predictors](https://gwlucastrig.github.io/GridfourDocs/notes/CompressionUsingOptimalPredictors.html)
 
-# Reading data using multiple threads
-The recently implemented multi-threaded read operation can reduce time-to-access for GVRS files
-by a substantial margin.  
-
-For example, when the GVRS API reads data from a file, there are two cost factors:
-
-1. Access times for reading data from the file.
-2. Processing times for decompressing the data
-
-In our test operations reading the raw, uncompressed, version of the ETOPO1 global-scale
-elevation data set (233 million points) required an average of 0.28 seconds <sup>&#91;1&#93;</sup>.  The compressed version required 3.09
-seconds. So about 90 percent of the run time for accessing the ETOPO1 GVRS file was the overhead for decompressing
-its content. But, by using a multi-threaded approach, we were able to reduce the time to access the entire ETOPO1 data
-to an average of 1.88 seconds.
-
-These timing results show that multi-threaded processing shaved 40 percent of the run time
-from a file-read operation when processing a representative data set.
-
-## How multi-threaded reading works
-A GVRS file is organized in tiles. When an application performs a large number of read operations from
-a GVRS file, it accesses multiple tiles.  Ordinarily, the time needed to read those tiles is a sequential combination
-of file access and decompression. But, if the application accesses tiles in a predictable order,
-the GVRS library can anticipate the next tile that the application will require. Using that prediction,
-it decompresses the content of the next tile in parallel with its main processing operations. Since the
-decompression happens in a parallel thread, it does not contribute to the overall time required
-to read the data.
-
-In practice, predictions are not always perfect. But, even if a predicted tile is not used
-immediately, it will be added to the GVRS cache and available for future use. As long as
-there is a reasonably high probability that it will be accessed before it ages
-out of the cache, having it available represents a net gain in performance.
- 
-### Limitations
-There are, of course, situations in which future requirements for tiles cannot be predicted. If an application
-accesses the grid in random order or across multiple scattered locations, predictions do not help.
-The GVRS API is designed so that the cost of unsuccessful predictions is small.  Also, practical considerations
-currently require that all I/O operations for file-read access be performed in the primary GVRS thread (the
-thread from which the API is invoked). Even so, the multi-threaded approach is often worth consideration.
 
 # A caveat
 When using the multi-threaded options, it is imperative that the data files be closed through a proper call
@@ -215,7 +240,7 @@ not left running after the file is no longer needed.
 In practice, we like to use the Java try-with-resources construct to ensure proper file closing.
 
 ```
-    try(GvrsFile gvrsFile = new GvrsFile(inputFile,  "r"))
+    try(GvrsFile gvrsFile = new GvrsFile(inputFile,  "rw"))
     {
         gvrsFile.setMultiThreadingEnabled(true);
         // Other operations as defined by application
@@ -230,4 +255,7 @@ if I/O based operations terminate improperly due to an unexpected I/O exception.
 # Notes
 &#91;1&#93; Times for data reading operations are based on the "Tile Load" operation described in
 [GVRS Performance for Data Reading, Writing, and Compression](https://gwlucastrig.github.io/GridfourDocs/notes/GVRS_Performance.html) ).
-  
+Timing data was collected on a mig-range laptop computer with a Solid State Drive (SSD) storage device.
+
+&#91;2&#93; Although the picture shows a 10 degree tiling scheme, the actual ETOPO1 implementation uses a smaller tile size.
+The larger size was used for purposes of illustration.
