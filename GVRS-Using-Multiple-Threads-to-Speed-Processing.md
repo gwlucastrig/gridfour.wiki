@@ -24,12 +24,12 @@ Clearly, we’d like to speed up file read operations. Multi-threading offers a 
 By sharing the decompression operations across multiple concurrent processes, multi-threading
 techniques significantly reduce the amount of time required to access data.
 In fact, the Gridfour multi-threaded implementation allows us to read the compressed
-ETOPO1 file in just 1.88 seconds. <sup>&#91;1&#93;</sup>
+ETOPO1 file in just 1.88 seconds. <a href="#note2">&#91;1&#93;</a>
 
 ## How multi-threaded reading works
 A GVRS file is organized into tiles. When processing large raster data sets, the overall grid is divided into
 smaller sections, or "tiles", which can be read from a data set independently. The figure below shows one such partitioning
-scheme. <a href="#note1">&#91;2&#93;</a> 
+scheme. <a href="#note2">&#91;2&#93;</a> 
 
 ![ten-degree tile scheme](images/PackingData/TileScheme.png)
 
@@ -259,5 +259,5 @@ if I/O based operations terminate improperly due to an unexpected I/O exception.
 [GVRS Performance for Data Reading, Writing, and Compression](https://gwlucastrig.github.io/GridfourDocs/notes/GVRS_Performance.html) ).
 Timing data was collected on a mig-range laptop computer with a Solid State Drive (SSD) storage device.
 
-&#91;2&#93; Although the picture shows a 10 degree tiling scheme, the actual ETOPO1 implementation uses a smaller tile size.
+<a name="note1"></a>&#91;2&#93; Although the picture shows a 10 degree tiling scheme, the actual ETOPO1 implementation uses a smaller tile size.
 The larger size was used for purposes of illustration.
