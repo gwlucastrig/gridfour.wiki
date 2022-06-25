@@ -13,7 +13,7 @@ information to permit an application developer to use the multi-threaded options
 # Reading data using multiple threads
 Throughout these wiki pages, we use the ETOPO1 global elevation and ocean depth data set as an
 example product for describing the Gridfour API. ETOPO1 consists of a grid of 233 million data points.
-When stored witout compression in the Gridfour Virtual Raster Store (GVRS) file format, it requires 456 megabytes of storage.
+When stored without compression in the Gridfour Virtual Raster Store (GVRS) file format, it requires 456 megabytes of storage.
 When stored with compression, the ETOPO1 data set requires only 106 megabytes. But that reduction in storage space
 comes with a cost. The Gridfour API can read the entire uncompressed version of ETOPO1 in  0.28 seconds.
 Reading the compressed version requires 3.09 seconds. So 90 percent of the time required to read
