@@ -28,7 +28,8 @@ ETOPO1 file in just 1.88 seconds. <sup>&#91;1&#93;</sup>
 
 ## How multi-threaded reading works
 A GVRS file is organized into tiles. When processing large raster data sets, the overall grid is divided into
-smaller sections, or "tiles", which can be read from a data set independently. The figure below shows one such partitioning scheme. <sup>&#91;2&#93;</sup> 
+smaller sections, or "tiles", which can be read from a data set independently. The figure below shows one such partitioning
+scheme. <a href="#note1">&#91;2&#93;</a> 
 
 ![ten-degree tile scheme](images/PackingData/TileScheme.png)
 
@@ -254,7 +255,7 @@ if I/O based operations terminate improperly due to an unexpected I/O exception.
 
 
 # Notes
-&#91;1&#93; Times for data reading operations are based on the "Tile Load" operation described in
+<a name="note1"></a>&#91;1&#93; Times for data reading operations are based on the "Tile Load" operation described in
 [GVRS Performance for Data Reading, Writing, and Compression](https://gwlucastrig.github.io/GridfourDocs/notes/GVRS_Performance.html) ).
 Timing data was collected on a mig-range laptop computer with a Solid State Drive (SSD) storage device.
 
