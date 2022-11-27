@@ -23,9 +23,9 @@ to register compression classes that belong to libraries external to Core.
 ## Implementing a BZip2 Compressor
 Suppose we were to write a compression class called CodecBZip2 that depended on the
 compression utilities in the Apache Compression Library (commons-compress-1.19.jar or more recent
-versions).   The class could be written by implementing the Gridfour interface IGvrsCompressorCodec:
+versions).   The class could be written by implementing the Gridfour interfaces ICompressionEncoder and ICompressionDecoder
 
-    public class CodecBzip2 implements IGvrsCompressorCodec {
+    public class CodecBzip2 implements ICompressionEncoder, ICompressionDecoder  {
         public CodecBzip2(){
         }
         // methods from interface as appropriate
