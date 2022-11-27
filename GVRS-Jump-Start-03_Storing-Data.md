@@ -7,7 +7,7 @@ GVRS files. [How to Package Data Using the GVRS Library](https://github.com/gwlu
 described the 
 [PackageData.java](https://github.com/gwlucastrig/gridfour/blob/master/demo/src/main/java/org/gridfour/demo/globalDEM/PackageData.java)
 application that is supplied as part of the Gridfour software distribution. PackageData
-is the application that was used to build the ETOPO1_comp.gvrs file that was used in the
+is the application that was used to build the ETOPO1_v1.0.4.gvrs file that was used in the
 previous articles. A lot of the discussion that follows is taken directly from that earlier article.
 But this article attempts to simplify the discussion and streamline the process.
 

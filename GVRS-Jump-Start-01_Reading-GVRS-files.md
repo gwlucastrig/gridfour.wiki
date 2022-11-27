@@ -8,7 +8,7 @@ the U.S. government's National Oceanographic and Atmospheric Administration (NOA
 It is available in the public domain and can be used free of charge.
 For this article, we used the open-source GVRS API to make a faithful transcription
 of the data from ETOPO1.  If you would like to obtain the GVRS-formatted version of 
-ETOPO1, you may download it from [ETOPO1_comp.gvrs](https://s3.amazonaws.com/gridfour.project.data/GVRS/ETOPO1_comp.gvrs)
+ETOPO1, you may download it from [ETOPO1_v1.0.4.gvrs](https://github.com/gwlucastrig/gridfour/releases/download/v1.0.4/ETOP_v1.0.4.gvrs)
 
 Here are a few statistics about the ETOPO1 data source:
 
@@ -30,7 +30,7 @@ by a factor of 30-to-1.
 
 The code snippet below illustrates the steps in opening a GVRS file.
 
-    File file = new File("ETOPO1_comp.gvrs");
+    File file = new File("ETOPO1_v1.0.4.gvrs");
     try (GvrsFile gvrs = new GvrsFile(file, "r")) {
       gvrs.summarize(System.out, false);
     } catch (IOException ioex) {
@@ -48,9 +48,9 @@ and in the GVRS API.
 
 The code snippet doesn't do much except to print a summary of the file organization
 to standard output. The text below gives an edited view of the summary
-for ETOPO1_comp.gvrs
+for ETOPO1_v1.0.4.gvrs
 
-    GVRS Raster File:   ETOPO1_comp.gvrs
+    GVRS Raster File:   ETOPO1_v1.0.4.gvrs
     UUID:               0eb855f0-aa4c-4c5f-a660-1fb8b4201a50
     Identification:     ETOPO1_Ice_c_gmt4.grd
 
@@ -87,7 +87,7 @@ The most interesting item in the summary block may be the table of _elements_ .
 
 GVRS elements provide the primary access point for reading data from a GVRS file.
 A GVRS file can contain one or more elements. ETOPO1 contains only a single value
-per grid cell, so its GVRS file specifies just one element. When I built ETOPO1_comp.gvrs,
+per grid cell, so its GVRS file specifies just one element. When I built ETOPO1_v1.0.4.gvrs,
 I assigned this element the name "z".  Names serve as a kind of _key-string_ for
 referring to elements in a GVRS file.
 
@@ -97,7 +97,7 @@ they are always given in the order row first and column second. In the example t
 the GvrsElement object we obtained for the name "z" is used to access the underlying
 data and obtain a value at the specified coordinates.
 
-    File file = new File("ETOPO1_comp.gvrs");
+    File file = new File("ETOPO1_v1.0.4.gvrs");
     try (GvrsFile gvrs = new GvrsFile(file, "r")) {
         GvrsElement zElement = gvrs.getElement("z");
         float value = zElement.readValue(1500, 1000);
@@ -105,7 +105,7 @@ data and obtain a value at the specified coordinates.
 
 When an application constructs a GvrsFile object, the GVRS API constructs
 a single GvrsElement instance for each element.  Since ETOPO1 contains
-only one data value (elevation), the GvrsFile instance constructed from ETOPO1_comp.gvrs
+only one data value (elevation), the GvrsFile instance constructed from ETOPO1_v1.0.4.gvrs
 contains only a single GvrsElement instance.  When required, however, the GVRS API
 supports multiple elements per file.  
 

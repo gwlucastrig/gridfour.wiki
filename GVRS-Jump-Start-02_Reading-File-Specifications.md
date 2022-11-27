@@ -23,7 +23,7 @@ The code snippet below opens the ETOPO1 GVRS file that was introduced in the
 previous article.  It extracts a safe copy of the file-specification
 object, and uses it to print some descriptive information about the file.
 
-    File file = new File("ETOPO1_comp.gvrs");
+    File file = new File("ETOPO1_v1.0.4.gvrs");
     try (GvrsFile gvrs = new GvrsFile(file, "r")) {
       GvrsFileSpecification spec = gvrs.getSpecification();
 
@@ -144,7 +144,7 @@ I will be covering GVRS elements in more detail in a future article.
 The previous article in this series showed how to obtain data for individual raster cells in a GVRS file
 using a "read" method as shown in the code snippet below:
 
-    File file = new File("ETOPO1_comp.gvrs");
+    File file = new File("ETOPO1_v1.0.4.gvrs");
     try (GvrsFile gvrs = new GvrsFile(file, "r")) {
         GvrsElement zElement = gvrs.getElement("z");
         float value = zElement.readValue(1500, 1000);
@@ -189,7 +189,7 @@ The Gridfour software library provides a utility API for handling CPT files.
     File paletteFile = new File("ETOPO1.cpt");
     CptReader cptReader = new CptReader();
     ColorPaletteTable cpt = cptReader.read(paletteFile);
-    File file = new File("ETOPO1_comp.gvrs");
+    File file = new File("ETOPO1_v1.0.4.gvrs");
     try (GvrsFile gvrs = new GvrsFile(file, "r")) {
       gvrs.setTileCacheSize(GvrsCacheSize.Large);
       GvrsFileSpecification spec = gvrs.getSpecification();
@@ -314,7 +314,7 @@ I will address it here briefly. At this time, the Gridfour project has not integ
 for datums in our geographic coordinate implementation. The GVRS API leaves it to the application
 developer to ensure that all geographic coordinates passed to the code are in a consistent datum.
 For GIS specialists, GVRS does support the specification of Well-Known-Text (WKT) as part of
-a file specification. In fact, the ETOPO1_comp.gvrs file includes a WKT metadata block. 
+a file specification. In fact, the ETOPO1_v1.0.4.gvrs file includes a WKT metadata block. 
 
 
 
