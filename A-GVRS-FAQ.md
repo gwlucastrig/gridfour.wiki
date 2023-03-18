@@ -164,8 +164,10 @@ data products from accidental obsolescence.
 
 
 # Is the GVRS file format documented?
-Not yet. Documenting the GVRS file format will be our highest priority
-once Version 1.0 of the software is released. 
+Yes.  A PDF document giving a full description of the GVRS file format can be found under the [Gridfour Project Notes](https://gwlucastrig.github.io/GridfourDocs/notes/index.html) page.  For anyone interested in working on the GVRS API
+or implementing new code to read GVRS files, we've also posted a suite of test files as part of the
+[Resources](https://github.com/gwlucastrig/gridfour/tree/master/core/src/test/resources/org/gridfour/gvrs/SampleFiles)
+collection in our standard software distribution.
 
 # How do you pronounce "GVRS" ?
 In English, you may find it convenient to pronounce GVRS as "givers". It will be interesting
