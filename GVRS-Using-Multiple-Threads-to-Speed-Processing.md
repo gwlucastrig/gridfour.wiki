@@ -1,6 +1,6 @@
  
 # Introduction
-As of release 1.0.4, the Gridfour software library supports the use of multiple-thread techniques
+As of release 1.0.4, the Gridfour software library supports the use of multi-threading techniques
 to expedite the reading and writing of compressed data.
 
 These notes describe the multi-threaded techniques that the Gridfour API uses for writing
