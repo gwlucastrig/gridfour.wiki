@@ -8,8 +8,8 @@ the U.S. government's National Oceanographic and Atmospheric Administration (NOA
 It is available in the public domain and can be used free of charge.
 For this article, we used the open-source GVRS API to make a faithful transcription
 of the data from ETOPO1.  If you would like to obtain the GVRS-formatted version of 
-ETOPO1, you may download it from [ETOPO1_v1.0.4.gvrs](https://github.com/gwlucastrig/gridfour/releases/download/v1.0.4/ETOP_v1.0.4.gvrs)
-
+ETOPO1, you may download it from [ETOPO1_v1.0.4.gvrs](https://github.com/gwlucastrig/gridfour/releases/download/v1.0.4/ETOPO1_v1.0.4.gvrs)
+ 
 Here are a few statistics about the ETOPO1 data source:
 
 1. Grid size 10800 rows by 21600 columns
