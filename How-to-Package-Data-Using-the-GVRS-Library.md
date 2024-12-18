@@ -210,7 +210,7 @@ access points for reading and writing data from a file.
  	
 	// initialize access specifications for NetCDF.
 	Variable z = ncfile.findVariable("z");  // the NetCDF variable for reading values
-        z.setCaching(true);  // activate the cache
+	z.setCaching(true);  // activate the cache
 
 	int[] readOrigin = new int[2]; 
 	int[] readShape = new int[2];
