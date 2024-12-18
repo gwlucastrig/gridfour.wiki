@@ -167,7 +167,7 @@ dimensions of the source data.  The number of rows and columns in the
 tile were chosen because they seemed well suited to the needs of an application
 that might use the GVRS file.    
 
-	NetcdfFile ncfile = NetcdfFile.open(filePathToSourceETOPO1);
+	NetcdfFile ncfile = NetcdfFiles.open(filePathToSourceETOPO1);
 	Variable z = ncfile.findVariable("z");  // the NetCDF variable for reading values
 
 	int nRowsInGrid = 10800;  // spans 90 south to 90 north
@@ -195,17 +195,23 @@ We will look at some of these setting later on.
 As shown in the code block below, storing data in a GVRS file is a relatively straightforward process.
 In fact, most of complexity in the code example comes from accessing the NetCDF data
 rather than writing it to the GVRS API.  The example reads data from the source file one
-row at a time.  Because of the way it is organized, this approach is the most efficient
-pattern for accessing the ETOPO1 file.
+row at a time.  Because of the ETOPO1 file is organized in "chunks" (their term) of one row each,
+this approach is the most efficient pattern for accessing the ETOPO1 file.  Other NetCDF files,
+such as the newer ETOPO 2022 family of products, may use a chunk size that is more square in
+shape (similar to the tiles in GVRS).  In such a case, row-major access is less efficient because
+it may lead to a chunk behing read from the source file multiple times. To avoid this unnecessary overhead,
+an application may activate a cache mechanism using a call to the Variable class' setCaching() method.
 
 Readers who are familiar with the NetCDF API may notice similarities between the
 NetCDF concept of a "variable" and the GVRS concept of an "element".  Although the
 underlying structure of the two products is fundamentally different, the NetCDF
 Variable and the GvrsElement serve a similar role in that they provide
-access points for reading and writing data from a file. 
+access points for reading and writing data from a file.  
  	
 	// initialize access specifications for NetCDF.
 	Variable z = ncfile.findVariable("z");  // the NetCDF variable for reading values
+        z.setCaching(true);  // activate the cache
+
 	int[] readOrigin = new int[2]; 
 	int[] readShape = new int[2];
 
