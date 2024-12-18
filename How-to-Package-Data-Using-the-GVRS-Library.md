@@ -521,6 +521,6 @@ _ETOPO1 Global Relief Model_. Accessed December 2019 from [https://www.ngdc.noaa
 Sonalysts, Inc., 2019. _wXstation_. Accessed December 2019 from [http://www.sonalysts.com/products/wxstation/](http://www.sonalysts.com/products/wxstation/)
 
 University Corporation for Atmospheric Research [UCAR], 2019. _NetCDF-Java Library_
-Accessed December 2019 from [https://www.unidata.ucar.edu/software/netcdf-java/current/](https://www.unidata.ucar.edu/software/netcdf-java/current/)
+Accessed December 2019 from [https://www.unidata.ucar.edu/software/netcdf-java](https://www.unidata.ucar.edu/software/netcdf-java)
 
  
