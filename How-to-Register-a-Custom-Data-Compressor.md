@@ -66,7 +66,7 @@ While the extra processing time is a disadvantage, it would not necessarily disq
 BZip2 as an alternate solution to Deflate. In applications that use data compression,
 it is common to write data in a compressed form just once, but to read it back multiple times.
 Like many data compression techniques, BZip2 requires substantially more processing
-to compress data, than to decompress it. So the extra processing for compression would be
+to compress data than it takes to decompress it. So the extra processing for compression would be
 a one-time expense for the data producer, but would not affect the data consumers.
 
 Details of how the Gridfour compressors work will be the subject of a future
