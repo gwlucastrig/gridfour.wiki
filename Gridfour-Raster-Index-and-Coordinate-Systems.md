@@ -121,5 +121,5 @@ There are other ways of specifying coordinate systems for rasters. For simplicit
 system described above. In most cases, it is possible to specify a model coordinate system for Gridfour raster
 that is compatible with other data products.
 
-In designing the Gridfour API's we have tried to follow a consistent and predictable approach. The information
+In designing the Gridfour APIs we have tried to follow a consistent and predictable approach. The information
 supplied in this wiki article should help clarify that goal. 
