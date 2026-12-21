@@ -49,11 +49,11 @@ Internally, the GVRS API uses specifications about the anchor point and cell siz
 # Examples
 The following examples illustrate the way the Gridfour API uses integer indices and real-valued grid and model coordinates.
 
-## Example 1: Raster data look-up operation
-As an example of the way a raster-query operation might occur, consider the following steps:
+## Example 1: Raster data lookup operation
+As an example of the way a raster-based query operation might occur, consider the following steps:
 1. The application specifies a pair of model coordinates, <i>(x, y)</i>.
 2. An API transforms the model coordinates to grid coordinates <i>(i&prime;, j&prime;)</i> using an appropriate affine transform.
-3. The API performs a round-off operation to convert the grid coordinates to integer row and column indices <i>(i, j)</i>.
+3. The API performs a rounding operation to convert the grid coordinates to integer row and column indices <i>(i, j)</i>.
 4. If the data is stored in a one-dimensional array, the array index is computed as <i>index = i*nColumnsInGrid+j</i>. 
 
 From the discussion above, we can express model coordinates <i>(x, y)</i> in terms of <i>i&prime;</i> and <i>j&prime;</i> using the
@@ -65,7 +65,7 @@ Solving for <i>i&prime;</i> and <i>j&prime;</i>, we find grid coordinates
 
 ![equations for grid coordinates](images/CoordinateGrids/image002.png)
 
-And finding the integer indices for row and column is simply a matter of round-off.
+And finding the integer indices for row and column is simply a matter of rounding.
 
 ![equations for row and column indices](images/CoordinateGrids/image003.png)
 
@@ -75,22 +75,22 @@ corner are (3.5, 3.5). When we convert them to integer indices, their values rou
 Since Gridfour starts the indices for rows and columns at zero, the computed indices for the corner point
 would be out-of-range. As shown in the picture above, there is no value <i>z<sub>4,4</sub></i>.
 
-To compensate for this numeric precision and round-off issues at the fringes of the data set, the Gridfour coordinate-to-index
+To compensate for this numeric precision and rounding issues at the fringes of the data set, the Gridfour coordinate-to-index
 conversion methods (the "mapping" methods) apply logic to truncate values lying on the
 edges of the raster.
 
 ## Example 2: Simple interpolation
 One of the motivations for treating the values in a raster as <i>point samples</i> is to support interpolation.
-The example below shows an example of a simple bilinear interpolation operating over the grid coordinate system.
+The example below shows a simple bilinear interpolation operating over the grid coordinate system.
 
 We wish to interpolate a value <i>z</i> for a point positioned somewhere between four sample points on the grid. The 
 position of the interpolation point is given by the grid coordinates <i>(i&prime;, j&prime;)</i>. The result
-will be a linear combination of the values <i>z<sub>i,j</sub></i>,  <i>z<sub>i,j+1</sub></i>, <i>z<sub>i+1,j</sub></i>,
+is a linear combination of the values <i>z<sub>i,j</sub></i>,  <i>z<sub>i,j+1</sub></i>, <i>z<sub>i+1,j</sub></i>,
 and <i>z<sub>i+1,j+1</sub></i>.  The geometry for the interpolation is illustrated below.
 
 ![interpolation geometry](images/CoordinateGrids/Interpolation.png)
 
-The indexing of points for interpolation is different from that used for the raster look-up operation.
+The indexing of points for interpolation is different from that used for the raster lookup operation.
 For interpolation, we do not round off the grid coordinates, but instead truncate their values to find the first corner
 in a set of 4 points taken from the overall raster.
 
@@ -109,10 +109,10 @@ Interpolation techniques are only effective in regions that are bracketed by sam
 the figure below, one consequence of the way Gridfour defines its coordinate systems is that the interpolated
 region is limited to a sub-domain of the overall raster bounds. In cases where an application requires
 values for points in the "fringe area" (shown in gray), the Gridfour API generally constrains the out-of-bounds
-coordinates to the limits of the interpolation region. Even if a point lies in a row that is in fringe area,
-it might still be possible to interpolate values based on colummn... and vice versa. However, in cases where
+coordinates to the limits of the interpolation region. Even if a point lies in a row that is in the fringe area,
+it might still be possible to interpolate values based on the column... and vice versa. However, in cases where
 a coordinate of interest lies entirely outside the domain of the raster (i.e. it is beyond the fringe),
-the Gridfour interpolators generally treat the value as undefined (typicaly as a floating point not-a-number value).
+the Gridfour interpolators generally treat the value as undefined (typically as a floating point not-a-number value).
 
 ![interpolation limits](images/CoordinateGrids/CoordinateGridFringe.png)
 
