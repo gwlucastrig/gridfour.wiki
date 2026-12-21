@@ -19,7 +19,7 @@ to and from memory and files in a seamless manner.
 
 4. GVRS is designed for simplicity of implementation and to make efficient
    use of resources. These features make GVRS suitable for operation
-   on single-board computers (such as Raspberry PI) and other small processors.
+   on single-board computers (such as Raspberry Pi) and other small processors.
 
 5. GVRS is implemented as a software library that can be integrated into applications.
    It has a small code footprint, is sparing in its use of memory,
@@ -29,20 +29,20 @@ to and from memory and files in a seamless manner.
 We thought of a few potential uses for GVRS. We hope that our users will find
 many more:
 
-1. GVRS efficient caching mechanism and fast performance makes
+1. GVRS's efficient caching mechanism and fast performance make
    it suitable in server-side applications that analyze data
    and create raster data products.
    
 2. GVRS data compression allows it to compactly store large data sets
-   in long-term archives.  Data compression is also useful in
+   in long-term archives.  Data compression is also useful
    when data is transmitted across bandwidth-limited communication
    channels.
 
-3. The GVRS API's light processing load makes it suitable for deployment
-   on autonomous platforms such airborne survey platforms and
+3. The GVRS API has a light processing load that makes it suitable for deployment
+   on autonomous platforms such as airborne survey platforms and
    Unmanned Underwater Vehicles (UUVs).
 
-4. The GVRS open-architecture can assist you in developing and testing
+4. The GVRS open architecture can assist you in developing and testing
    your own data compression algorithms.
 
 # What's the best way to get started with GVRS?
@@ -67,16 +67,16 @@ identifying interesting enhancements.
 
 # How well does the GVRS data compression work?
 GVRS implements data compression for two kinds of data: integers and floating-point values.
-In both case, the compression is _lossless_. In other words, the extracted
+In both cases, the compression is _lossless_. In other words, the extracted
 output is an exact match for the input. The compression
 is also implemented as an on-demand feature. Data is compressed
-and decompressed a piece-at-a-time, so that an application does
+and decompressed a piece at a time, so that an application does
 not actually have to decompress the entire data set in order
 to access values in a single location.
 
 As to how well it works... Integer data tends to compress quite well.
-In our tests with data from the Shuttle Topographic
-Radar Mission (SRTM), the GVRS compression logic between 1.25 and 2.3 bits per sample
+In our tests with data from the Shuttle Radar Topographic
+Mission (SRTM), the GVRS compression logic achieves between 1.25 and 2.3 bits per sample
 depending on the local terrain for the area studied. For more detail, see
 [Lossless Compression for Raster Data Using Optimal Predictors](https://gwlucastrig.github.io/GridfourDocs/notes/CompressionUsingOptimalPredictors.html).
 
@@ -108,8 +108,8 @@ No. Not even close... NetCDF is a well-established, widely used raster
 data-exchange format that is well-funded and has a large user base
 and developer community. GVRS is a new project with a tiny user base
 and a small group of volunteer developers. More importantly, the two products
-tackle much different problems. NetCDF is primarily intended as a tool
-for distributing data. GVRS is primary intended as a tool to assist in its production.
+tackle very different problems. NetCDF is primarily intended as a tool
+for distributing data. GVRS is primarily intended as a tool to assist in its production.
 
 The other difference between the two software products is complexity.
 NetCDF implements a broad set of requirements. But providing so many
@@ -135,7 +135,7 @@ Of course, GVRS would be useful for Geospatial processing as part of application
 that combined it with conventional GIS libraries. And it would be a natural candidate
 as for inclusion in a geodatabase or other GIS implementation. 
 
-# Are GVRS products portable across different operating systems?.
+# Are GVRS products portable across different operating systems?
 Yes. The GVRS file format specification deliberately avoids
 platform-specific features.
 
@@ -143,7 +143,7 @@ platform-specific features.
 Well, we had to start somewhere. GVRS is a new product and Java is just the 
 first language we chose for development. We hope that eventually GVRS will
 be ported to other languages such as C/C++, C#, and Rust.  And we'd
-really like to see a Python package compatible with numpy.
+really like to see a Python package compatible with NumPy.
 
 From the start, we designed GVRS so that it would be easy to port to
 other languages or development environments. To that end, our software and
@@ -169,7 +169,7 @@ or implementing new code to read GVRS files, we've also posted a suite of test f
 [Resources](https://github.com/gwlucastrig/gridfour/tree/master/core/src/test/resources/org/gridfour/gvrs/SampleFiles)
 collection in our standard software distribution.
 
-# How do you pronounce "GVRS" ?
+# How do you pronounce "GVRS"?
 In English, you may find it convenient to pronounce GVRS as "givers". It will be interesting
 to hear what speakers of other languages come up with. 
 
